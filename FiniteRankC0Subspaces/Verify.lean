@@ -1,0 +1,690 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import FiniteRankC0Subspaces
+
+/-!
+# Verification manifest: type checks and axiom audits for `FiniteRankC0Subspaces`
+-/
+
+set_option autoImplicit false
+
+
+#check @FiniteRankC0Subspaces.klmw313_finiteRank_sameRange_lp
+#print axioms FiniteRankC0Subspaces.klmw313_finiteRank_sameRange_lp
+#check @FiniteRankC0Subspaces.klmw313_finiteRank_zeroAtInfty
+#print axioms FiniteRankC0Subspaces.klmw313_finiteRank_zeroAtInfty
+#check @FiniteRankC0Subspaces.klmw313_finiteRank_c0
+#print axioms FiniteRankC0Subspaces.klmw313_finiteRank_c0
+#check @FiniteRankC0Subspaces.klmw313_approximable_zeroAtInfty
+#print axioms FiniteRankC0Subspaces.klmw313_approximable_zeroAtInfty
+#check @FiniteRankC0Subspaces.klmw313_euclidean_c0
+#print axioms FiniteRankC0Subspaces.klmw313_euclidean_c0
+#check @FiniteRankC0Subspaces.klmw313_plane_lp
+#print axioms FiniteRankC0Subspaces.klmw313_plane_lp
+#check @FiniteRankC0Subspaces.AngularMesh.eucSq_nonneg
+#print axioms FiniteRankC0Subspaces.AngularMesh.eucSq_nonneg
+#check @FiniteRankC0Subspaces.AngularMesh.eucSq_continuous
+#print axioms FiniteRankC0Subspaces.AngularMesh.eucSq_continuous
+#check @FiniteRankC0Subspaces.AngularMesh.eucSq_midpoint_lt
+#print axioms FiniteRankC0Subspaces.AngularMesh.eucSq_midpoint_lt
+#check @FiniteRankC0Subspaces.AngularMesh.isCompact_submodule_norm_le
+#print axioms FiniteRankC0Subspaces.AngularMesh.isCompact_submodule_norm_le
+#check @FiniteRankC0Subspaces.AngularMesh.existsUnique_reg_minimizer
+#print axioms FiniteRankC0Subspaces.AngularMesh.existsUnique_reg_minimizer
+#check @FiniteRankC0Subspaces.AngularMesh.regMinimizer_mem
+#print axioms FiniteRankC0Subspaces.AngularMesh.regMinimizer_mem
+#check @FiniteRankC0Subspaces.AngularMesh.regMinimizer_le
+#print axioms FiniteRankC0Subspaces.AngularMesh.regMinimizer_le
+#check @FiniteRankC0Subspaces.AngularMesh.regMinimizer_continuous
+#print axioms FiniteRankC0Subspaces.AngularMesh.regMinimizer_continuous
+#check @FiniteRankC0Subspaces.AngularMesh.dual_norm_le_iff
+#print axioms FiniteRankC0Subspaces.AngularMesh.dual_norm_le_iff
+#check @FiniteRankC0Subspaces.AngularMesh.dual_sum_norm_le_iff
+#print axioms FiniteRankC0Subspaces.AngularMesh.dual_sum_norm_le_iff
+#check @FiniteRankC0Subspaces.AngularMesh.exists_global_minimizer_on_annihilator
+#print axioms FiniteRankC0Subspaces.AngularMesh.exists_global_minimizer_on_annihilator
+#check @FiniteRankC0Subspaces.AngularMesh.meshPt_mem_Icc
+#print axioms FiniteRankC0Subspaces.AngularMesh.meshPt_mem_Icc
+#check @FiniteRankC0Subspaces.AngularMesh.meshPt_zero
+#print axioms FiniteRankC0Subspaces.AngularMesh.meshPt_zero
+#check @FiniteRankC0Subspaces.AngularMesh.meshPt_last
+#print axioms FiniteRankC0Subspaces.AngularMesh.meshPt_last
+#check @FiniteRankC0Subspaces.AngularMesh.meshPt_midpoint
+#print axioms FiniteRankC0Subspaces.AngularMesh.meshPt_midpoint
+#check @FiniteRankC0Subspaces.AngularMesh.line_norm_le_max_endpoints
+#print axioms FiniteRankC0Subspaces.AngularMesh.line_norm_le_max_endpoints
+#check @FiniteRankC0Subspaces.AngularMesh.neighborAvg_continuous
+#print axioms FiniteRankC0Subspaces.AngularMesh.neighborAvg_continuous
+#check @FiniteRankC0Subspaces.AngularMesh.padBoundary_zero
+#print axioms FiniteRankC0Subspaces.AngularMesh.padBoundary_zero
+#check @FiniteRankC0Subspaces.AngularMesh.padBoundary_last
+#print axioms FiniteRankC0Subspaces.AngularMesh.padBoundary_last
+#check @FiniteRankC0Subspaces.AngularMesh.padBoundary_interior
+#print axioms FiniteRankC0Subspaces.AngularMesh.padBoundary_interior
+#check @FiniteRankC0Subspaces.AngularMesh.neighborAvg_eq_padBoundary
+#print axioms FiniteRankC0Subspaces.AngularMesh.neighborAvg_eq_padBoundary
+#check @FiniteRankC0Subspaces.AngularMesh.brouwer_pi_finiteDimensional
+#print axioms FiniteRankC0Subspaces.AngularMesh.brouwer_pi_finiteDimensional
+#check @FiniteRankC0Subspaces.AngularMesh.exists_coercive_bound
+#print axioms FiniteRankC0Subspaces.AngularMesh.exists_coercive_bound
+#check @FiniteRankC0Subspaces.AngularMesh.exists_mesh_local_minimizer
+#print axioms FiniteRankC0Subspaces.AngularMesh.exists_mesh_local_minimizer
+#check @FiniteRankC0Subspaces.AngularMesh.exists_mesh_solution
+#print axioms FiniteRankC0Subspaces.AngularMesh.exists_mesh_solution
+#check @FiniteRankC0Subspaces.AngularMesh.interpLin_meshPt
+#print axioms FiniteRankC0Subspaces.AngularMesh.interpLin_meshPt
+#check @FiniteRankC0Subspaces.AngularMesh.interpLin_linear_map
+#print axioms FiniteRankC0Subspaces.AngularMesh.interpLin_linear_map
+#check @FiniteRankC0Subspaces.AngularMesh.interpLin_add
+#print axioms FiniteRankC0Subspaces.AngularMesh.interpLin_add
+#check @FiniteRankC0Subspaces.AngularMesh.interpLin_smul
+#print axioms FiniteRankC0Subspaces.AngularMesh.interpLin_smul
+#check @FiniteRankC0Subspaces.AngularMesh.interpLin_theta_bounds
+#print axioms FiniteRankC0Subspaces.AngularMesh.interpLin_theta_bounds
+#check @FiniteRankC0Subspaces.AngularMesh.interpLin_norm_le
+#print axioms FiniteRankC0Subspaces.AngularMesh.interpLin_norm_le
+#check @FiniteRankC0Subspaces.AngularMesh.interpLin_nonneg
+#print axioms FiniteRankC0Subspaces.AngularMesh.interpLin_nonneg
+#check @FiniteRankC0Subspaces.AngularMesh.interpLin_convexOn
+#print axioms FiniteRankC0Subspaces.AngularMesh.interpLin_convexOn
+#check @FiniteRankC0Subspaces.AngularMesh.convexOn_Icc_lipschitz
+#print axioms FiniteRankC0Subspaces.AngularMesh.convexOn_Icc_lipschitz
+#check @FiniteRankC0Subspaces.AngularMesh.finiteDimensional_inf_right
+#print axioms FiniteRankC0Subspaces.AngularMesh.finiteDimensional_inf_right
+#check @FiniteRankC0Subspaces.AngularMesh.exists_angular_price_curve
+#print axioms FiniteRankC0Subspaces.AngularMesh.exists_angular_price_curve
+#check @FiniteRankC0Subspaces.AngularPrices.small_price
+#print axioms FiniteRankC0Subspaces.AngularPrices.small_price
+#check @FiniteRankC0Subspaces.AngularPrices.mesh_bound
+#print axioms FiniteRankC0Subspaces.AngularPrices.mesh_bound
+#check @FiniteRankC0Subspaces.AngularPrices.mesh_order
+#print axioms FiniteRankC0Subspaces.AngularPrices.mesh_order
+#check @FiniteRankC0Subspaces.AngularPrices.contact_interior
+#print axioms FiniteRankC0Subspaces.AngularPrices.contact_interior
+#check @FiniteRankC0Subspaces.AngularPrices.secants
+#print axioms FiniteRankC0Subspaces.AngularPrices.secants
+#check @FiniteRankC0Subspaces.AngularPrices.slope_small
+#print axioms FiniteRankC0Subspaces.AngularPrices.slope_small
+#check @FiniteRankC0Subspaces.AngularPrices.tangent
+#print axioms FiniteRankC0Subspaces.AngularPrices.tangent
+#check @FiniteRankC0Subspaces.AngularPrices.normer_slope
+#print axioms FiniteRankC0Subspaces.AngularPrices.normer_slope
+#check @FiniteRankC0Subspaces.AngularPrices.center
+#print axioms FiniteRankC0Subspaces.AngularPrices.center
+#check @FiniteRankC0Subspaces.AngularPrices.disk
+#print axioms FiniteRankC0Subspaces.AngularPrices.disk
+#check @FiniteRankC0Subspaces.AngularPrices.exterior
+#print axioms FiniteRankC0Subspaces.AngularPrices.exterior
+#check @FiniteRankC0Subspaces.AngularPrices.signed_gap
+#print axioms FiniteRankC0Subspaces.AngularPrices.signed_gap
+#check @FiniteRankC0Subspaces.AngularPrices.gap_square
+#print axioms FiniteRankC0Subspaces.AngularPrices.gap_square
+#check @FiniteRankC0Subspaces.BishopPhelps.exists_unit_attainsNorm_near
+#print axioms FiniteRankC0Subspaces.BishopPhelps.exists_unit_attainsNorm_near
+#check @FiniteRankC0Subspaces.BishopPhelps.dense_attainsNorm_dual
+#print axioms FiniteRankC0Subspaces.BishopPhelps.dense_attainsNorm_dual
+#check @FiniteRankC0Subspaces.Brouwer.card_even_of_involution
+#print axioms FiniteRankC0Subspaces.Brouwer.card_even_of_involution
+#check @FiniteRankC0Subspaces.Brouwer.sum_bary
+#print axioms FiniteRankC0Subspaces.Brouwer.sum_bary
+#check @FiniteRankC0Subspaces.Brouwer.vert_mono
+#print axioms FiniteRankC0Subspaces.Brouwer.vert_mono
+#check @FiniteRankC0Subspaces.Brouwer.vert_le
+#print axioms FiniteRankC0Subspaces.Brouwer.vert_le
+#check @FiniteRankC0Subspaces.Brouwer.simplex_door_parity
+#print axioms FiniteRankC0Subspaces.Brouwer.simplex_door_parity
+#check @FiniteRankC0Subspaces.Brouwer.boundary_door_is_last_face
+#print axioms FiniteRankC0Subspaces.Brouwer.boundary_door_is_last_face
+#check @FiniteRankC0Subspaces.Brouwer.pivot_preserves_door
+#print axioms FiniteRankC0Subspaces.Brouwer.pivot_preserves_door
+#check @FiniteRankC0Subspaces.Brouwer.pivot_not_boundary
+#print axioms FiniteRankC0Subspaces.Brouwer.pivot_not_boundary
+#check @FiniteRankC0Subspaces.Brouwer.pivot_involution
+#print axioms FiniteRankC0Subspaces.Brouwer.pivot_involution
+#check @FiniteRankC0Subspaces.Brouwer.pivot_ne_self
+#print axioms FiniteRankC0Subspaces.Brouwer.pivot_ne_self
+#check @FiniteRankC0Subspaces.Brouwer.sperner_odd
+#print axioms FiniteRankC0Subspaces.Brouwer.sperner_odd
+#check @FiniteRankC0Subspaces.Brouwer.sperner_exists
+#print axioms FiniteRankC0Subspaces.Brouwer.sperner_exists
+#check @FiniteRankC0Subspaces.Brouwer.isCompact_simplex
+#print axioms FiniteRankC0Subspaces.Brouwer.isCompact_simplex
+#check @FiniteRankC0Subspaces.Brouwer.gridPt_mem_simplex
+#print axioms FiniteRankC0Subspaces.Brouwer.gridPt_mem_simplex
+#check @FiniteRankC0Subspaces.Brouwer.gridPt_dist_le
+#print axioms FiniteRankC0Subspaces.Brouwer.gridPt_dist_le
+#check @FiniteRankC0Subspaces.Brouwer.brouwer_simplex
+#print axioms FiniteRankC0Subspaces.Brouwer.brouwer_simplex
+#check @FiniteRankC0Subspaces.Brouwer.projConvex_mem
+#print axioms FiniteRankC0Subspaces.Brouwer.projConvex_mem
+#check @FiniteRankC0Subspaces.Brouwer.projConvex_norm_le
+#print axioms FiniteRankC0Subspaces.Brouwer.projConvex_norm_le
+#check @FiniteRankC0Subspaces.Brouwer.projConvex_self
+#print axioms FiniteRankC0Subspaces.Brouwer.projConvex_self
+#check @FiniteRankC0Subspaces.Brouwer.projConvex_inner_le
+#print axioms FiniteRankC0Subspaces.Brouwer.projConvex_inner_le
+#check @FiniteRankC0Subspaces.Brouwer.projConvex_continuous
+#print axioms FiniteRankC0Subspaces.Brouwer.projConvex_continuous
+#check @FiniteRankC0Subspaces.Brouwer.brouwer_compact_convex
+#print axioms FiniteRankC0Subspaces.Brouwer.brouwer_compact_convex
+#check @FiniteRankC0Subspaces.Brouwer.brouwer_finiteDimensional
+#print axioms FiniteRankC0Subspaces.Brouwer.brouwer_finiteDimensional
+#check @FiniteRankC0Subspaces.C0Splitting.c0Single_apply
+#print axioms FiniteRankC0Subspaces.C0Splitting.c0Single_apply
+#check @FiniteRankC0Subspaces.C0Splitting.c0Coord_apply
+#print axioms FiniteRankC0Subspaces.C0Splitting.c0Coord_apply
+#check @FiniteRankC0Subspaces.C0Splitting.c0Sub_norm_coord_le
+#print axioms FiniteRankC0Subspaces.C0Splitting.c0Sub_norm_coord_le
+#check @FiniteRankC0Subspaces.C0Splitting.c0Sub_norm_le
+#print axioms FiniteRankC0Subspaces.C0Splitting.c0Sub_norm_le
+#check @FiniteRankC0Subspaces.C0Splitting.c0Sub_finset_sum_apply
+#print axioms FiniteRankC0Subspaces.C0Splitting.c0Sub_finset_sum_apply
+#check @FiniteRankC0Subspaces.C0Splitting.c0Sub_norm_finset_sum_le
+#print axioms FiniteRankC0Subspaces.C0Splitting.c0Sub_norm_finset_sum_le
+#check @FiniteRankC0Subspaces.C0Splitting.c0Sub_trunc_tendsto
+#print axioms FiniteRankC0Subspaces.C0Splitting.c0Sub_trunc_tendsto
+#check @FiniteRankC0Subspaces.C0Splitting.c0Sub_dual_l1
+#print axioms FiniteRankC0Subspaces.C0Splitting.c0Sub_dual_l1
+#check @FiniteRankC0Subspaces.C0Splitting.l1Dual_norm_le
+#print axioms FiniteRankC0Subspaces.C0Splitting.l1Dual_norm_le
+#check @FiniteRankC0Subspaces.C0Splitting.exists_c0Sub_lift
+#print axioms FiniteRankC0Subspaces.C0Splitting.exists_c0Sub_lift
+#check @FiniteRankC0Subspaces.C0Splitting.exists_l1_lift
+#print axioms FiniteRankC0Subspaces.C0Splitting.exists_l1_lift
+#check @FiniteRankC0Subspaces.C0Splitting.weakDual_isCompact_norm_le
+#print axioms FiniteRankC0Subspaces.C0Splitting.weakDual_isCompact_norm_le
+#check @FiniteRankC0Subspaces.C0Splitting.uniform_splitting
+#print axioms FiniteRankC0Subspaces.C0Splitting.uniform_splitting
+#check @FiniteRankC0Subspaces.C0Splitting.exists_bidual_normer_dist_le
+#print axioms FiniteRankC0Subspaces.C0Splitting.exists_bidual_normer_dist_le
+#check @FiniteRankC0Subspaces.C0Splitting.finite_goldstine_closure
+#print axioms FiniteRankC0Subspaces.C0Splitting.finite_goldstine_closure
+#check @FiniteRankC0Subspaces.C0Splitting.weightedMap_mem_c0Sub
+#print axioms FiniteRankC0Subspaces.C0Splitting.weightedMap_mem_c0Sub
+#check @FiniteRankC0Subspaces.C0Splitting.coordDual_norm_le
+#print axioms FiniteRankC0Subspaces.C0Splitting.coordDual_norm_le
+#check @FiniteRankC0Subspaces.C0Splitting.exists_finite_tail_bound
+#print axioms FiniteRankC0Subspaces.C0Splitting.exists_finite_tail_bound
+#check @FiniteRankC0Subspaces.C0Splitting.bidual_normer_tail_bound
+#print axioms FiniteRankC0Subspaces.C0Splitting.bidual_normer_tail_bound
+#check @FiniteRankC0Subspaces.C0Splitting.head_expansion_of_bidual_normer
+#print axioms FiniteRankC0Subspaces.C0Splitting.head_expansion_of_bidual_normer
+#check @FiniteRankC0Subspaces.C0Splitting.attains_of_head_expansion_bidual_normer
+#print axioms FiniteRankC0Subspaces.C0Splitting.attains_of_head_expansion_bidual_normer
+#check @FiniteRankC0Subspaces.C0Splitting.head_support_and_attains_of_bidual_normer
+#print axioms FiniteRankC0Subspaces.C0Splitting.head_support_and_attains_of_bidual_normer
+#check @FiniteRankC0Subspaces.CommonHead.positive_piece
+#print axioms FiniteRankC0Subspaces.CommonHead.positive_piece
+#check @FiniteRankC0Subspaces.CommonHead.dilation
+#print axioms FiniteRankC0Subspaces.CommonHead.dilation
+#check @FiniteRankC0Subspaces.CommonHead.nearby
+#print axioms FiniteRankC0Subspaces.CommonHead.nearby
+#check @FiniteRankC0Subspaces.CommonHead.row_norm
+#print axioms FiniteRankC0Subspaces.CommonHead.row_norm
+#check @FiniteRankC0Subspaces.CommonHead.close
+#print axioms FiniteRankC0Subspaces.CommonHead.close
+#check @FiniteRankC0Subspaces.CommonHead.outer
+#print axioms FiniteRankC0Subspaces.CommonHead.outer
+#check @FiniteRankC0Subspaces.CommonHead.inner_cap
+#print axioms FiniteRankC0Subspaces.CommonHead.inner_cap
+#check @FiniteRankC0Subspaces.CommonHead.common_head
+#print axioms FiniteRankC0Subspaces.CommonHead.common_head
+#check @FiniteRankC0Subspaces.CommonHead.restrict_parts
+#print axioms FiniteRankC0Subspaces.CommonHead.restrict_parts
+#check @FiniteRankC0Subspaces.CommonHead.two_caps
+#print axioms FiniteRankC0Subspaces.CommonHead.two_caps
+#check @FiniteRankC0Subspaces.CommonHead.local_budget
+#print axioms FiniteRankC0Subspaces.CommonHead.local_budget
+#check @FiniteRankC0Subspaces.ContactMap.kerPart_apply
+#print axioms FiniteRankC0Subspaces.ContactMap.kerPart_apply
+#check @FiniteRankC0Subspaces.ContactMap.contactMap_apply
+#print axioms FiniteRankC0Subspaces.ContactMap.contactMap_apply
+#check @FiniteRankC0Subspaces.ContactMap.contactMap_sub
+#print axioms FiniteRankC0Subspaces.ContactMap.contactMap_sub
+#check @FiniteRankC0Subspaces.ContactMap.contactMap_contact
+#print axioms FiniteRankC0Subspaces.ContactMap.contactMap_contact
+#check @FiniteRankC0Subspaces.ContactMap.inner_contactMap
+#print axioms FiniteRankC0Subspaces.ContactMap.inner_contactMap
+#check @FiniteRankC0Subspaces.ContactMap.curvature
+#print axioms FiniteRankC0Subspaces.ContactMap.curvature
+#check @FiniteRankC0Subspaces.ContactMap.norm_le_of_mem_dualBall
+#print axioms FiniteRankC0Subspaces.ContactMap.norm_le_of_mem_dualBall
+#check @FiniteRankC0Subspaces.ContactMap.exists_constants
+#print axioms FiniteRankC0Subspaces.ContactMap.exists_constants
+#check @FiniteRankC0Subspaces.ContactMap.margin
+#print axioms FiniteRankC0Subspaces.ContactMap.margin
+#check @FiniteRankC0Subspaces.ContactMap.remainder
+#print axioms FiniteRankC0Subspaces.ContactMap.remainder
+#check @FiniteRankC0Subspaces.ContactMap.near_id
+#print axioms FiniteRankC0Subspaces.ContactMap.near_id
+#check @FiniteRankC0Subspaces.ContactMap.expansion_smul
+#print axioms FiniteRankC0Subspaces.ContactMap.expansion_smul
+#check @FiniteRankC0Subspaces.ContactMap.exists_contact_map_avoid
+#print axioms FiniteRankC0Subspaces.ContactMap.exists_contact_map_avoid
+#check @FiniteRankC0Subspaces.ContactMap.exists_contact_map
+#print axioms FiniteRankC0Subspaces.ContactMap.exists_contact_map
+#check @FiniteRankC0Subspaces.ContactMeasure.pairOp_apply_zero
+#print axioms FiniteRankC0Subspaces.ContactMeasure.pairOp_apply_zero
+#check @FiniteRankC0Subspaces.ContactMeasure.pairOp_apply_one
+#print axioms FiniteRankC0Subspaces.ContactMeasure.pairOp_apply_one
+#check @FiniteRankC0Subspaces.ContactMeasure.pairOp_norm_sq
+#print axioms FiniteRankC0Subspaces.ContactMeasure.pairOp_norm_sq
+#check @FiniteRankC0Subspaces.ContactMeasure.pairOp_sub
+#print axioms FiniteRankC0Subspaces.ContactMeasure.pairOp_sub
+#check @FiniteRankC0Subspaces.ContactMeasure.pairOp_norm_le_add
+#print axioms FiniteRankC0Subspaces.ContactMeasure.pairOp_norm_le_add
+#check @FiniteRankC0Subspaces.ContactMeasure.pairOp_norm_le_one
+#print axioms FiniteRankC0Subspaces.ContactMeasure.pairOp_norm_le_one
+#check @FiniteRankC0Subspaces.ContactMeasure.pairOp_attainsNorm_of_unit
+#print axioms FiniteRankC0Subspaces.ContactMeasure.pairOp_attainsNorm_of_unit
+#check @FiniteRankC0Subspaces.ContactMeasure.exists_normal_form
+#print axioms FiniteRankC0Subspaces.ContactMeasure.exists_normal_form
+#check @FiniteRankC0Subspaces.ContactMeasure.lipschitz_volume_ne_zero
+#print axioms FiniteRankC0Subspaces.ContactMeasure.lipschitz_volume_ne_zero
+#check @FiniteRankC0Subspaces.ContactMeasure.line_norm_convexOn
+#print axioms FiniteRankC0Subspaces.ContactMeasure.line_norm_convexOn
+#check @FiniteRankC0Subspaces.ContactMeasure.exists_contact_set
+#print axioms FiniteRankC0Subspaces.ContactMeasure.exists_contact_set
+#check @FiniteRankC0Subspaces.ContactMeasure.countable_support_of_summable_abs
+#print axioms FiniteRankC0Subspaces.ContactMeasure.countable_support_of_summable_abs
+#check @FiniteRankC0Subspaces.ContactMeasure.exists_countable_common_support
+#print axioms FiniteRankC0Subspaces.ContactMeasure.exists_countable_common_support
+#check @FiniteRankC0Subspaces.ContactMeasure.exists_rat_toward_zero
+#print axioms FiniteRankC0Subspaces.ContactMeasure.exists_rat_toward_zero
+#check @FiniteRankC0Subspaces.ContactMeasure.exists_two_scale_line
+#print axioms FiniteRankC0Subspaces.ContactMeasure.exists_two_scale_line
+#check @FiniteRankC0Subspaces.isClosed_c0Submodule
+#print axioms FiniteRankC0Subspaces.isClosed_c0Submodule
+#check @FiniteRankC0Subspaces.GaussianMoments.gaussDimConst_pos
+#print axioms FiniteRankC0Subspaces.GaussianMoments.gaussDimConst_pos
+#check @FiniteRankC0Subspaces.GaussianMoments.gaussDimConst_eq_rpow
+#print axioms FiniteRankC0Subspaces.GaussianMoments.gaussDimConst_eq_rpow
+#check @FiniteRankC0Subspaces.GaussianMoments.continuous_toLp
+#print axioms FiniteRankC0Subspaces.GaussianMoments.continuous_toLp
+#check @FiniteRankC0Subspaces.GaussianMoments.measurable_gaussDens
+#print axioms FiniteRankC0Subspaces.GaussianMoments.measurable_gaussDens
+#check @FiniteRankC0Subspaces.GaussianMoments.lintegral_fin_prod_eq_prod
+#print axioms FiniteRankC0Subspaces.GaussianMoments.lintegral_fin_prod_eq_prod
+#check @FiniteRankC0Subspaces.GaussianMoments.isProbabilityMeasure_gaussMeas
+#print axioms FiniteRankC0Subspaces.GaussianMoments.isProbabilityMeasure_gaussMeas
+#check @FiniteRankC0Subspaces.GaussianMoments.gaussDens_nonneg
+#print axioms FiniteRankC0Subspaces.GaussianMoments.gaussDens_nonneg
+#check @FiniteRankC0Subspaces.GaussianMoments.gaussDens_eq_exp
+#print axioms FiniteRankC0Subspaces.GaussianMoments.gaussDens_eq_exp
+#check @FiniteRankC0Subspaces.GaussianMoments.norm_mul_gaussDens_le
+#print axioms FiniteRankC0Subspaces.GaussianMoments.norm_mul_gaussDens_le
+#check @FiniteRankC0Subspaces.GaussianMoments.gaussMeas_eq_withDensity
+#print axioms FiniteRankC0Subspaces.GaussianMoments.gaussMeas_eq_withDensity
+#check @FiniteRankC0Subspaces.GaussianMoments.integral_gaussMeas_eq_density
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integral_gaussMeas_eq_density
+#check @FiniteRankC0Subspaces.GaussianMoments.gaussMeas_map_neg
+#print axioms FiniteRankC0Subspaces.GaussianMoments.gaussMeas_map_neg
+#check @FiniteRankC0Subspaces.GaussianMoments.lintegral_fin_pi_prod
+#print axioms FiniteRankC0Subspaces.GaussianMoments.lintegral_fin_pi_prod
+#check @FiniteRankC0Subspaces.GaussianMoments.gaussMeas_add_map
+#print axioms FiniteRankC0Subspaces.GaussianMoments.gaussMeas_add_map
+#check @FiniteRankC0Subspaces.GaussianMoments.integral_sq_gaussianReal
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integral_sq_gaussianReal
+#check @FiniteRankC0Subspaces.GaussianMoments.integral_pow_four_gaussianReal
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integral_pow_four_gaussianReal
+#check @FiniteRankC0Subspaces.GaussianMoments.integrable_norm_pow_gaussMeas
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integrable_norm_pow_gaussMeas
+#check @FiniteRankC0Subspaces.GaussianMoments.integral_coord_gaussMeas
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integral_coord_gaussMeas
+#check @FiniteRankC0Subspaces.GaussianMoments.integral_inner_gaussMeas
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integral_inner_gaussMeas
+#check @FiniteRankC0Subspaces.GaussianMoments.integral_coord_mul_gaussMeas
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integral_coord_mul_gaussMeas
+#check @FiniteRankC0Subspaces.GaussianMoments.integral_inner_mul_gaussMeas
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integral_inner_mul_gaussMeas
+#check @FiniteRankC0Subspaces.GaussianMoments.integral_norm_sq_gaussMeas
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integral_norm_sq_gaussMeas
+#check @FiniteRankC0Subspaces.GaussianMoments.integral_norm_pow_four_gaussMeas
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integral_norm_pow_four_gaussMeas
+#check @FiniteRankC0Subspaces.GaussianMoments.integral_inner_mul_radial_zero
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integral_inner_mul_radial_zero
+#check @FiniteRankC0Subspaces.GaussianMoments.integrable_of_linear_growth
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integrable_of_linear_growth
+#check @FiniteRankC0Subspaces.GaussianMoments.integrable_inner_smul_of_linear_growth
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integrable_inner_smul_of_linear_growth
+#check @FiniteRankC0Subspaces.GaussianMoments.norm_gaussConv_le
+#print axioms FiniteRankC0Subspaces.GaussianMoments.norm_gaussConv_le
+#check @FiniteRankC0Subspaces.GaussianMoments.gaussConv_linear_growth
+#print axioms FiniteRankC0Subspaces.GaussianMoments.gaussConv_linear_growth
+#check @FiniteRankC0Subspaces.GaussianMoments.gaussConv_semigroup
+#print axioms FiniteRankC0Subspaces.GaussianMoments.gaussConv_semigroup
+#check @FiniteRankC0Subspaces.GaussianMoments.momentMap_two_mul_sub
+#print axioms FiniteRankC0Subspaces.GaussianMoments.momentMap_two_mul_sub
+#check @FiniteRankC0Subspaces.GaussianMoments.integral_signed_density_le
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integral_signed_density_le
+#check @FiniteRankC0Subspaces.GaussianMoments.integral_norm_mul_le_gaussMeas
+#print axioms FiniteRankC0Subspaces.GaussianMoments.integral_norm_mul_le_gaussMeas
+#check @FiniteRankC0Subspaces.GaussianMoments.gaussConv_lipschitzOn_closedBall
+#print axioms FiniteRankC0Subspaces.GaussianMoments.gaussConv_lipschitzOn_closedBall
+#check @FiniteRankC0Subspaces.GaussianMoments.gaussConv_tendsto_of_dominated
+#print axioms FiniteRankC0Subspaces.GaussianMoments.gaussConv_tendsto_of_dominated
+#check @FiniteRankC0Subspaces.GaussianPriceField.finiteDimensional_inf_left
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.finiteDimensional_inf_left
+#check @FiniteRankC0Subspaces.GaussianPriceField.exists_separating_points_le
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.exists_separating_points_le
+#check @FiniteRankC0Subspaces.GaussianPriceField.exists_separating_points
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.exists_separating_points
+#check @FiniteRankC0Subspaces.GaussianPriceField.J_grad_apply
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.J_grad_apply
+#check @FiniteRankC0Subspaces.GaussianPriceField.J_reg_nonneg
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.J_reg_nonneg
+#check @FiniteRankC0Subspaces.GaussianPriceField.J_reg_zero
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.J_reg_zero
+#check @FiniteRankC0Subspaces.GaussianPriceField.J_reg_add
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.J_reg_add
+#check @FiniteRankC0Subspaces.GaussianPriceField.J_reg_subgrad
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.J_reg_subgrad
+#check @FiniteRankC0Subspaces.GaussianPriceField.J_grad_norm_le
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.J_grad_norm_le
+#check @FiniteRankC0Subspaces.GaussianPriceField.J_grad_continuous
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.J_grad_continuous
+#check @FiniteRankC0Subspaces.GaussianPriceField.J_reg_continuous
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.J_reg_continuous
+#check @FiniteRankC0Subspaces.GaussianPriceField.J_reg_weakDual_continuous
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.J_reg_weakDual_continuous
+#check @FiniteRankC0Subspaces.GaussianPriceField.J_reg_convex
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.J_reg_convex
+#check @FiniteRankC0Subspaces.GaussianPriceField.J_reg_strict_midpoint
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.J_reg_strict_midpoint
+#check @FiniteRankC0Subspaces.GaussianPriceField.respObj_growth
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.respObj_growth
+#check @FiniteRankC0Subspaces.GaussianPriceField.existsUnique_regResp
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.existsUnique_regResp
+#check @FiniteRankC0Subspaces.GaussianPriceField.regResp_le
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.regResp_le
+#check @FiniteRankC0Subspaces.GaussianPriceField.regResp_unique
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.regResp_unique
+#check @FiniteRankC0Subspaces.GaussianPriceField.regResp_growth
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.regResp_growth
+#check @FiniteRankC0Subspaces.GaussianPriceField.regResp_continuous
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.regResp_continuous
+#check @FiniteRankC0Subspaces.GaussianPriceField.regResp_continuous_comp
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.regResp_continuous_comp
+#check @FiniteRankC0Subspaces.GaussianPriceField.multidim_uniform_splitting
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.multidim_uniform_splitting
+#check @FiniteRankC0Subspaces.GaussianPriceField.splitting_price_bounds
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.splitting_price_bounds
+#check @FiniteRankC0Subspaces.GaussianPriceField.regResp_global_annihilator_gap
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.regResp_global_annihilator_gap
+#check @FiniteRankC0Subspaces.GaussianPriceField.hat1D_nonneg
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.hat1D_nonneg
+#check @FiniteRankC0Subspaces.GaussianPriceField.hat1D_continuous
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.hat1D_continuous
+#check @FiniteRankC0Subspaces.GaussianPriceField.hat1D_sum_eq_one
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.hat1D_sum_eq_one
+#check @FiniteRankC0Subspaces.GaussianPriceField.hat1D_support
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.hat1D_support
+#check @FiniteRankC0Subspaces.GaussianPriceField.hatProd_nonneg
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.hatProd_nonneg
+#check @FiniteRankC0Subspaces.GaussianPriceField.hatProd_continuous
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.hatProd_continuous
+#check @FiniteRankC0Subspaces.GaussianPriceField.hatProd_sum_eq_one
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.hatProd_sum_eq_one
+#check @FiniteRankC0Subspaces.GaussianPriceField.hatProd_support_norm_le
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.hatProd_support_norm_le
+#check @FiniteRankC0Subspaces.GaussianPriceField.hatProd_support_dist_le
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.hatProd_support_dist_le
+#check @FiniteRankC0Subspaces.GaussianPriceField.gridInterp_continuous_u
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.gridInterp_continuous_u
+#check @FiniteRankC0Subspaces.GaussianPriceField.hatProd_le_one
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.hatProd_le_one
+#check @FiniteRankC0Subspaces.GaussianPriceField.gaussConv_gridInterp_continuous
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.gaussConv_gridInterp_continuous
+#check @FiniteRankC0Subspaces.GaussianPriceField.gridInterp_uniform_growth
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.gridInterp_uniform_growth
+#check @FiniteRankC0Subspaces.GaussianPriceField.exists_diagonal_subseq
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.exists_diagonal_subseq
+#check @FiniteRankC0Subspaces.GaussianPriceField.exists_abstract_grid_fixed_point
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.exists_abstract_grid_fixed_point
+#check @FiniteRankC0Subspaces.GaussianPriceField.exists_equicont_subseq
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.exists_equicont_subseq
+#check @FiniteRankC0Subspaces.GaussianPriceField.exists_grid_fixed_point_one
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.exists_grid_fixed_point_one
+#check @FiniteRankC0Subspaces.GaussianPriceField.gridInterp_tendsto_regResp
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.gridInterp_tendsto_regResp
+#check @FiniteRankC0Subspaces.GaussianPriceField.exists_gaussian_price_field
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.exists_gaussian_price_field
+#check @FiniteRankC0Subspaces.GaussianPriceField.gaussian_price_field_one_step
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.gaussian_price_field_one_step
+#check @FiniteRankC0Subspaces.GaussianPriceField.gaussConv_zero_eq
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.gaussConv_zero_eq
+#check @FiniteRankC0Subspaces.GaussianPriceField.gaussian_price_field_semigroup_ineq
+#print axioms FiniteRankC0Subspaces.GaussianPriceField.gaussian_price_field_semigroup_ineq
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.integral_inner_mul_norm_pow_gaussMeas
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.integral_inner_mul_norm_pow_gaussMeas
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.quarticConst_nonneg
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.quarticConst_nonneg
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.exists_pinned_envelope
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.exists_pinned_envelope
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.gaussConv_sub_le_of_envelope
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.gaussConv_sub_le_of_envelope
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_apply
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_apply
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_dyadic_step
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_dyadic_step
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_dyadic_telescope
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_dyadic_telescope
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_small_of_splitting
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_small_of_splitting
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.signed_density_unweighted_bound
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.signed_density_unweighted_bound
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.exists_dyadic_bracket
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.exists_dyadic_bracket
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.coordSumOp_apply
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.coordSumOp_apply
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.tendsto_dual_apply_of_tendsto
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.tendsto_dual_apply_of_tendsto
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.quad_and_slope_of_dyadic_bounds
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.quad_and_slope_of_dyadic_bounds
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.exists_finite_dim_annihilator_chart
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.exists_finite_dim_annihilator_chart
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.unweighted_limit_errors
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.unweighted_limit_errors
+#check @FiniteRankC0Subspaces.GaussianSlopeLimit.exists_unweighted_attaining_limit
+#print axioms FiniteRankC0Subspaces.GaussianSlopeLimit.exists_unweighted_attaining_limit
+#check @FiniteRankC0Subspaces.GoodPoint.exists_max
+#print axioms FiniteRankC0Subspaces.GoodPoint.exists_max
+#check @FiniteRankC0Subspaces.GoodPoint.comparison
+#print axioms FiniteRankC0Subspaces.GoodPoint.comparison
+#check @FiniteRankC0Subspaces.GoodPoint.eq_proj
+#print axioms FiniteRankC0Subspaces.GoodPoint.eq_proj
+#check @FiniteRankC0Subspaces.GoodPoint.image_null
+#print axioms FiniteRankC0Subspaces.GoodPoint.image_null
+#check @FiniteRankC0Subspaces.GoodPoint.norm_sub_le_of_isContact
+#print axioms FiniteRankC0Subspaces.GoodPoint.norm_sub_le_of_isContact
+#check @FiniteRankC0Subspaces.GoodPoint.contactShift_eq
+#print axioms FiniteRankC0Subspaces.GoodPoint.contactShift_eq
+#check @FiniteRankC0Subspaces.GoodPoint.lipschitzOnWith_contactShift
+#print axioms FiniteRankC0Subspaces.GoodPoint.lipschitzOnWith_contactShift
+#check @FiniteRankC0Subspaces.GoodPoint.contactShift_image_null
+#print axioms FiniteRankC0Subspaces.GoodPoint.contactShift_image_null
+#check @FiniteRankC0Subspaces.GoodPoint.exists_contact_avoid
+#print axioms FiniteRankC0Subspaces.GoodPoint.exists_contact_avoid
+#check @FiniteRankC0Subspaces.GoodPoint.exists_contact
+#print axioms FiniteRankC0Subspaces.GoodPoint.exists_contact
+#check @FiniteRankC0Subspaces.HighDimContact.hausdorff_ne_zero_of_lipschitz_surj
+#print axioms FiniteRankC0Subspaces.HighDimContact.hausdorff_ne_zero_of_lipschitz_surj
+#check @FiniteRankC0Subspaces.HighDimContact.affine_norm_convexOn
+#print axioms FiniteRankC0Subspaces.HighDimContact.affine_norm_convexOn
+#check @FiniteRankC0Subspaces.HighDimContact.exists_highdim_contact_set
+#print axioms FiniteRankC0Subspaces.HighDimContact.exists_highdim_contact_set
+#check @FiniteRankC0Subspaces.HighDimContact.exists_highdim_common_support
+#print axioms FiniteRankC0Subspaces.HighDimContact.exists_highdim_common_support
+#check @FiniteRankC0Subspaces.HighDimContact.mem_convexHull_of_ball_samples
+#print axioms FiniteRankC0Subspaces.HighDimContact.mem_convexHull_of_ball_samples
+#check @FiniteRankC0Subspaces.HighDimContact.exists_density_convex_cover
+#print axioms FiniteRankC0Subspaces.HighDimContact.exists_density_convex_cover
+#check @FiniteRankC0Subspaces.HighDimContact.exists_two_scale_subspace
+#print axioms FiniteRankC0Subspaces.HighDimContact.exists_two_scale_subspace
+#check @FiniteRankC0Subspaces.KLMW313FiniteRank.exists_unweighted_quadratic_attaining
+#print axioms FiniteRankC0Subspaces.KLMW313FiniteRank.exists_unweighted_quadratic_attaining
+#check @FiniteRankC0Subspaces.KLMW313FiniteRank.mem_closure_rows_of_approx
+#print axioms FiniteRankC0Subspaces.KLMW313FiniteRank.mem_closure_rows_of_approx
+#check @FiniteRankC0Subspaces.KLMW313FiniteRank.shrink_mem_closure_attaining
+#print axioms FiniteRankC0Subspaces.KLMW313FiniteRank.shrink_mem_closure_attaining
+#check @FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_rows_closure
+#print axioms FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_rows_closure
+#check @FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_sameRange_lp
+#print axioms FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_sameRange_lp
+#check @FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_lp
+#print axioms FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_lp
+#check @FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_submodule_lp
+#print axioms FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_submodule_lp
+#check @FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_euclidean_c0
+#print axioms FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_euclidean_c0
+#check @FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_c0
+#print axioms FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_c0
+#check @FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_zeroAtInfty
+#print axioms FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_zeroAtInfty
+#check @FiniteRankC0Subspaces.KLMW313Plane.exists_tangent_of_price_curve
+#print axioms FiniteRankC0Subspaces.KLMW313Plane.exists_tangent_of_price_curve
+#check @FiniteRankC0Subspaces.KLMW313Plane.exists_local_quadratic_attaining
+#print axioms FiniteRankC0Subspaces.KLMW313Plane.exists_local_quadratic_attaining
+#check @FiniteRankC0Subspaces.KLMW313Plane.approx_pairOp_scaled
+#print axioms FiniteRankC0Subspaces.KLMW313Plane.approx_pairOp_scaled
+#check @FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_lp
+#print axioms FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_lp
+#check @FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_submodule_lp
+#print axioms FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_submodule_lp
+#check @FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_zeroAtInfty
+#print axioms FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_zeroAtInfty
+#check @FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_c0
+#print axioms FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_c0
+#check @FiniteRankC0Subspaces.LocalDual.extend_radius
+#print axioms FiniteRankC0Subspaces.LocalDual.extend_radius
+#check @FiniteRankC0Subspaces.LocalDual.recover_pair
+#print axioms FiniteRankC0Subspaces.LocalDual.recover_pair
+#check @FiniteRankC0Subspaces.LocalDual.cap_threshold
+#print axioms FiniteRankC0Subspaces.LocalDual.cap_threshold
+#check @FiniteRankC0Subspaces.LocalGaussian.radial_norm
+#print axioms FiniteRankC0Subspaces.LocalGaussian.radial_norm
+#check @FiniteRankC0Subspaces.LocalGaussian.preserve
+#print axioms FiniteRankC0Subspaces.LocalGaussian.preserve
+#check @FiniteRankC0Subspaces.LocalGaussian.sample
+#print axioms FiniteRankC0Subspaces.LocalGaussian.sample
+#check @FiniteRankC0Subspaces.LocalGaussian.growth
+#print axioms FiniteRankC0Subspaces.LocalGaussian.growth
+#check @FiniteRankC0Subspaces.LocalGaussian.small_price
+#print axioms FiniteRankC0Subspaces.LocalGaussian.small_price
+#check @FiniteRankC0Subspaces.LocalGaussian.pin
+#print axioms FiniteRankC0Subspaces.LocalGaussian.pin
+#check @FiniteRankC0Subspaces.LocalGaussian.moment
+#print axioms FiniteRankC0Subspaces.LocalGaussian.moment
+#check @FiniteRankC0Subspaces.LocalGaussian.telescoping
+#print axioms FiniteRankC0Subspaces.LocalGaussian.telescoping
+#check @FiniteRankC0Subspaces.LocalGaussian.dyadic
+#print axioms FiniteRankC0Subspaces.LocalGaussian.dyadic
+#check @FiniteRankC0Subspaces.LocalGaussian.sum_step
+#print axioms FiniteRankC0Subspaces.LocalGaussian.sum_step
+#check @FiniteRankC0Subspaces.LocalGaussian.signed_error
+#print axioms FiniteRankC0Subspaces.LocalGaussian.signed_error
+#check @FiniteRankC0Subspaces.LocalGaussian.select_scale
+#print axioms FiniteRankC0Subspaces.LocalGaussian.select_scale
+#check @FiniteRankC0Subspaces.LocalGaussian.budget
+#print axioms FiniteRankC0Subspaces.LocalGaussian.budget
+#check @FiniteRankC0Subspaces.LocalGaussian.centered
+#print axioms FiniteRankC0Subspaces.LocalGaussian.centered
+#check @FiniteRankC0Subspaces.RangeReduction.exists_diagonal
+#print axioms FiniteRankC0Subspaces.RangeReduction.exists_diagonal
+#check @FiniteRankC0Subspaces.RangeReduction.cone_expansion
+#print axioms FiniteRankC0Subspaces.RangeReduction.cone_expansion
+#check @FiniteRankC0Subspaces.RangeReduction.form_nonneg
+#print axioms FiniteRankC0Subspaces.RangeReduction.form_nonneg
+#check @FiniteRankC0Subspaces.RangeReduction.eq_mkRows
+#print axioms FiniteRankC0Subspaces.RangeReduction.eq_mkRows
+#check @FiniteRankC0Subspaces.RangeReduction.rowNormSq_neg
+#print axioms FiniteRankC0Subspaces.RangeReduction.rowNormSq_neg
+#check @FiniteRankC0Subspaces.RangeReduction.rowNorm_neg
+#print axioms FiniteRankC0Subspaces.RangeReduction.rowNorm_neg
+#check @FiniteRankC0Subspaces.RangeReduction.abs_le_rowNorm
+#print axioms FiniteRankC0Subspaces.RangeReduction.abs_le_rowNorm
+#check @FiniteRankC0Subspaces.RangeReduction.rowNorm_le_of_unit
+#print axioms FiniteRankC0Subspaces.RangeReduction.rowNorm_le_of_unit
+#check @FiniteRankC0Subspaces.RangeReduction.cap_of_bounds
+#print axioms FiniteRankC0Subspaces.RangeReduction.cap_of_bounds
+#check @FiniteRankC0Subspaces.RangeReduction.rows_eq_zero_of_attaining
+#print axioms FiniteRankC0Subspaces.RangeReduction.rows_eq_zero_of_attaining
+#check @FiniteRankC0Subspaces.RangeReduction.assemble_apply
+#print axioms FiniteRankC0Subspaces.RangeReduction.assemble_apply
+#check @FiniteRankC0Subspaces.RangeReduction.continuous_assemble
+#print axioms FiniteRankC0Subspaces.RangeReduction.continuous_assemble
+#check @FiniteRankC0Subspaces.RangeReduction.mkRows_snd_single
+#print axioms FiniteRankC0Subspaces.RangeReduction.mkRows_snd_single
+#check @FiniteRankC0Subspaces.RangeReduction.return_scalar
+#print axioms FiniteRankC0Subspaces.RangeReduction.return_scalar
+#check @FiniteRankC0Subspaces.RangeReduction.mem_closure_of_contact
+#print axioms FiniteRankC0Subspaces.RangeReduction.mem_closure_of_contact
+#check @FiniteRankC0Subspaces.RangeReduction.zero_mem_target
+#print axioms FiniteRankC0Subspaces.RangeReduction.zero_mem_target
+#check @FiniteRankC0Subspaces.RangeReduction.smul_mem_target
+#print axioms FiniteRankC0Subspaces.RangeReduction.smul_mem_target
+#check @FiniteRankC0Subspaces.RangeReduction.smul_mem_closure
+#print axioms FiniteRankC0Subspaces.RangeReduction.smul_mem_closure
+#check @FiniteRankC0Subspaces.RangeReduction.mem_closure_of_norm_eq_one
+#print axioms FiniteRankC0Subspaces.RangeReduction.mem_closure_of_norm_eq_one
+#check @FiniteRankC0Subspaces.RangeReduction.mem_closure_comp
+#print axioms FiniteRankC0Subspaces.RangeReduction.mem_closure_comp
+#check @FiniteRankC0Subspaces.RangeReduction.mem_closure_attainsNorm_of_dense_rows
+#print axioms FiniteRankC0Subspaces.RangeReduction.mem_closure_attainsNorm_of_dense_rows
+#check @FiniteRankC0Subspaces.RowNorm.mkRows_fst
+#print axioms FiniteRankC0Subspaces.RowNorm.mkRows_fst
+#check @FiniteRankC0Subspaces.RowNorm.mkRows_snd_apply
+#print axioms FiniteRankC0Subspaces.RowNorm.mkRows_snd_apply
+#check @FiniteRankC0Subspaces.RowNorm.rowNormSq_nonneg
+#print axioms FiniteRankC0Subspaces.RowNorm.rowNormSq_nonneg
+#check @FiniteRankC0Subspaces.RowNorm.rowNorm_nonneg
+#print axioms FiniteRankC0Subspaces.RowNorm.rowNorm_nonneg
+#check @FiniteRankC0Subspaces.RowNorm.rowNorm_sq
+#print axioms FiniteRankC0Subspaces.RowNorm.rowNorm_sq
+#check @FiniteRankC0Subspaces.RowNorm.rowNorm_sq_eq_sum
+#print axioms FiniteRankC0Subspaces.RowNorm.rowNorm_sq_eq_sum
+#check @FiniteRankC0Subspaces.RowNorm.rowNorm_le_sum_abs
+#print axioms FiniteRankC0Subspaces.RowNorm.rowNorm_le_sum_abs
+#check @FiniteRankC0Subspaces.RowNorm.abs_sum_mul_le_norm_mul_rowNorm
+#print axioms FiniteRankC0Subspaces.RowNorm.abs_sum_mul_le_norm_mul_rowNorm
+#check @FiniteRankC0Subspaces.RowNorm.opNorm_mkRows_snd_le
+#print axioms FiniteRankC0Subspaces.RowNorm.opNorm_mkRows_snd_le
+#check @FiniteRankC0Subspaces.RowNorm.rowNorm_le_opNorm_mkRows_snd
+#print axioms FiniteRankC0Subspaces.RowNorm.rowNorm_le_opNorm_mkRows_snd
+#check @FiniteRankC0Subspaces.RowNorm.cap_slab_bound
+#print axioms FiniteRankC0Subspaces.RowNorm.cap_slab_bound
+#check @FiniteRankC0Subspaces.RowNorm.norm_rowVec
+#print axioms FiniteRankC0Subspaces.RowNorm.norm_rowVec
+#check @FiniteRankC0Subspaces.RowNorm.rowNorm_sub_le
+#print axioms FiniteRankC0Subspaces.RowNorm.rowNorm_sub_le
+#check @FiniteRankC0Subspaces.RowNorm.rowNorm_add_le
+#print axioms FiniteRankC0Subspaces.RowNorm.rowNorm_add_le
+#check @FiniteRankC0Subspaces.RowNorm.rowNorm_smul
+#print axioms FiniteRankC0Subspaces.RowNorm.rowNorm_smul
+#check @FiniteRankC0Subspaces.RowNorm.rowNorm_le_sqrt_card_mul
+#print axioms FiniteRankC0Subspaces.RowNorm.rowNorm_le_sqrt_card_mul
+#check @FiniteRankC0Subspaces.SecondOrder.exists_proj
+#print axioms FiniteRankC0Subspaces.SecondOrder.exists_proj
+#check @FiniteRankC0Subspaces.SecondOrder.zero_mem_dualBall
+#print axioms FiniteRankC0Subspaces.SecondOrder.zero_mem_dualBall
+#check @FiniteRankC0Subspaces.SecondOrder.isClosed_dualBall
+#print axioms FiniteRankC0Subspaces.SecondOrder.isClosed_dualBall
+#check @FiniteRankC0Subspaces.SecondOrder.convex_dualBall
+#print axioms FiniteRankC0Subspaces.SecondOrder.convex_dualBall
+#check @FiniteRankC0Subspaces.SecondOrder.exists_norming
+#print axioms FiniteRankC0Subspaces.SecondOrder.exists_norming
+#check @FiniteRankC0Subspaces.SecondOrder.proj_add_eq
+#print axioms FiniteRankC0Subspaces.SecondOrder.proj_add_eq
+#check @FiniteRankC0Subspaces.SecondOrder.norming_of_proj
+#print axioms FiniteRankC0Subspaces.SecondOrder.norming_of_proj
+#check @FiniteRankC0Subspaces.SecondOrder.subgradient_lipschitz
+#print axioms FiniteRankC0Subspaces.SecondOrder.subgradient_lipschitz
+#check @FiniteRankC0Subspaces.SecondOrder.increment_le
+#print axioms FiniteRankC0Subspaces.SecondOrder.increment_le
+#check @FiniteRankC0Subspaces.SecondOrder.second_order
+#print axioms FiniteRankC0Subspaces.SecondOrder.second_order

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FiniteRankC0Subspaces.klmw313_finiteRank_sameRange_lp",
+    "FiniteRankC0Subspaces.klmw313_finiteRank_zeroAtInfty",
+    "FiniteRankC0Subspaces.klmw313_finiteRank_c0",
+    "FiniteRankC0Subspaces.klmw313_approximable_zeroAtInfty",
+    "FiniteRankC0Subspaces.klmw313_euclidean_c0",
+    "FiniteRankC0Subspaces.klmw313_plane_lp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

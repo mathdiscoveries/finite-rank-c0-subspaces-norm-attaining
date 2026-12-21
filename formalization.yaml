@@ -1,0 +1,306 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Density of Finite-Rank Norm-Attaining Operators on Closed Subspaces of c₀(Γ)"
+  description: >-
+    Unconditional pure-kernel Lean 4 + Mathlib formalization resolving Problem
+    3.13 of Kadets, López, Martín, and Werner (arXiv:1905.08272) for all
+    finite-rank bounded linear operators on arbitrary closed real linear
+    subspaces of c₀(Γ). Across 6 compared specifications (2 main theorems, 2
+    canonical Banach formulations, and 2 corollaries; zero external hypotheses),
+    proves that for every index set Γ, every closed real linear subspace
+    X ⊆ c₀(Γ, ℝ) with the inherited supremum norm, and every real normed space
+    Y, every finite-rank bounded linear operator T : X → Y lies in the
+    operator-norm closure of norm-attaining finite-rank operators S with
+    im(S) ⊆ im(T); packages the discrete C₀(Γ) and canonical c₀(Γ) Banach
+    formulations; extends density by closure to all approximable operators into
+    real Banach targets Y and to NA(X, ℓ₂ᵏ) for all k; and establishes the plane
+    case NA(X, ℓ₂²) without completeness of X. All six compared specifications
+    are proved in pure-kernel Lean 4 with standard axioms only and zero external
+    hypotheses.
+    https://mathdiscoveries.org/results/finite-rank-c0-subspaces-norm-attaining
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.FA"]
+  msc2020: ["46B04", "46B20", "47A30"]
+
+sources:
+  - title: "Density of finite-rank norm-attaining operators on arbitrary closed subspaces of c₀(Γ)"
+    authors:
+      - "Tyler B. Hughes"
+    type: original-proof
+    location: "https://mathdiscoveries.org/results/finite-rank-c0-subspaces-norm-attaining"
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Original formalization establishing 6 compared specifications (2 main
+      theorems, 2 canonical Banach formulations, and 2 corollaries) in
+      pure-kernel Lean 4 + Mathlib resolving Problem 3.13 of Kadets, López,
+      Martín, and Werner (arXiv:1905.08272) for all finite-rank operators on all
+      closed real linear subspaces of c₀(Γ). AI systems generated and checked
+      this work. No human mathematician has yet refereed the proof.
+  - title: "Norm attaining operators of finite rank"
+    authors:
+      - "Vladimir Kadets"
+      - "Ginés López"
+      - "Miguel Martín"
+      - "Dirk Werner"
+    id: "https://arxiv.org/abs/1905.08272"
+    type: paper
+    location: "arXiv:1905.08272v2 (Problem 3.13); The Mathematical Legacy of Victor Lomonosov: Operator Theory, Advances in Analysis and Geometry 2, De Gruyter (2020), pp. 157-188, doi:10.1515/9783110656756-013"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Open-access preprint read directly: poses Problem 3.13 on density of
+      finite-rank norm-attaining operators from arbitrary closed subspaces of
+      c₀, covering, in particular, proximinal finite-codimensional subspaces
+      (Example 3.12(a)).
+  - title: "A Banach space whose set of norm-attaining functionals is algebraically trivial"
+    authors:
+      - "Miguel Martín"
+    id: "https://doi.org/10.1016/j.jfa.2024.110815"
+    type: paper
+    location: "J. Funct. Anal. 288 (2025), 110815; arXiv:2406.07273"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Open-access arXiv preprint read directly: constructs an equivalent renorming
+      of c₀ with no two-dimensional subspace of norm-attaining functionals.
+  - title: "Norm-attaining operators on renormings of c₀"
+    authors:
+      - "Manwook Han"
+      - "Miguel Martín"
+      - "Daniel L. Rodríguez-Vidanes"
+    id: "https://arxiv.org/abs/2611.28352"
+    type: paper
+    location: "arXiv:2611.28352v2 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Open-access preprint read directly: studies norm-attaining operators on
+      Read's space and Martin's space while its introduction describes the
+      general finite-rank problem as open.
+  - title: "OpenAI_AP_BAP_Functional_Analysis_Complete_"
+    authors:
+      - "Yicen Ma"
+    id: "https://doi.org/10.5281/zenodo.23889700"
+    type: other
+    location: "Zenodo record 23889700 (2026): NA01 Theorem 1.1 (PDF pp. 103, 109-110), NA05 Theorem 4.1 (PDF p. 137), NA08 §5 (PDF p. 155)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Open-access Zenodo PDF read directly: NA01 Theorem 1.1 proves compact and
+      finite-rank norm-attaining density on finite-codimensional closed
+      subspaces of standard c₀ via tail-constraint induction and face reduction;
+      NA05 Theorem 4.1 covers c₀-sums of single-constraint finite-codimensional
+      blocks; NA08 §5 states a Hilbert-range longitudinal/transverse target
+      without constructing it on general Banach sources; none settles arbitrary
+      closed subspaces of c₀ (KLMW Problem 3.13).
+  - title: "Range strongly exposing operators between Banach spaces"
+    authors:
+      - "Geunsu Choi"
+      - "Helena del Río"
+      - "Audrey Fovelle"
+      - "Mingu Jung"
+      - "Miguel Martín"
+    id: "https://arxiv.org/abs/2503.18581"
+    type: paper
+    location: "arXiv:2503.18581v2 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Related work on range strongly exposing operators; abstract and metadata
+      inspected via literature search.
+  - title: "Integral representations of projective norm-attaining tensors"
+    authors:
+      - "Ramón J. Aliaga"
+      - "Sheldon Dantas"
+      - "Juan Guerrero-Viu"
+      - "Mingu Jung"
+      - "Óscar Roldán"
+    id: "https://arxiv.org/abs/2602.23796"
+    type: paper
+    location: "arXiv:2602.23796v1 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Related work on integral projective norm-attaining tensors; abstract and
+      metadata inspected via literature search.
+  - title: "Rank-one perturbations and norm-attaining operators"
+    authors:
+      - "Mingu Jung"
+      - "Gonzalo Martínez-Cervantes"
+      - "Abraham Rueda Zoca"
+    id: "https://doi.org/10.1007/s00209-024-03458-z"
+    type: paper
+    location: "Math. Z. (2024), doi:10.1007/s00209-024-03458-z"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Related work on norm attainment via rank-one perturbations; metadata
+      inspected via literature search; full text not read.
+  - title: "On quasi norm attaining operators between Banach spaces"
+    authors:
+      - "Geunsu Choi"
+      - "Yun Sung Choi"
+      - "Mingu Jung"
+      - "Miguel Martín"
+    id: "https://doi.org/10.1007/s13398-022-01281-x"
+    type: paper
+    location: "Rev. R. Acad. Cienc. Exactas Fís. Nat. Ser. A Mat. RACSAM 116 (2022)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Related work characterizing RNP via quasi norm-attaining operators;
+      metadata inspected via literature search; full text not read.
+  - title: "Bollobás-type theorems for range strongly exposing operators"
+    authors:
+      - "Helena del Río"
+    id: "https://doi.org/10.1007/s13398-026-01928-z"
+    type: paper
+    location: "Rev. R. Acad. Cienc. Exactas Fís. Nat. Ser. A Mat. RACSAM 120 (2026), Paper No. 130"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Related work on Bishop-Phelps-Bollobás properties for range strongly
+      exposing operators; metadata inspected via literature search; full text
+      not read.
+  - title: "A proof that every Banach space is subreflexive"
+    authors:
+      - "Errett Bishop"
+      - "R. R. Phelps"
+    id: "https://doi.org/10.1090/S0002-9904-1961-10514-4"
+    type: paper
+    location: "Bull. Amer. Math. Soc. 67(1) (1961), 97-98"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Classical Bishop-Phelps density theorem for norm-attaining functionals on
+      real Banach spaces; metadata and secondary citation.
+  - title: "On operators which attain their norm"
+    authors:
+      - "Joram Lindenstrauss"
+    id: "https://doi.org/10.1007/BF02759700"
+    type: paper
+    location: "Israel J. Math. 1(3) (1963), 139-148"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Foundational theory of norm-attaining operators and properties (A) and
+      (B); metadata and secondary citation.
+  - title: "Proximinality in subspaces of c₀"
+    authors:
+      - "Gilles Godefroy"
+      - "V. Indumathi"
+    id: "https://doi.org/10.1006/jath.1999.3382"
+    type: paper
+    location: "J. Approx. Theory 101(2) (1999), 175-181"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proves NA(X) is linear for finite-codimensional proximinal subspaces of
+      c₀ and exhibits a closed hyperplane where linearity fails; cited via
+      KLMW (2020), p. 15.
+  - title: "Norm-attaining compact operators"
+    authors:
+      - "Miguel Martín"
+    id: "https://doi.org/10.1016/j.jfa.2014.05.019"
+    type: paper
+    location: "J. Funct. Anal. 267(5) (2014), 1585-1592; arXiv:1306.1155"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Open-access preprint arXiv:1306.1155 read directly (pp. 3-4, Proposition
+      3 and Corollary 4): shows that for every closed subspace X of c₀ whose
+      dual fails the approximation property there exist a Banach space Y and a
+      compact operator outside the closure of norm-attaining operators, even
+      for domains with a Schauder basis.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proved in Lean 4 + Mathlib with standard axioms only (zero sorry in
+    Solution.lean and the FiniteRankC0Subspaces library, zero native_decide;
+    Challenge.lean intentionally holds 6 Palomar Comparator sorry placeholders).
+    Coverage by this package's Palomar comparison: all 6 compared specifications
+    in Challenge.lean (2 main theorems, 2 canonical Banach formulations, and 2
+    corollaries) are proved in Solution.lean and backed by
+    FiniteRankC0Subspaces/*.lean and FiniteRankC0Subspaces/Verify.lean (337
+    explicitly listed #print axioms queries audited), with 0 external hypotheses
+    and 0 outside-Lean barriers documented in FiniteRankC0Subspaces/BARRIERS.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build VM"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery and Lean 4 specification/proof formalization. The archived receipt (FiniteRankC0Subspaces/receipt.json) records a cloud Lean 4 kernel audit of the FiniteRankC0Subspaces library (via FiniteRankC0Subspaces/Verify.lean) and specification comparison against Challenge.lean (which holds Palomar Comparator sorry placeholders). Independent Palomar Comparator verification of Solution.lean against Challenge.lean will take place as a future step in the Palomar submission pipeline after submission."
+    - method: agent
+      models: []
+      framework: "AI systems (statement-fidelity audit)"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud API"
+      prompting_notes: "Automated statement-fidelity review mapped the 6 formal Lean 4 theorem statements and all 4 project-local definitions in Challenge.lean against their informal claims, paired with definition tests and hypothesis-satisfiability witnesses in FiniteRankC0Subspaces/Sanity.lean."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 6 compared specifications (2 main theorems, 2 canonical Banach formulations, and 2 corollaries). Scope boundaries (real scalars, approximable vs compact operators without AP, arbitrary Banach domains outside c₀(Γ)) are documented in FiniteRankC0Subspaces/BARRIERS.md and README.md."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    Exposes 6 compared specifications in Challenge.lean (2 main theorems, 2
+    canonical Banach formulations, and 2 corollaries; Challenge.lean
+    intentionally holds Palomar Comparator sorry placeholders) proved in
+    Solution.lean and the audited FiniteRankC0Subspaces library modules listed
+    in FiniteRankC0Subspaces/Verify.lean (zero sorry in Solution.lean and the
+    audited library, zero native_decide, standard axioms only); comparator.json
+    restricts all 6 compared theorems to the standard axioms. The archived
+    receipt (FiniteRankC0Subspaces/receipt.json) records a Lean 4 kernel audit
+    of the FiniteRankC0Subspaces library (via FiniteRankC0Subspaces/Verify.lean)
+    and a specification comparison against Challenge.lean; independent Palomar
+    Comparator verification of Solution.lean against Challenge.lean will take
+    place in the Palomar submission pipeline after submission. An automated
+    statement-fidelity assessment mapped all 6 formal Lean theorem statements
+    and 4 project-local definitions against their informal mathematical
+    statements, backed by FiniteRankC0Subspaces/Sanity.lean. No human
+    mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "FiniteRankC0Subspaces"
+  theorems:
+    - name: "klmw313_finiteRank_sameRange_lp"
+      informal: "For every index set Gamma, real Banach space X linearly isometric to a subspace of c_0(Gamma, R) inside lp top, real normed space Y, and finite-rank T : X -> Y, T lies in the operator-norm closure of norm-attaining finite-rank operators S with range(S) <= range(T)."
+    - name: "klmw313_finiteRank_zeroAtInfty"
+      informal: "For every discrete topological space Gamma, real Banach space E linearly isometric to a subspace of ZeroAtInftyContinuousMap Gamma R, real Banach space Y, and finite-rank T : E -> Y, T lies in the operator-norm closure of norm-attaining finite-rank operators S with range(S) <= range(T)."
+    - name: "klmw313_finiteRank_c0"
+      informal: "For every index set Gamma, real Banach space E linearly isometric to a subspace of C0Space Gamma, real Banach space Y, and finite-rank T : E -> Y, T lies in the operator-norm closure of norm-attaining finite-rank operators S with range(S) <= range(T)."
+    - name: "klmw313_approximable_zeroAtInfty"
+      informal: "For every discrete topological space Gamma, real Banach space E linearly isometric to a subspace of ZeroAtInftyContinuousMap Gamma R, real Banach space Y, and approximable T in closure {F | IsFiniteRank F}, T lies in the operator-norm closure of norm-attaining finite-rank operators."
+    - name: "klmw313_euclidean_c0"
+      informal: "For every k : Nat, index set Gamma, and real Banach space E linearly isometric to a subspace of C0Space Gamma, norm-attaining operators NA(E, l_2^k) are dense in L(E, l_2^k)."
+    - name: "klmw313_plane_lp"
+      informal: "For every index set Gamma, real normed space X (not necessarily complete) linearly isometric to a subspace of c_0(Gamma, R) inside lp top, and T : X -> l_2^2, T lies in the operator-norm closure of NA(X, l_2^2)."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

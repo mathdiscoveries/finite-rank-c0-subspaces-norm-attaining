@@ -1,0 +1,126 @@
+{
+  "schema_version": 2,
+  "target": "FiniteRankC0Subspaces",
+  "spec_module": "Challenge",
+  "sources_sha256": "dd4f71773bdcf7f4f8baf06eababa3c44a2f20c0cf92d58915197407558112aa",
+  "discipline": "pure-math",
+  "scope": {
+    "axiom_reports": 337,
+    "specification_definitions": 4,
+    "compared_theorems": 6,
+    "supporting": 331,
+    "note": "axiom_reports counts the 337 explicitly listed #print axioms queries in Verify.lean, not every public declaration in Mathlib or Sanity."
+  },
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "out_of_scope_note": "The six compared statements concern real spaces. C1 allows normed targets, C2–C4 require Banach targets and C6 allows an incomplete domain. No claim is counted for arbitrary compact maps, complex spaces, general renormings or historical priority.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "For every index set `Γ` (countable or uncountable), every real Banach space `X` linearly isometric via `j : X →ₗᵢ[ℝ] lp (fun _ : Γ => ℝ) ⊤` to a closed subspace of `c₀(Γ, ℝ)` (`∀ x, Tendsto (fun γ => j x γ) cofinite (𝓝 0)`), every real normed space `Y` (not necessarily complete), and every finite-rank bounded linear operator `T : X →L[ℝ] Y`, `T` lies in the operator-norm closure of `{S : X →L[ℝ] Y | LinearMap.range S.toLinearMap ≤ LinearMap.range T.toLinearMap ∧ IsFiniteRank S ∧ AttainsNorm S}`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FiniteRankC0Subspaces.klmw313_finiteRank_sameRange_lp",
+      "lean_statement_sha256": "5c5e8a2bc308f539097fa5307aea98488a505a8a1d9164e8faa9b3ccec9f508a",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FiniteRankC0Subspaces.Sanity.witness_klmw313_finiteRank_sameRange_lp"
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "For every discrete topological space `Γ`, every real Banach space `E` linearly isometric to a subspace of `C₀(Γ, ℝ)` (`ZeroAtInftyContinuousMap Γ ℝ`), every real Banach space `Y`, and every finite-rank bounded linear operator `T : E →L[ℝ] Y`, `T` lies in the operator-norm closure of norm-attaining finite-rank operators `S : E →L[ℝ] Y` with `LinearMap.range S.toLinearMap ≤ LinearMap.range T.toLinearMap`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FiniteRankC0Subspaces.klmw313_finiteRank_zeroAtInfty",
+      "lean_statement_sha256": "47e65370a691fe46682a18eb08ecacb91a2154c7be08bdc5490e3a9b9c44a88c",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FiniteRankC0Subspaces.Sanity.witness_klmw313_finiteRank_zeroAtInfty"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For every index set `Γ`, every real Banach space `E` linearly isometric to a subspace of `C0Space Γ` (`c0Submodule Γ ⊆ ℓ_∞(Γ, ℝ)`), every real Banach space `Y`, and every finite-rank bounded linear operator `T : E →L[ℝ] Y`, `T` lies in the operator-norm closure of norm-attaining finite-rank operators `S : E →L[ℝ] Y` with `LinearMap.range S.toLinearMap ≤ LinearMap.range T.toLinearMap`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FiniteRankC0Subspaces.klmw313_finiteRank_c0",
+      "lean_statement_sha256": "3a2eb71c841a6fce160ca586d7a445434e21f65f4933b3cef4d6d2f5bec1d0e5",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FiniteRankC0Subspaces.Sanity.witness_klmw313_finiteRank_c0"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "For every discrete topological space `Γ`, every real Banach space `E` linearly isometric to a subspace of `C₀(Γ, ℝ)`, every real Banach space `Y`, and every approximable bounded linear operator `T ∈ closure {F : E →L[ℝ] Y | IsFiniteRank F}`, `T` lies in the operator-norm closure of norm-attaining finite-rank operators `S : E →L[ℝ] Y`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FiniteRankC0Subspaces.klmw313_approximable_zeroAtInfty",
+      "lean_statement_sha256": "65343dc57f1dd3e5b12d1b6272c5cafb51a00633faad6d20667ac3f40bb5660b",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FiniteRankC0Subspaces.Sanity.witness_klmw313_approximable_zeroAtInfty"
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "For every dimension `k : ℕ`, every index set `Γ`, and every real Banach space `E` linearly isometric to a subspace of `C0Space Γ`, the norm-attaining operators `NA(E, ℓ₂ᵏ)` are operator-norm dense in `L(E, ℓ₂ᵏ)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FiniteRankC0Subspaces.klmw313_euclidean_c0",
+      "lean_statement_sha256": "2123c3498f836d373eff72ff41a40a24da8dac7b4a418be14884701d285baa68",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FiniteRankC0Subspaces.Sanity.witness_klmw313_euclidean_c0"
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "For every index set `Γ`, every real normed space `X` (not necessarily complete) linearly isometric via `j : X →ₗᵢ[ℝ] lp (fun _ : Γ => ℝ) ⊤` to a linear subspace of `c₀(Γ, ℝ)` (`∀ x, Tendsto (fun γ => j x γ) cofinite (𝓝 0)`), and every bounded linear operator `T : X →L[ℝ] ℓ₂²`, `T` lies in the operator-norm closure of norm-attaining operators `NA(X, ℓ₂²)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FiniteRankC0Subspaces.klmw313_plane_lp",
+      "lean_statement_sha256": "187d2ad6a1ed87825fc7d5f9b384d7ef5f0bfb2d3851dd5d5e92275b8bf637af",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FiniteRankC0Subspaces.Sanity.witness_klmw313_plane_lp"
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "FiniteRankC0Subspaces.AttainsNorm",
+      "discipline": "pure-math",
+      "canonical_reference": "Attainment of the operator norm on the closed unit ball of a real normed space, Challenge.lean and Defs.lean.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The equality uses the norm of S itself. For nonzero S the bound forces unit norm. Zero on the zero domain attains at zero. Sanity tests the identity and the nonattaining dyadic functional."
+    },
+    {
+      "decl": "FiniteRankC0Subspaces.C0Space",
+      "discipline": "pure-math",
+      "canonical_reference": "The real Banach space c₀(Γ) with the supremum norm in sources/target.md.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The subtype inherits the lp supremum norm. Defs.lean proves closedness and completeness. Coordinate vectors lie in it and constant one on ℕ does not."
+    },
+    {
+      "decl": "FiniteRankC0Subspaces.IsFiniteRank",
+      "discipline": "pure-math",
+      "canonical_reference": "Finite real dimension of the image of a bounded linear map, as in sources/target.md and Mathlib LinearMap.range.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The underlying linear map has the actual range as a submodule. Rank zero is included. The identities on ℝ and c₀(ℕ) separate finite and infinite rank."
+    },
+    {
+      "decl": "FiniteRankC0Subspaces.c0Submodule",
+      "discipline": "pure-math",
+      "canonical_reference": "Bounded real functions vanishing at infinity on an arbitrary discrete index set, sources/target.md.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Filter.cofinite means that every positive threshold has a finite exceptional set. This allows uncountable indices and infinite support, and agrees with the cocompact condition on discrete spaces."
+    }
+  ],
+  "footgun_signoffs": [],
+  "external_hypotheses": [],
+  "open_problems": []
+}

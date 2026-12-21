@@ -1,0 +1,18 @@
+{
+  "schema": "comparator-roles/1",
+  "comparator": "comparator.json",
+  "roles_doc": {
+    "core": "principal theorem proved by an independent density argument (general finite-rank density with range containment on closed subspaces of c_0(Gamma), and the standalone non-complete Euclidean plane theorem)",
+    "formulation": "canonical Banach-target repackaging of the general finite-rank density theorem via discrete C_0(Gamma, R) or canonical C0Space Gamma isometries",
+    "corollary": "direct consequence derived from the general finite-rank theorem (closure to approximable operators into Banach Y, and specialization to finite-dimensional Euclidean targets l_2^k)"
+  },
+  "roles": {
+    "FiniteRankC0Subspaces.klmw313_finiteRank_sameRange_lp": "core",
+    "FiniteRankC0Subspaces.klmw313_finiteRank_zeroAtInfty": "formulation",
+    "FiniteRankC0Subspaces.klmw313_finiteRank_c0": "formulation",
+    "FiniteRankC0Subspaces.klmw313_approximable_zeroAtInfty": "corollary",
+    "FiniteRankC0Subspaces.klmw313_euclidean_c0": "corollary",
+    "FiniteRankC0Subspaces.klmw313_plane_lp": "core"
+  },
+  "note": "All 6 compared declarations in comparator.json are proved in pure-kernel Lean 4 with zero external hypotheses: 2 main theorems (core), 2 canonical Banach-target formulations, and 2 corollaries."
+}

@@ -1,0 +1,98 @@
+{
+  "title": "FiniteRankC0Subspaces: Pure-Kernel Lean 4 Resolution of KLMW (2020) Problem 3.13",
+  "description": "Pure-kernel Lean 4 formalization resolving Problem 3.13 of Kadets, López, Martín, and Werner (2020) for all finite-rank bounded linear operators on arbitrary closed real linear subspaces of c₀(Γ), with range containment, approximable-operator closure, finite-dimensional Euclidean targets, and a non-complete plane formulation. All six compared specifications (2 main theorems, 2 canonical Banach formulations, and 2 corollaries) are verified in Lean 4 (v4.35.0) using only the three standard axioms and zero external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "functional analysis",
+    "Banach spaces",
+    "norm-attaining operators",
+    "finite-rank operators",
+    "c0 subspaces"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:1905.08272",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1515/9783110656756-013",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jfa.2024.110815",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2611.28352",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.5281/zenodo.23889700",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2503.18581",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2602.23796",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s00209-024-03458-z",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s13398-022-01281-x",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s13398-026-01928-z",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/finite-rank-c0-subspaces-norm-attaining",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0002-9904-1961-10514-4",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF02759700",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1006/jath.1999.3382",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jfa.2014.05.019",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

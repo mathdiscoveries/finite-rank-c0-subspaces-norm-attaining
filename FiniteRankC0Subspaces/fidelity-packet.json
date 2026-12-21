@@ -1,0 +1,77 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "FiniteRankC0Subspaces.AttainsNorm",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    [inst : NormedAddCommGroup X] →\n      [inst_1 : NormedSpace ℝ X] → [inst_2 : NormedAddCommGroup Y] → [inst_3 : NormedSpace ℝ Y] → (X →L[ℝ] Y) → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n    (S : X →L[ℝ] Y) =>\n  ∃ (x : X), ‖x‖ ≤ 1 ∧ ‖S x‖ = ‖S‖",
+      "value_typed": "fun {X : Type u_1} {Y : Type u_2} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n    (S : X →L[ℝ] Y) =>\n  ∃ (x : X), ‖x‖ ≤ 1 ∧ ‖(S : X → Y) x‖ = ‖S‖"
+    },
+    {
+      "kind": "def",
+      "name": "FiniteRankC0Subspaces.C0Space",
+      "type": "Type u_1 → Type u_1",
+      "value": "fun (Γ : Type u_1) => ↥(FiniteRankC0Subspaces.c0Submodule Γ)"
+    },
+    {
+      "kind": "def",
+      "name": "FiniteRankC0Subspaces.IsFiniteRank",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    [inst : NormedAddCommGroup X] →\n      [inst_1 : NormedSpace ℝ X] → [inst_2 : NormedAddCommGroup Y] → [inst_3 : NormedSpace ℝ Y] → (X →L[ℝ] Y) → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n    (T : X →L[ℝ] Y) =>\n  FiniteDimensional ℝ ↥(↑T).range",
+      "value_typed": "fun {X : Type u_1} {Y : Type u_2} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n    (T : X →L[ℝ] Y) =>\n  FiniteDimensional ℝ ↥(↑T : X →ₗ[ℝ] Y).range"
+    },
+    {
+      "equations": [
+        {
+          "name": "FiniteRankC0Subspaces.c0Submodule.eq_1",
+          "statement": "∀ (Γ : Type u_1), FiniteRankC0Subspaces.c0Submodule Γ = { carrier := {x : ↥(lp (fun (x : Γ) => ℝ) ⊤) | Filter.Tendsto (fun (j : Γ) => (↑x : (i : Γ) → (fun (x : Γ) => ℝ) i) j) Filter.cofinite (nhds 0)}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "FiniteRankC0Subspaces.c0Submodule",
+      "type": "(Γ : Type u_1) → Submodule ℝ ↥(lp (fun (x : Γ) => ℝ) ⊤)",
+      "value": "fun (Γ : Type u_1) =>\n  { carrier := {x : ↥(lp (fun (x : Γ) => ℝ) ⊤) | Filter.Tendsto (fun (j : Γ) => ↑x j) Filter.cofinite (nhds 0)},\n    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }",
+      "value_typed": "fun (Γ : Type u_1) =>\n  {\n    carrier :=\n      {x : ↥(lp (fun (x : Γ) => ℝ) ⊤) |\n        Filter.Tendsto (fun (j : Γ) => (↑x : (i : Γ) → (fun (x : Γ) => ℝ) i) j) Filter.cofinite (nhds 0)},\n    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }"
+    }
+  ],
+  "footguns": [],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "FiniteRankC0Subspaces.klmw313_approximable_zeroAtInfty",
+      "statement": "∀ {Γ E Y : Type} [inst : TopologicalSpace Γ] [DiscreteTopology Γ] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [CompleteSpace E] [inst_5 : NormedAddCommGroup Y] [inst_6 : NormedSpace ℝ Y] [CompleteSpace Y] (j : E →ₗᵢ[ℝ] ZeroAtInftyContinuousMap Γ ℝ), ∀ T ∈ closure {F : E →L[ℝ] Y | FiniteRankC0Subspaces.IsFiniteRank F}, T ∈ closure {S : E →L[ℝ] Y | FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}",
+      "statement_sha256": "65343dc57f1dd3e5b12d1b6272c5cafb51a00633faad6d20667ac3f40bb5660b"
+    },
+    {
+      "name": "FiniteRankC0Subspaces.klmw313_euclidean_c0",
+      "statement": "∀ (k : ℕ) {Γ E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E] (j : E →ₗᵢ[ℝ] FiniteRankC0Subspaces.C0Space Γ) (T : E →L[ℝ] EuclideanSpace ℝ (Fin k)), T ∈ closure {S : E →L[ℝ] EuclideanSpace ℝ (Fin k) | FiniteRankC0Subspaces.AttainsNorm S}",
+      "statement_sha256": "2123c3498f836d373eff72ff41a40a24da8dac7b4a418be14884701d285baa68"
+    },
+    {
+      "name": "FiniteRankC0Subspaces.klmw313_finiteRank_c0",
+      "statement": "∀ {Γ E Y : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E] [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace ℝ Y] [CompleteSpace Y] (j : E →ₗᵢ[ℝ] FiniteRankC0Subspaces.C0Space Γ) (T : E →L[ℝ] Y), FiniteRankC0Subspaces.IsFiniteRank T → T ∈ closure {S : E →L[ℝ] Y | (↑S).range ≤ (↑T).range ∧ FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}",
+      "statement_sha256": "3a2eb71c841a6fce160ca586d7a445434e21f65f4933b3cef4d6d2f5bec1d0e5",
+      "statement_typed": "∀ {Γ E Y : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E] [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace ℝ Y] [CompleteSpace Y] (j : E →ₗᵢ[ℝ] FiniteRankC0Subspaces.C0Space Γ) (T : E →L[ℝ] Y), FiniteRankC0Subspaces.IsFiniteRank T → T ∈ closure {S : E →L[ℝ] Y | (↑S : E →ₗ[ℝ] Y).range ≤ (↑T : E →ₗ[ℝ] Y).range ∧ FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}"
+    },
+    {
+      "name": "FiniteRankC0Subspaces.klmw313_finiteRank_sameRange_lp",
+      "statement": "∀ {Γ : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [CompleteSpace X] [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace ℝ Y] (j : X →ₗᵢ[ℝ] ↥(lp (fun (x : Γ) => ℝ) ⊤)), (∀ (x : X), Filter.Tendsto (fun (γ : Γ) => ↑(j x) γ) Filter.cofinite (nhds 0)) → ∀ (T : X →L[ℝ] Y), FiniteRankC0Subspaces.IsFiniteRank T → T ∈ closure {S : X →L[ℝ] Y | (↑S).range ≤ (↑T).range ∧ FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}",
+      "statement_sha256": "5c5e8a2bc308f539097fa5307aea98488a505a8a1d9164e8faa9b3ccec9f508a",
+      "statement_typed": "∀ {Γ : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [CompleteSpace X] [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace ℝ Y] (j : X →ₗᵢ[ℝ] ↥(lp (fun (x : Γ) => ℝ) ⊤)), (∀ (x : X), Filter.Tendsto (fun (γ : Γ) => (↑((j : X → ↥(lp (fun (x : Γ) => ℝ) ⊤)) x) : (i : Γ) → (fun (x : Γ) => ℝ) i) γ) Filter.cofinite (nhds 0)) → ∀ (T : X →L[ℝ] Y), FiniteRankC0Subspaces.IsFiniteRank T → T ∈ closure {S : X →L[ℝ] Y | (↑S : X →ₗ[ℝ] Y).range ≤ (↑T : X →ₗ[ℝ] Y).range ∧ FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}"
+    },
+    {
+      "name": "FiniteRankC0Subspaces.klmw313_finiteRank_zeroAtInfty",
+      "statement": "∀ {Γ E Y : Type} [inst : TopologicalSpace Γ] [DiscreteTopology Γ] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [CompleteSpace E] [inst_5 : NormedAddCommGroup Y] [inst_6 : NormedSpace ℝ Y] [CompleteSpace Y] (j : E →ₗᵢ[ℝ] ZeroAtInftyContinuousMap Γ ℝ) (T : E →L[ℝ] Y), FiniteRankC0Subspaces.IsFiniteRank T → T ∈ closure {S : E →L[ℝ] Y | (↑S).range ≤ (↑T).range ∧ FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}",
+      "statement_sha256": "47e65370a691fe46682a18eb08ecacb91a2154c7be08bdc5490e3a9b9c44a88c",
+      "statement_typed": "∀ {Γ E Y : Type} [inst : TopologicalSpace Γ] [DiscreteTopology Γ] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [CompleteSpace E] [inst_5 : NormedAddCommGroup Y] [inst_6 : NormedSpace ℝ Y] [CompleteSpace Y] (j : E →ₗᵢ[ℝ] ZeroAtInftyContinuousMap Γ ℝ) (T : E →L[ℝ] Y), FiniteRankC0Subspaces.IsFiniteRank T → T ∈ closure {S : E →L[ℝ] Y | (↑S : E →ₗ[ℝ] Y).range ≤ (↑T : E →ₗ[ℝ] Y).range ∧ FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}"
+    },
+    {
+      "name": "FiniteRankC0Subspaces.klmw313_plane_lp",
+      "statement": "∀ {Γ : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun (x : Γ) => ℝ) ⊤)), (∀ (x : X), Filter.Tendsto (fun (γ : Γ) => ↑(j x) γ) Filter.cofinite (nhds 0)) → ∀ (T : X →L[ℝ] EuclideanSpace ℝ (Fin 2)), T ∈ closure {S : X →L[ℝ] EuclideanSpace ℝ (Fin 2) | FiniteRankC0Subspaces.AttainsNorm S}",
+      "statement_sha256": "187d2ad6a1ed87825fc7d5f9b384d7ef5f0bfb2d3851dd5d5e92275b8bf637af",
+      "statement_typed": "∀ {Γ : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun (x : Γ) => ℝ) ⊤)), (∀ (x : X), Filter.Tendsto (fun (γ : Γ) => (↑((j : X → ↥(lp (fun (x : Γ) => ℝ) ⊤)) x) : (i : Γ) → (fun (x : Γ) => ℝ) i) γ) Filter.cofinite (nhds 0)) → ∀ (T : X →L[ℝ] EuclideanSpace ℝ (Fin 2)), T ∈ closure {S : X →L[ℝ] EuclideanSpace ℝ (Fin 2) | FiniteRankC0Subspaces.AttainsNorm S}"
+    }
+  ]
+}

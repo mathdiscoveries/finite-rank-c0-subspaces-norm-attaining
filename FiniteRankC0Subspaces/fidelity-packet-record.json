@@ -1,0 +1,35 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "370c79978be6e4287e568e2905ddf18c0d14d9afb9c85161f9cb58429dbeaf32",
+    "lake-manifest.json": "93b38154169e143a838842fea342efcfd7f5315f43d95abdb302378c88342e77",
+    "lakefile.toml": "7b01762b639ec605da606751772a550e8a8523969666b206019f9d09fed8f9f3",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "d811af40fd74704c9695d94a55b0ce01d2a90dd49421a5d2a4e664a63c674557",
+  "rec": {
+    "footguns": [],
+    "nonvacuity": {
+      "FiniteRankC0Subspaces.klmw313_approximable_zeroAtInfty": "∃ (Γ : Type) (E : Type) (Y : Type) (inst : TopologicalSpace Γ) (_ : DiscreteTopology Γ) (inst_2 : NormedAddCommGroup E) (inst_3 : NormedSpace ℝ E) (_ : CompleteSpace E) (inst_5 : NormedAddCommGroup Y) (inst_6 : NormedSpace ℝ Y) (_ : CompleteSpace Y) (j : E →ₗᵢ[ℝ] ZeroAtInftyContinuousMap Γ ℝ) (T : E →L[ℝ] Y) (_ : T ∈ closure {F : E →L[ℝ] Y | FiniteRankC0Subspaces.IsFiniteRank F}), True",
+      "FiniteRankC0Subspaces.klmw313_euclidean_c0": "∃ (k : ℕ) (Γ : Type) (E : Type) (inst : NormedAddCommGroup E) (inst_1 : NormedSpace ℝ E) (_ : CompleteSpace E) (j : E →ₗᵢ[ℝ] FiniteRankC0Subspaces.C0Space Γ) (T : E →L[ℝ] EuclideanSpace ℝ (Fin k)), True",
+      "FiniteRankC0Subspaces.klmw313_finiteRank_c0": "∃ (Γ : Type) (E : Type) (Y : Type) (inst : NormedAddCommGroup E) (inst_1 : NormedSpace ℝ E) (_ : CompleteSpace E) (inst_3 : NormedAddCommGroup Y) (inst_4 : NormedSpace ℝ Y) (_ : CompleteSpace Y) (j : E →ₗᵢ[ℝ] FiniteRankC0Subspaces.C0Space Γ) (T : E →L[ℝ] Y) (_ : FiniteRankC0Subspaces.IsFiniteRank T), True",
+      "FiniteRankC0Subspaces.klmw313_finiteRank_sameRange_lp": "∃ (Γ : Type u_1) (X : Type u_2) (Y : Type u_3) (inst : NormedAddCommGroup X) (inst_1 : NormedSpace ℝ X) (_ : CompleteSpace X) (inst_3 : NormedAddCommGroup Y) (inst_4 : NormedSpace ℝ Y) (j : X →ₗᵢ[ℝ] ↥(lp (fun (x : Γ) => ℝ) ⊤)) (_ : ∀ (x : X), Filter.Tendsto (fun (γ : Γ) => ↑(j x) γ) Filter.cofinite (nhds 0)) (T : X →L[ℝ] Y) (_ : FiniteRankC0Subspaces.IsFiniteRank T), True",
+      "FiniteRankC0Subspaces.klmw313_finiteRank_zeroAtInfty": "∃ (Γ : Type) (E : Type) (Y : Type) (inst : TopologicalSpace Γ) (_ : DiscreteTopology Γ) (inst_2 : NormedAddCommGroup E) (inst_3 : NormedSpace ℝ E) (_ : CompleteSpace E) (inst_5 : NormedAddCommGroup Y) (inst_6 : NormedSpace ℝ Y) (_ : CompleteSpace Y) (j : E →ₗᵢ[ℝ] ZeroAtInftyContinuousMap Γ ℝ) (T : E →L[ℝ] Y) (_ : FiniteRankC0Subspaces.IsFiniteRank T), True",
+      "FiniteRankC0Subspaces.klmw313_plane_lp": "∃ (Γ : Type u_1) (X : Type u_2) (inst : NormedAddCommGroup X) (inst_1 : NormedSpace ℝ X) (j : X →ₗᵢ[ℝ] ↥(lp (fun (x : Γ) => ℝ) ⊤)) (_ : ∀ (x : X), Filter.Tendsto (fun (γ : Γ) => ↑(j x) γ) Filter.cofinite (nhds 0)) (T : X →L[ℝ] EuclideanSpace ℝ (Fin 2)), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "FiniteRankC0Subspaces.klmw313_approximable_zeroAtInfty": "65343dc57f1dd3e5b12d1b6272c5cafb51a00633faad6d20667ac3f40bb5660b",
+      "FiniteRankC0Subspaces.klmw313_euclidean_c0": "2123c3498f836d373eff72ff41a40a24da8dac7b4a418be14884701d285baa68",
+      "FiniteRankC0Subspaces.klmw313_finiteRank_c0": "3a2eb71c841a6fce160ca586d7a445434e21f65f4933b3cef4d6d2f5bec1d0e5",
+      "FiniteRankC0Subspaces.klmw313_finiteRank_sameRange_lp": "5c5e8a2bc308f539097fa5307aea98488a505a8a1d9164e8faa9b3ccec9f508a",
+      "FiniteRankC0Subspaces.klmw313_finiteRank_zeroAtInfty": "47e65370a691fe46682a18eb08ecacb91a2154c7be08bdc5490e3a9b9c44a88c",
+      "FiniteRankC0Subspaces.klmw313_plane_lp": "187d2ad6a1ed87825fc7d5f9b384d7ef5f0bfb2d3851dd5d5e92275b8bf637af"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "FiniteRankC0Subspaces"
+}

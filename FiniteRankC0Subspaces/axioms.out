@@ -1,0 +1,2808 @@
+@FiniteRankC0Subspaces.klmw313_finiteRank_sameRange_lp : ∀ {Γ : Type u_1} {X : Type u_2} {Y : Type u_3}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [CompleteSpace X] [inst_3 : NormedAddCommGroup Y]
+  [inst_4 : NormedSpace ℝ Y] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (T : X →L[ℝ] Y),
+      FiniteRankC0Subspaces.IsFiniteRank T →
+        T ∈
+          closure
+            {S | (↑S).range ≤ (↑T).range ∧ FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}
+'FiniteRankC0Subspaces.klmw313_finiteRank_sameRange_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.klmw313_finiteRank_zeroAtInfty : ∀ {Γ E Y : Type} [inst : TopologicalSpace Γ]
+  [DiscreteTopology Γ] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [CompleteSpace E]
+  [inst_5 : NormedAddCommGroup Y] [inst_6 : NormedSpace ℝ Y] [CompleteSpace Y]
+  (j : E →ₗᵢ[ℝ] ZeroAtInftyContinuousMap Γ ℝ) (T : E →L[ℝ] Y),
+  FiniteRankC0Subspaces.IsFiniteRank T →
+    T ∈
+      closure {S | (↑S).range ≤ (↑T).range ∧ FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}
+'FiniteRankC0Subspaces.klmw313_finiteRank_zeroAtInfty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.klmw313_finiteRank_c0 : ∀ {Γ E Y : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [CompleteSpace E] [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace ℝ Y] [CompleteSpace Y]
+  (j : E →ₗᵢ[ℝ] FiniteRankC0Subspaces.C0Space Γ) (T : E →L[ℝ] Y),
+  FiniteRankC0Subspaces.IsFiniteRank T →
+    T ∈
+      closure {S | (↑S).range ≤ (↑T).range ∧ FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}
+'FiniteRankC0Subspaces.klmw313_finiteRank_c0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.klmw313_approximable_zeroAtInfty : ∀ {Γ E Y : Type} [inst : TopologicalSpace Γ]
+  [DiscreteTopology Γ] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [CompleteSpace E]
+  [inst_5 : NormedAddCommGroup Y] [inst_6 : NormedSpace ℝ Y] [CompleteSpace Y]
+  (j : E →ₗᵢ[ℝ] ZeroAtInftyContinuousMap Γ ℝ),
+  ∀ T ∈ closure {F | FiniteRankC0Subspaces.IsFiniteRank F},
+    T ∈ closure {S | FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}
+'FiniteRankC0Subspaces.klmw313_approximable_zeroAtInfty' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.klmw313_euclidean_c0 : ∀ (k : ℕ) {Γ E : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] (j : E →ₗᵢ[ℝ] FiniteRankC0Subspaces.C0Space Γ)
+  (T : E →L[ℝ] EuclideanSpace ℝ (Fin k)), T ∈ closure {S | FiniteRankC0Subspaces.AttainsNorm S}
+'FiniteRankC0Subspaces.klmw313_euclidean_c0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.klmw313_plane_lp : ∀ {Γ : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (T : X →L[ℝ] EuclideanSpace ℝ (Fin 2)), T ∈ closure {S | FiniteRankC0Subspaces.AttainsNorm S}
+'FiniteRankC0Subspaces.klmw313_plane_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.eucSq_nonneg : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] (q : V), 0 ≤ FiniteRankC0Subspaces.AngularMesh.eucSq q
+'FiniteRankC0Subspaces.AngularMesh.eucSq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.eucSq_continuous : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V], Continuous FiniteRankC0Subspaces.AngularMesh.eucSq
+'FiniteRankC0Subspaces.AngularMesh.eucSq_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.eucSq_midpoint_lt : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] {q₁ q₂ : V},
+  q₁ ≠ q₂ →
+    FiniteRankC0Subspaces.AngularMesh.eucSq (2⁻¹ • (q₁ + q₂)) <
+      (FiniteRankC0Subspaces.AngularMesh.eucSq q₁ + FiniteRankC0Subspaces.AngularMesh.eucSq q₂) / 2
+'FiniteRankC0Subspaces.AngularMesh.eucSq_midpoint_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.isCompact_submodule_norm_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (V : Submodule ℝ E) [FiniteDimensional ℝ ↥V] (r : ℝ), IsCompact {q | ‖↑q‖ ≤ r}
+'FiniteRankC0Subspaces.AngularMesh.isCompact_submodule_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.existsUnique_reg_minimizer : ∀ {X : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W]
+  [inst_4 : FiniteDimensional ℝ W] (ι : W →L[ℝ] X →L[ℝ] ℝ) {K : Set W},
+  K.Nonempty →
+    IsCompact K →
+      Convex ℝ K →
+        ∀ (L₀ : X →L[ℝ] ℝ) {δ ε : ℝ},
+          0 ≤ δ →
+            0 < ε →
+              ∀ (v : W),
+                ∃! q₀,
+                  q₀ ∈ K ∧
+                    ∀ q ∈ K,
+                      ‖L₀ + ι q₀‖ + δ * ‖ι q₀ - ι v‖ + ε * FiniteRankC0Subspaces.AngularMesh.eucSq q₀ ≤
+                        ‖L₀ + ι q‖ + δ * ‖ι q - ι v‖ + ε * FiniteRankC0Subspaces.AngularMesh.eucSq q
+'FiniteRankC0Subspaces.AngularMesh.existsUnique_reg_minimizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.regMinimizer_mem : ∀ {X : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W] [inst_4 : FiniteDimensional ℝ W]
+  (ι : W →L[ℝ] X →L[ℝ] ℝ) {K : Set W} (hne : K.Nonempty) (hcomp : IsCompact K) (hconv : Convex ℝ K) (L₀ : X →L[ℝ] ℝ)
+  {δ ε : ℝ} (hδ : 0 ≤ δ) (hε : 0 < ε) (v : W),
+  FiniteRankC0Subspaces.AngularMesh.regMinimizer ι hne hcomp hconv L₀ hδ hε v ∈ K
+'FiniteRankC0Subspaces.AngularMesh.regMinimizer_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.regMinimizer_le : ∀ {X : Type u_1} {W : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W] [inst_4 : FiniteDimensional ℝ W]
+  (ι : W →L[ℝ] X →L[ℝ] ℝ) {K : Set W} (hne : K.Nonempty) (hcomp : IsCompact K) (hconv : Convex ℝ K) (L₀ : X →L[ℝ] ℝ)
+  {δ ε : ℝ} (hδ : 0 ≤ δ) (hε : 0 < ε) (v : W) {q : W},
+  q ∈ K →
+    ‖L₀ + ι (FiniteRankC0Subspaces.AngularMesh.regMinimizer ι hne hcomp hconv L₀ hδ hε v)‖ +
+          δ * ‖ι (FiniteRankC0Subspaces.AngularMesh.regMinimizer ι hne hcomp hconv L₀ hδ hε v) - ι v‖ +
+        ε *
+          FiniteRankC0Subspaces.AngularMesh.eucSq
+            (FiniteRankC0Subspaces.AngularMesh.regMinimizer ι hne hcomp hconv L₀ hδ hε v) ≤
+      ‖L₀ + ι q‖ + δ * ‖ι q - ι v‖ + ε * FiniteRankC0Subspaces.AngularMesh.eucSq q
+'FiniteRankC0Subspaces.AngularMesh.regMinimizer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.regMinimizer_continuous : ∀ {X : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W]
+  [inst_4 : FiniteDimensional ℝ W] (ι : W →L[ℝ] X →L[ℝ] ℝ) {K : Set W} (hne : K.Nonempty) (hcomp : IsCompact K)
+  (hconv : Convex ℝ K) (L₀ : X →L[ℝ] ℝ) {δ ε : ℝ} (hδ : 0 ≤ δ) (hε : 0 < ε),
+  Continuous (FiniteRankC0Subspaces.AngularMesh.regMinimizer ι hne hcomp hconv L₀ hδ hε)
+'FiniteRankC0Subspaces.AngularMesh.regMinimizer_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.dual_norm_le_iff : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (φ : X →L[ℝ] ℝ) {c : ℝ}, 0 ≤ c → (‖φ‖ ≤ c ↔ ∀ (x : X), ‖x‖ ≤ 1 → φ x ≤ c)
+'FiniteRankC0Subspaces.AngularMesh.dual_norm_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.dual_sum_norm_le_iff : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (L₀ v φ : X →L[ℝ] ℝ) {δ c : ℝ},
+  0 ≤ δ → (‖L₀ + φ‖ + δ * ‖φ - v‖ ≤ c ↔ ∀ (x y : X), ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → (L₀ + φ) x + δ * (φ - v) y ≤ c)
+'FiniteRankC0Subspaces.AngularMesh.dual_sum_norm_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.exists_global_minimizer_on_annihilator : ∀ {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (E : Submodule ℝ X) (L₀ v : X →L[ℝ] ℝ),
+  (∀ x ∈ E, v x = 0) →
+    ∀ {δ : ℝ},
+      0 < δ →
+        ∃ q₀,
+          (∀ x ∈ E, q₀ x = 0) ∧
+            ∀ (q : X →L[ℝ] ℝ), (∀ x ∈ E, q x = 0) → ‖L₀ + q₀‖ + δ * ‖q₀ - v‖ ≤ ‖L₀ + q‖ + δ * ‖q - v‖
+'FiniteRankC0Subspaces.AngularMesh.exists_global_minimizer_on_annihilator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.meshPt_mem_Icc : ∀ {N : ℕ},
+  0 < N → ∀ (i : Fin (N + 1)), FiniteRankC0Subspaces.AngularMesh.meshPt N i ∈ Set.Icc (-1) 1
+'FiniteRankC0Subspaces.AngularMesh.meshPt_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.AngularMesh.meshPt_zero : ∀ (N : ℕ), FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨0, ⋯⟩ = -1
+'FiniteRankC0Subspaces.AngularMesh.meshPt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.meshPt_last : ∀ {N : ℕ},
+  0 < N → FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨N, ⋯⟩ = 1
+'FiniteRankC0Subspaces.AngularMesh.meshPt_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.meshPt_midpoint : ∀ {N : ℕ} (i : Fin (N - 1)) (hN : 2 ≤ N),
+  FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i + 1, ⋯⟩ =
+    (FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i, ⋯⟩ + FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i + 2, ⋯⟩) / 2
+'FiniteRankC0Subspaces.AngularMesh.meshPt_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.line_norm_le_max_endpoints : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (R g : X →L[ℝ] ℝ) {t : ℝ}, t ∈ Set.Icc (-1) 1 → ‖R + t • g‖ ≤ max ‖R - g‖ ‖R + g‖
+'FiniteRankC0Subspaces.AngularMesh.line_norm_le_max_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.neighborAvg_continuous : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] {N : ℕ} (hN : 2 ≤ N) (i : Fin (N - 1)),
+  Continuous fun p => FiniteRankC0Subspaces.AngularMesh.neighborAvg hN p i
+'FiniteRankC0Subspaces.AngularMesh.neighborAvg_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.padBoundary_zero : ∀ {V : Type u_1} [inst : Zero V] {N : ℕ} (hN : 2 ≤ N)
+  (p : Fin (N - 1) → V), FiniteRankC0Subspaces.AngularMesh.padBoundary hN p ⟨0, ⋯⟩ = 0
+'FiniteRankC0Subspaces.AngularMesh.padBoundary_zero' depends on axioms: [propext, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.padBoundary_last : ∀ {V : Type u_1} [inst : Zero V] {N : ℕ} (hN : 2 ≤ N)
+  (p : Fin (N - 1) → V), FiniteRankC0Subspaces.AngularMesh.padBoundary hN p ⟨N, ⋯⟩ = 0
+'FiniteRankC0Subspaces.AngularMesh.padBoundary_last' depends on axioms: [propext, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.padBoundary_interior : ∀ {V : Type u_1} [inst : Zero V] {N : ℕ} (hN : 2 ≤ N)
+  (p : Fin (N - 1) → V) (i : Fin (N - 1)), FiniteRankC0Subspaces.AngularMesh.padBoundary hN p ⟨↑i + 1, ⋯⟩ = p i
+'FiniteRankC0Subspaces.AngularMesh.padBoundary_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.neighborAvg_eq_padBoundary : ∀ {V : Type u_1} [inst : AddCommGroup V]
+  [inst_1 : Module ℝ V] {N : ℕ} (hN : 2 ≤ N) (p : Fin (N - 1) → V) (i : Fin (N - 1)),
+  FiniteRankC0Subspaces.AngularMesh.neighborAvg hN p i =
+    2⁻¹ •
+      (FiniteRankC0Subspaces.AngularMesh.padBoundary hN p ⟨↑i, ⋯⟩ +
+        FiniteRankC0Subspaces.AngularMesh.padBoundary hN p ⟨↑i + 2, ⋯⟩)
+'FiniteRankC0Subspaces.AngularMesh.neighborAvg_eq_padBoundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.brouwer_pi_finiteDimensional : ∀ {W : Type u_1} [inst : NormedAddCommGroup W]
+  [inst_1 : NormedSpace ℝ W] [FiniteDimensional ℝ W] {m : ℕ} {K : Set (Fin m → W)},
+  K.Nonempty →
+    IsCompact K → Convex ℝ K → ∀ {f : (Fin m → W) → Fin m → W}, Continuous f → Set.MapsTo f K K → ∃ x ∈ K, f x = x
+'FiniteRankC0Subspaces.AngularMesh.brouwer_pi_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.exists_coercive_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {d : ℕ} (ι : (Fin d → ℝ) →L[ℝ] E),
+  Function.Injective ⇑ι → ∃ m, 0 < m ∧ ∀ (c : Fin d → ℝ), m * ‖c‖ ≤ ‖ι c‖
+'FiniteRankC0Subspaces.AngularMesh.exists_coercive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.exists_mesh_local_minimizer : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (R g : X →L[ℝ] ℝ) {δ : ℝ},
+  0 < δ →
+    ∀ (V : Submodule ℝ (X →L[ℝ] ℝ)) [FiniteDimensional ℝ ↥V] (N : ℕ) (hN : 2 ≤ N),
+      ∃ pstar,
+        (∀ (i : Fin (N - 1)),
+            ‖R + FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i + 1, ⋯⟩ • g + ↑(pstar i)‖ ≤ max ‖R - g‖ ‖R + g‖) ∧
+          ∀ (i : Fin (N - 1)) (q : ↥V),
+            ‖R + FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i + 1, ⋯⟩ • g + ↑q‖ ≤ max ‖R - g‖ ‖R + g‖ →
+              ‖R + FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i + 1, ⋯⟩ • g + ↑(pstar i)‖ +
+                  δ * ‖↑(pstar i) - ↑(FiniteRankC0Subspaces.AngularMesh.neighborAvg hN pstar i)‖ ≤
+                ‖R + FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i + 1, ⋯⟩ • g + ↑q‖ +
+                  δ * ‖↑q - ↑(FiniteRankC0Subspaces.AngularMesh.neighborAvg hN pstar i)‖
+'FiniteRankC0Subspaces.AngularMesh.exists_mesh_local_minimizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.exists_mesh_solution : ∀ {Γ : Type u_1} {X : Type u_2} [DecidableEq Γ]
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (R g : X →L[ℝ] ℝ),
+      max ‖R - g‖ ‖R + g‖ < 2 →
+        ∀ {δ e : ℝ},
+          0 < δ →
+            δ < 1 →
+              0 < e →
+                ∀ (E : Submodule ℝ X) [FiniteDimensional ℝ ↥E],
+                  (∀ t ∈ Set.Icc (-1) 1,
+                      ∀ (p : X →L[ℝ] ℝ),
+                        (∀ x ∈ E, p x = 0) → ‖p‖ ≤ 4 → ‖R + t • g‖ + ‖p‖ - (1 - δ) * e ≤ ‖R + t • g + p‖) →
+                    ∀ (J : Finset Γ),
+                      (∀ e₀ ∈ E, ‖e₀‖ ≤ 2 → ∀ γ ∉ J, |↑(j e₀) γ| ≤ (1 - δ) / 2) →
+                        ∀ (V : Submodule ℝ (X →L[ℝ] ℝ)) [FiniteDimensional ℝ ↥V],
+                          (∀ (q : ↥V), ∀ x ∈ E, ↑q x = 0) →
+                            (∀ (q : X →L[ℝ] ℝ),
+                                (∀ x ∈ E, q x = 0) →
+                                  q ∈ Submodule.span ℝ ({R, g} ∪ FiniteRankC0Subspaces.C0Splitting.coordDual j '' ↑J) →
+                                    q ∈ V) →
+                              ∀ (N : ℕ) (hN : 2 ≤ N),
+                                ∃ p,
+                                  p ⟨0, ⋯⟩ = 0 ∧
+                                    p ⟨N, ⋯⟩ = 0 ∧
+                                      (∀ (i : Fin (N + 1)),
+                                          ‖R + FiniteRankC0Subspaces.AngularMesh.meshPt N i • g + ↑(p i)‖ ≤
+                                            max ‖R - g‖ ‖R + g‖) ∧
+                                        (∀ (i : Fin (N + 1)), ‖↑(p i)‖ ≤ e) ∧
+                                          (∀ (i : Fin (N - 1)),
+                                              δ *
+                                                  ‖↑(p ⟨↑i + 2, ⋯⟩) - ↑(p ⟨↑i + 1, ⋯⟩) -
+                                                      (↑(p ⟨↑i + 1, ⋯⟩) - ↑(p ⟨↑i, ⋯⟩))‖ ≤
+                                                ‖R + FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i + 2, ⋯⟩ • g +
+                                                        ↑(p ⟨↑i + 2, ⋯⟩)‖ -
+                                                    ‖R + FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i + 1, ⋯⟩ • g +
+                                                        ↑(p ⟨↑i + 1, ⋯⟩)‖ -
+                                                  (‖R + FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i + 1, ⋯⟩ • g +
+                                                        ↑(p ⟨↑i + 1, ⋯⟩)‖ -
+                                                    ‖R + FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i, ⋯⟩ • g +
+                                                        ↑(p ⟨↑i, ⋯⟩)‖)) ∧
+                                            ∀ (i : Fin (N - 1)),
+                                              ∃ z,
+                                                ∃ e₀ ∈ E,
+                                                  ‖z‖ ≤ 1 ∧
+                                                    z
+                                                          (R +
+                                                              FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i + 1, ⋯⟩ •
+                                                                g +
+                                                            ↑(p ⟨↑i + 1, ⋯⟩)) =
+                                                        ‖R +
+                                                              FiniteRankC0Subspaces.AngularMesh.meshPt N ⟨↑i + 1, ⋯⟩ •
+                                                                g +
+                                                            ↑(p ⟨↑i + 1, ⋯⟩)‖ ∧
+                                                      ∀ (φ : X →L[ℝ] ℝ), |z φ - φ e₀| ≤ δ * ‖φ‖
+'FiniteRankC0Subspaces.AngularMesh.exists_mesh_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.interpLin_meshPt : ∀ {W : Type u_1} [inst : AddCommGroup W] [inst_1 : Module ℝ W]
+  (N : ℕ) (hN : 0 < N) (y : Fin (N + 1) → W) (i : Fin (N + 1)),
+  FiniteRankC0Subspaces.AngularMesh.interpLin N hN y (FiniteRankC0Subspaces.AngularMesh.meshPt N i) = y i
+'FiniteRankC0Subspaces.AngularMesh.interpLin_meshPt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.interpLin_linear_map : ∀ {W₁ : Type u_1} {W₂ : Type u_2} [inst : AddCommGroup W₁]
+  [inst_1 : Module ℝ W₁] [inst_2 : AddCommGroup W₂] [inst_3 : Module ℝ W₂] (f : W₁ →ₗ[ℝ] W₂) (N : ℕ) (hN : 0 < N)
+  (y : Fin (N + 1) → W₁) (x : ℝ),
+  f (FiniteRankC0Subspaces.AngularMesh.interpLin N hN y x) =
+    FiniteRankC0Subspaces.AngularMesh.interpLin N hN (fun i => f (y i)) x
+'FiniteRankC0Subspaces.AngularMesh.interpLin_linear_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.interpLin_add : ∀ {W : Type u_1} [inst : AddCommGroup W] [inst_1 : Module ℝ W]
+  (N : ℕ) (hN : 0 < N) (y₁ y₂ : Fin (N + 1) → W) (x : ℝ),
+  FiniteRankC0Subspaces.AngularMesh.interpLin N hN y₁ x + FiniteRankC0Subspaces.AngularMesh.interpLin N hN y₂ x =
+    FiniteRankC0Subspaces.AngularMesh.interpLin N hN (fun i => y₁ i + y₂ i) x
+'FiniteRankC0Subspaces.AngularMesh.interpLin_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.interpLin_smul : ∀ {W : Type u_1} [inst : AddCommGroup W] [inst_1 : Module ℝ W]
+  (N : ℕ) (hN : 0 < N) (c : ℝ) (y : Fin (N + 1) → W) (x : ℝ),
+  c • FiniteRankC0Subspaces.AngularMesh.interpLin N hN y x =
+    FiniteRankC0Subspaces.AngularMesh.interpLin N hN (fun i => c • y i) x
+'FiniteRankC0Subspaces.AngularMesh.interpLin_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.interpLin_theta_bounds : ∀ {N : ℕ},
+  0 < N →
+    ∀ {x : ℝ},
+      x ∈ Set.Icc (-1) 1 →
+        have s := (x + 1) / 2 * ↑N;
+        have k := min ⌊s⌋₊ (N - 1);
+        0 ≤ s - ↑k ∧ s - ↑k ≤ 1
+'FiniteRankC0Subspaces.AngularMesh.interpLin_theta_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.interpLin_norm_le : ∀ {W : Type u_1} [inst : NormedAddCommGroup W]
+  [inst_1 : NormedSpace ℝ W] (N : ℕ) (hN : 0 < N) (y : Fin (N + 1) → W) {M : ℝ},
+  (∀ (i : Fin (N + 1)), ‖y i‖ ≤ M) →
+    ∀ {x : ℝ}, x ∈ Set.Icc (-1) 1 → ‖FiniteRankC0Subspaces.AngularMesh.interpLin N hN y x‖ ≤ M
+'FiniteRankC0Subspaces.AngularMesh.interpLin_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.AngularMesh.interpLin_nonneg : ∀ (N : ℕ) (hN : 0 < N) (y : Fin (N + 1) → ℝ),
+  (∀ (i : Fin (N + 1)), 0 ≤ y i) →
+    ∀ {x : ℝ}, x ∈ Set.Icc (-1) 1 → 0 ≤ FiniteRankC0Subspaces.AngularMesh.interpLin N hN y x
+'FiniteRankC0Subspaces.AngularMesh.interpLin_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.AngularMesh.interpLin_convexOn : ∀ (N : ℕ) (hN : 2 ≤ N) (y : Fin (N + 1) → ℝ),
+  (∀ (i : Fin (N - 1)), y ⟨↑i + 1, ⋯⟩ - y ⟨↑i, ⋯⟩ ≤ y ⟨↑i + 2, ⋯⟩ - y ⟨↑i + 1, ⋯⟩) →
+    ConvexOn ℝ (Set.Icc (-1) 1) (FiniteRankC0Subspaces.AngularMesh.interpLin N ⋯ y)
+'FiniteRankC0Subspaces.AngularMesh.interpLin_convexOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.convexOn_Icc_lipschitz : ∀ {f : ℝ → ℝ},
+  ConvexOn ℝ (Set.Icc (-1) 1) f →
+    ∀ {M r : ℝ},
+      (∀ x ∈ Set.Icc (-1) 1, |f x| ≤ M) →
+        r < 1 → ∀ {x y : ℝ}, x ∈ Set.Icc (-r) r → y ∈ Set.Icc (-r) r → |f y - f x| ≤ 2 * M / (1 - r) * |y - x|
+'FiniteRankC0Subspaces.AngularMesh.convexOn_Icc_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.finiteDimensional_inf_right : ∀ {E : Type u_1} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] (A B : Submodule ℝ E) [FiniteDimensional ℝ ↥B], FiniteDimensional ℝ ↥(A ⊓ B)
+'FiniteRankC0Subspaces.AngularMesh.finiteDimensional_inf_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.AngularMesh.exists_angular_price_curve : ∀ {Γ : Type u_1} {X : Type u_2} [DecidableEq Γ]
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (R g : X →L[ℝ] ℝ),
+      max ‖R - g‖ ‖R + g‖ < 2 →
+        ∀ {δ e : ℝ},
+          0 < δ →
+            δ < 1 →
+              0 < e →
+                ∃ V,
+                  ∃ (_ : FiniteDimensional ℝ ↥V),
+                    ∃ p,
+                      ContinuousOn p (Set.Ioo (-1) 1) ∧
+                        (∀ u ∈ Set.Ioo (-1) 1, p u ∈ V ∧ ‖p u‖ ≤ e) ∧
+                          (∀ u ∈ Set.Ioo (-1) 1, ∃ x, ‖x‖ ≤ 1 ∧ (R + u • g + p u) x = ‖R + u • g + p u‖) ∧
+                            ∀ (a : StrongDual ℝ (StrongDual ℝ X)),
+                              ‖a‖ ≤ 1 → ConvexOn ℝ (Set.Ioo (-1) 1) fun u => ‖R + u • g + p u‖ + δ * a (p u)
+'FiniteRankC0Subspaces.AngularMesh.exists_angular_price_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.AngularPrices.small_price : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] (H : ℝ) (p v : X)
+  (F δ e : ℝ), 0 ≤ δ → H + ‖p‖ - e ≤ F → F + δ * ‖p - v‖ ≤ H + δ * ‖v‖ → (1 - δ) * ‖p‖ ≤ e
+'FiniteRankC0Subspaces.AngularPrices.small_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularPrices.mesh_bound : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (l p r : X) (L F R δ : ℝ),
+  F + δ * ‖p - 2⁻¹ • (l + r)‖ ≤ (L + R) / 2 → δ * ‖r - p - (p - l)‖ ≤ R - F - (F - L)
+'FiniteRankC0Subspaces.AngularPrices.mesh_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularPrices.mesh_order : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (l p r : X) (L F R δ : ℝ),
+  0 ≤ δ →
+    δ * ‖r - p - (p - l)‖ ≤ R - F - (F - L) →
+      ∀ (a : X →L[ℝ] ℝ), ‖a‖ ≤ 1 → F + δ * a p - (L + δ * a l) ≤ R + δ * a r - (F + δ * a p)
+'FiniteRankC0Subspaces.AngularPrices.mesh_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.AngularPrices.contact_interior : ∀ (F F₀ t A e : ℝ),
+  F - A * t ^ 2 / 2 ≥ F₀ → 1 - e ≤ F₀ → F ≤ 1 + t ^ 2 / 2 + e → (A - 1) * t ^ 2 ≤ 4 * e
+'FiniteRankC0Subspaces.AngularPrices.contact_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularPrices.secants : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  (u v : X) (a b A M m F G δ : ℝ),
+  0 < a →
+    0 < b →
+      δ * ‖b • a • u + a • -b • v‖ ≤ b * (F - M) + a * (G - M) →
+        F ≤ M + m * a + A * a ^ 2 / 2 → G ≤ M - m * b + A * b ^ 2 / 2 → δ * ‖u - v‖ ≤ A * (a + b) / 2
+'FiniteRankC0Subspaces.AngularPrices.secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularPrices.slope_small : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (p q v : X) (a B e : ℝ),
+  0 < a → ‖p‖ ≤ e → ‖q‖ ≤ e → ‖q - p - a • v‖ ≤ B * a ^ 2 / 2 → a * ‖v‖ ≤ 2 * e + B * a ^ 2 / 2
+'FiniteRankC0Subspaces.AngularPrices.slope_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularPrices.tangent : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  (R Q E : X →L[ℝ] ℝ) (M m h A δ : ℝ),
+  0 < δ →
+    δ * ‖E‖ ≤ A * h ^ 2 / 2 →
+      ‖R + h • Q + E‖ ≤ M + m * h + A * h ^ 2 / 2 → ‖R + h • Q‖ ≤ M + m * h + (1 + 1 / δ) * A * h ^ 2 / 2
+'FiniteRankC0Subspaces.AngularPrices.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.AngularPrices.normer_slope : ∀ (q m B : ℝ), (∀ (a : ℝ), 0 < a → a ≤ 1 → |q - m| ≤ B * a) → q = m
+'FiniteRankC0Subspaces.AngularPrices.normer_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularPrices.center : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  (R Q : X →L[ℝ] ℝ) (M m B b t D h c : ℝ),
+  0 < D →
+    D = 1 - t * b * m →
+      D * h = t * b * M →
+        0 < M →
+          B * b ^ 2 * M ≤ c * D →
+            ‖R + h • Q‖ ≤ M + m * h + B * h ^ 2 / 2 → ‖M⁻¹ • R + t • b • (Q - (m / M) • R)‖ ≤ 1 + c * t ^ 2 / 2
+'FiniteRankC0Subspaces.AngularPrices.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.AngularPrices.disk : ∀ (c t : ℝ), c + c ^ 2 * t ^ 2 / 4 ≤ 1 → (1 + c * t ^ 2 / 2) ^ 2 ≤ 1 + t ^ 2
+'FiniteRankC0Subspaces.AngularPrices.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.AngularPrices.exterior : ∀ (b r t : ℝ),
+  b ^ 2 ≤ 1 → r ^ 2 ≤ t ^ 2 → (1 + b ^ 2 * t ^ 2) * (1 + r ^ 2) ≤ (1 + b ^ 2 * r ^ 2) * (1 + t ^ 2)
+'FiniteRankC0Subspaces.AngularPrices.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.AngularPrices.signed_gap : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (R Q : X →L[ℝ] ℝ) (M m B a : ℝ) (x : X),
+  ‖x‖ ≤ 1 →
+    ‖R + a • Q‖ ≤ M + m * a + B * a ^ 2 / 2 →
+      ‖R + -a • Q‖ ≤ M - m * a + B * a ^ 2 / 2 → a * |Q x - m| ≤ M - R x + B * a ^ 2 / 2
+'FiniteRankC0Subspaces.AngularPrices.signed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.AngularPrices.gap_square : ∀ (a q d B : ℝ),
+  0 < a → B * a ^ 2 = 2 * d → a * |q| ≤ d + B * a ^ 2 / 2 → q ^ 2 ≤ 2 * B * d
+'FiniteRankC0Subspaces.AngularPrices.gap_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.BishopPhelps.exists_unit_attainsNorm_near : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [CompleteSpace X] (f : X →L[ℝ] ℝ),
+  ‖f‖ = 1 → ∀ {ε : ℝ}, 0 < ε → ∃ h z, ‖h‖ = 1 ∧ ‖z‖ ≤ 1 ∧ h z = 1 ∧ ‖h - f‖ < ε
+'FiniteRankC0Subspaces.BishopPhelps.exists_unit_attainsNorm_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.BishopPhelps.dense_attainsNorm_dual : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [CompleteSpace X], Dense {h | FiniteRankC0Subspaces.AttainsNorm h}
+'FiniteRankC0Subspaces.BishopPhelps.dense_attainsNorm_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.card_even_of_involution : ∀ {α : Type u_1} [inst : Fintype α] [DecidableEq α]
+  (f : α → α), (∀ (x : α), f (f x) = x) → (∀ (x : α), f x ≠ x) → Even (Fintype.card α)
+'FiniteRankC0Subspaces.Brouwer.card_even_of_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.Brouwer.sum_bary : ∀ (n m : ℕ) (y : Fin n → ℕ),
+  Monotone y → (∀ (i : Fin n), y i ≤ m) → ∑ j, FiniteRankC0Subspaces.Brouwer.bary n m y j = m
+'FiniteRankC0Subspaces.Brouwer.sum_bary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.vert_mono : ∀ {n m : ℕ} (σ : FiniteRankC0Subspaces.Brouwer.KSimplex n m)
+  (k : Fin (n + 1)), Monotone (FiniteRankC0Subspaces.Brouwer.vert σ k)
+'FiniteRankC0Subspaces.Brouwer.vert_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.vert_le : ∀ {n m : ℕ} (σ : FiniteRankC0Subspaces.Brouwer.KSimplex n m) (k : Fin (n + 1))
+  (i : Fin n), FiniteRankC0Subspaces.Brouwer.vert σ k i ≤ m
+'FiniteRankC0Subspaces.Brouwer.vert_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.simplex_door_parity : ∀ {n m : ℕ} (c : (Fin n → ℕ) → Fin (n + 1))
+  (σ : FiniteRankC0Subspaces.Brouwer.KSimplex n m),
+  {r | FiniteRankC0Subspaces.Brouwer.IsDoor c σ r}.card % 2 =
+    if FiniteRankC0Subspaces.Brouwer.IsRainbow c σ then 1 else 0
+'FiniteRankC0Subspaces.Brouwer.simplex_door_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.boundary_door_is_last_face : ∀ {k m : ℕ} {c : (Fin (k + 1) → ℕ) → Fin (k + 2)},
+  FiniteRankC0Subspaces.Brouwer.IsSperner (k + 1) m c →
+    ∀ {σ : FiniteRankC0Subspaces.Brouwer.KSimplex (k + 1) m} {r : Fin (k + 2)},
+      FiniteRankC0Subspaces.Brouwer.IsDoor c σ r →
+        FiniteRankC0Subspaces.Brouwer.IsBoundaryFacet σ r → r = 0 ∧ σ.π ⟨0, ⋯⟩ = Fin.last k ∧ σ.v (Fin.last k) = m - 1
+'FiniteRankC0Subspaces.Brouwer.boundary_door_is_last_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.pivot_preserves_door : ∀ {k m : ℕ} {c : (Fin (k + 1) → ℕ) → Fin (k + 2)}
+  (σ : FiniteRankC0Subspaces.Brouwer.KSimplex (k + 1) m) (r : Fin (k + 2))
+  (hnb : ¬FiniteRankC0Subspaces.Brouwer.IsBoundaryFacet σ r),
+  FiniteRankC0Subspaces.Brouwer.IsDoor c σ r →
+    FiniteRankC0Subspaces.Brouwer.IsDoor c (FiniteRankC0Subspaces.Brouwer.pivot σ r hnb).1
+      (FiniteRankC0Subspaces.Brouwer.pivot σ r hnb).2
+'FiniteRankC0Subspaces.Brouwer.pivot_preserves_door' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.pivot_not_boundary : ∀ {k m : ℕ} (σ : FiniteRankC0Subspaces.Brouwer.KSimplex (k + 1) m)
+  (r : Fin (k + 2)) (hnb : ¬FiniteRankC0Subspaces.Brouwer.IsBoundaryFacet σ r),
+  ¬FiniteRankC0Subspaces.Brouwer.IsBoundaryFacet (FiniteRankC0Subspaces.Brouwer.pivot σ r hnb).1
+      (FiniteRankC0Subspaces.Brouwer.pivot σ r hnb).2
+'FiniteRankC0Subspaces.Brouwer.pivot_not_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.pivot_involution : ∀ {k m : ℕ} (σ : FiniteRankC0Subspaces.Brouwer.KSimplex (k + 1) m)
+  (r : Fin (k + 2)) (hnb : ¬FiniteRankC0Subspaces.Brouwer.IsBoundaryFacet σ r),
+  FiniteRankC0Subspaces.Brouwer.pivot (FiniteRankC0Subspaces.Brouwer.pivot σ r hnb).1
+      (FiniteRankC0Subspaces.Brouwer.pivot σ r hnb).2 ⋯ =
+    (σ, r)
+'FiniteRankC0Subspaces.Brouwer.pivot_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.pivot_ne_self : ∀ {k m : ℕ} (σ : FiniteRankC0Subspaces.Brouwer.KSimplex (k + 1) m)
+  (r : Fin (k + 2)) (hnb : ¬FiniteRankC0Subspaces.Brouwer.IsBoundaryFacet σ r),
+  FiniteRankC0Subspaces.Brouwer.pivot σ r hnb ≠ (σ, r)
+'FiniteRankC0Subspaces.Brouwer.pivot_ne_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.Brouwer.sperner_odd : ∀ (n m : ℕ),
+  0 < m →
+    ∀ (c : (Fin n → ℕ) → Fin (n + 1)),
+      FiniteRankC0Subspaces.Brouwer.IsSperner n m c → {σ | FiniteRankC0Subspaces.Brouwer.IsRainbow c σ}.card % 2 = 1
+'FiniteRankC0Subspaces.Brouwer.sperner_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.Brouwer.sperner_exists : ∀ (n m : ℕ),
+  0 < m →
+    ∀ (c : (Fin n → ℕ) → Fin (n + 1)),
+      FiniteRankC0Subspaces.Brouwer.IsSperner n m c → ∃ σ, FiniteRankC0Subspaces.Brouwer.IsRainbow c σ
+'FiniteRankC0Subspaces.Brouwer.sperner_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.Brouwer.isCompact_simplex : ∀ (n : ℕ), IsCompact (FiniteRankC0Subspaces.Brouwer.Simplex n)
+'FiniteRankC0Subspaces.Brouwer.isCompact_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.gridPt_mem_simplex : ∀ {n m : ℕ},
+  0 < m →
+    ∀ (y : Fin n → ℕ),
+      Monotone y →
+        (∀ (i : Fin n), y i ≤ m) → FiniteRankC0Subspaces.Brouwer.gridPt n m y ∈ FiniteRankC0Subspaces.Brouwer.Simplex n
+'FiniteRankC0Subspaces.Brouwer.gridPt_mem_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.gridPt_dist_le : ∀ {n m : ℕ},
+  0 < m →
+    ∀ (σ : FiniteRankC0Subspaces.Brouwer.KSimplex n m) (k₁ k₂ : Fin (n + 1)),
+      dist (FiniteRankC0Subspaces.Brouwer.gridPt n m (FiniteRankC0Subspaces.Brouwer.vert σ k₁))
+          (FiniteRankC0Subspaces.Brouwer.gridPt n m (FiniteRankC0Subspaces.Brouwer.vert σ k₂)) ≤
+        2 / ↑m
+'FiniteRankC0Subspaces.Brouwer.gridPt_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.Brouwer.brouwer_simplex : ∀ (n : ℕ) {f : (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ},
+  ContinuousOn f (FiniteRankC0Subspaces.Brouwer.Simplex n) →
+    Set.MapsTo f (FiniteRankC0Subspaces.Brouwer.Simplex n) (FiniteRankC0Subspaces.Brouwer.Simplex n) →
+      ∃ x ∈ FiniteRankC0Subspaces.Brouwer.Simplex n, f x = x
+'FiniteRankC0Subspaces.Brouwer.brouwer_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.projConvex_mem : ∀ {d : ℕ} {K : Set (EuclideanSpace ℝ (Fin d))} (hne : K.Nonempty)
+  (hcl : IsClosed K) (hconv : Convex ℝ K) (x : EuclideanSpace ℝ (Fin d)),
+  FiniteRankC0Subspaces.Brouwer.projConvex hne hcl hconv x ∈ K
+'FiniteRankC0Subspaces.Brouwer.projConvex_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.projConvex_norm_le : ∀ {d : ℕ} {K : Set (EuclideanSpace ℝ (Fin d))} (hne : K.Nonempty)
+  (hcl : IsClosed K) (hconv : Convex ℝ K) (x : EuclideanSpace ℝ (Fin d)) {y : EuclideanSpace ℝ (Fin d)},
+  y ∈ K → ‖x - FiniteRankC0Subspaces.Brouwer.projConvex hne hcl hconv x‖ ≤ ‖x - y‖
+'FiniteRankC0Subspaces.Brouwer.projConvex_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.projConvex_self : ∀ {d : ℕ} {K : Set (EuclideanSpace ℝ (Fin d))} (hne : K.Nonempty)
+  (hcl : IsClosed K) (hconv : Convex ℝ K) {x : EuclideanSpace ℝ (Fin d)},
+  x ∈ K → FiniteRankC0Subspaces.Brouwer.projConvex hne hcl hconv x = x
+'FiniteRankC0Subspaces.Brouwer.projConvex_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.projConvex_inner_le : ∀ {d : ℕ} {K : Set (EuclideanSpace ℝ (Fin d))} (hne : K.Nonempty)
+  (hcl : IsClosed K) (hconv : Convex ℝ K) (x : EuclideanSpace ℝ (Fin d)) {y : EuclideanSpace ℝ (Fin d)},
+  y ∈ K →
+    inner ℝ (x - FiniteRankC0Subspaces.Brouwer.projConvex hne hcl hconv x)
+        (y - FiniteRankC0Subspaces.Brouwer.projConvex hne hcl hconv x) ≤
+      0
+'FiniteRankC0Subspaces.Brouwer.projConvex_inner_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.projConvex_continuous : ∀ {d : ℕ} {K : Set (EuclideanSpace ℝ (Fin d))} (hne : K.Nonempty)
+  (hcl : IsClosed K) (hconv : Convex ℝ K), Continuous (FiniteRankC0Subspaces.Brouwer.projConvex hne hcl hconv)
+'FiniteRankC0Subspaces.Brouwer.projConvex_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.brouwer_compact_convex : ∀ {d : ℕ} {K : Set (EuclideanSpace ℝ (Fin d))},
+  K.Nonempty →
+    IsCompact K →
+      Convex ℝ K →
+        ∀ {f : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)},
+          ContinuousOn f K → Set.MapsTo f K K → ∃ x ∈ K, f x = x
+'FiniteRankC0Subspaces.Brouwer.brouwer_compact_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.Brouwer.brouwer_finiteDimensional : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V] {K : Set V},
+  K.Nonempty → IsCompact K → Convex ℝ K → ∀ {f : V → V}, ContinuousOn f K → Set.MapsTo f K K → ∃ x ∈ K, f x = x
+'FiniteRankC0Subspaces.Brouwer.brouwer_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.c0Single_apply : ∀ {Γ : Type u_1} [inst : DecidableEq Γ] (γ i : Γ),
+  ↑↑(FiniteRankC0Subspaces.C0Splitting.c0Single γ) i = if i = γ then 1 else 0
+'FiniteRankC0Subspaces.C0Splitting.c0Single_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.c0Coord_apply : ∀ {Γ : Type u_1} (γ : Γ)
+  (x : ↥(FiniteRankC0Subspaces.C0Splitting.c0Sub Γ)), (FiniteRankC0Subspaces.C0Splitting.c0Coord γ) x = ↑↑x γ
+'FiniteRankC0Subspaces.C0Splitting.c0Coord_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.c0Sub_norm_coord_le : ∀ {Γ : Type u_1}
+  (x : ↥(FiniteRankC0Subspaces.C0Splitting.c0Sub Γ)) (γ : Γ), |↑↑x γ| ≤ ‖x‖
+'FiniteRankC0Subspaces.C0Splitting.c0Sub_norm_coord_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.c0Sub_norm_le : ∀ {Γ : Type u_1} {x : ↥(FiniteRankC0Subspaces.C0Splitting.c0Sub Γ)}
+  {c : ℝ}, 0 ≤ c → (∀ (γ : Γ), |↑↑x γ| ≤ c) → ‖x‖ ≤ c
+'FiniteRankC0Subspaces.C0Splitting.c0Sub_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.c0Sub_finset_sum_apply : ∀ {Γ : Type u_1} [inst : DecidableEq Γ] (F : Finset Γ)
+  (a : Γ → ℝ) (i : Γ), ↑↑(∑ γ ∈ F, a γ • FiniteRankC0Subspaces.C0Splitting.c0Single γ) i = if i ∈ F then a i else 0
+'FiniteRankC0Subspaces.C0Splitting.c0Sub_finset_sum_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.c0Sub_norm_finset_sum_le : ∀ {Γ : Type u_1} [inst : DecidableEq Γ] (F : Finset Γ)
+  (a : Γ → ℝ) {c : ℝ}, 0 ≤ c → (∀ γ ∈ F, |a γ| ≤ c) → ‖∑ γ ∈ F, a γ • FiniteRankC0Subspaces.C0Splitting.c0Single γ‖ ≤ c
+'FiniteRankC0Subspaces.C0Splitting.c0Sub_norm_finset_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.c0Sub_trunc_tendsto : ∀ {Γ : Type u_1} [inst : DecidableEq Γ]
+  (x : ↥(FiniteRankC0Subspaces.C0Splitting.c0Sub Γ)),
+  Filter.Tendsto (fun F => ∑ γ ∈ F, ↑↑x γ • FiniteRankC0Subspaces.C0Splitting.c0Single γ) Filter.atTop (nhds x)
+'FiniteRankC0Subspaces.C0Splitting.c0Sub_trunc_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.c0Sub_dual_l1 : ∀ {Γ : Type u_1} [inst : DecidableEq Γ]
+  (Φ : ↥(FiniteRankC0Subspaces.C0Splitting.c0Sub Γ) →L[ℝ] ℝ),
+  (Summable fun γ => |Φ (FiniteRankC0Subspaces.C0Splitting.c0Single γ)|) ∧
+    ∑' (γ : Γ), |Φ (FiniteRankC0Subspaces.C0Splitting.c0Single γ)| = ‖Φ‖ ∧
+      ∀ (x : ↥(FiniteRankC0Subspaces.C0Splitting.c0Sub Γ)),
+        Φ x = ∑' (γ : Γ), Φ (FiniteRankC0Subspaces.C0Splitting.c0Single γ) * ↑↑x γ
+'FiniteRankC0Subspaces.C0Splitting.c0Sub_dual_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.l1Dual_norm_le : ∀ {Γ : Type u_1} (u : Γ → ℝ) (hu : Summable fun γ => |u γ|),
+  ‖FiniteRankC0Subspaces.C0Splitting.l1Dual u hu‖ ≤ ∑' (γ : Γ), |u γ|
+'FiniteRankC0Subspaces.C0Splitting.l1Dual_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.exists_c0Sub_lift : ∀ {Γ : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤))
+  (hj : ∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) (φ : X →L[ℝ] ℝ),
+  ∃ Φ, (∀ (x : X), Φ ((FiniteRankC0Subspaces.C0Splitting.toC0Sub j hj) x) = φ x) ∧ ‖Φ‖ = ‖φ‖
+'FiniteRankC0Subspaces.C0Splitting.exists_c0Sub_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.exists_l1_lift : ∀ {Γ : Type u_1} {X : Type u_2} [DecidableEq Γ]
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (φ : X →L[ℝ] ℝ),
+      ∃ u, (Summable fun γ => |u γ|) ∧ ∑' (γ : Γ), |u γ| = ‖φ‖ ∧ ∀ (x : X), φ x = ∑' (γ : Γ), u γ * ↑(j x) γ
+'FiniteRankC0Subspaces.C0Splitting.exists_l1_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.weakDual_isCompact_norm_le : ∀ {Y : Type u_1} [inst : NormedAddCommGroup Y]
+  [inst_1 : NormedSpace ℝ Y] (M : ℝ), IsCompact {w | ‖WeakDual.toStrongDual w‖ ≤ M}
+'FiniteRankC0Subspaces.C0Splitting.weakDual_isCompact_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.uniform_splitting : ∀ {Γ : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (f g : X →L[ℝ] ℝ) {ε : ℝ},
+      0 < ε →
+        ∃ E,
+          FiniteDimensional ℝ ↥E ∧
+            ∀ t ∈ Set.Icc (-1) 1,
+              ∀ (p : X →L[ℝ] ℝ), (∀ x ∈ E, p x = 0) → ‖p‖ ≤ 4 → ‖f + t • g‖ + ‖p‖ - ε ≤ ‖f + t • g + p‖
+'FiniteRankC0Subspaces.C0Splitting.uniform_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.exists_bidual_normer_dist_le : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (E : Submodule ℝ X) [FiniteDimensional ℝ ↥E] {δ : ℝ},
+  0 ≤ δ →
+    ∀ (R : X →L[ℝ] ℝ),
+      (∀ (q : X →L[ℝ] ℝ), (∀ x ∈ E, q x = 0) → ‖R‖ ≤ ‖R + q‖ + δ * ‖q‖) →
+        ∃ z, ∃ e ∈ E, ‖z‖ ≤ 1 ∧ z R = ‖R‖ ∧ ∀ (φ : X →L[ℝ] ℝ), |z φ - φ e| ≤ δ * ‖φ‖
+'FiniteRankC0Subspaces.C0Splitting.exists_bidual_normer_dist_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.finite_goldstine_closure : ∀ {X : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W]
+  (π : X →L[ℝ] W) (v : W) {lam : ℝ},
+  0 < lam → (∀ (c : W →L[ℝ] ℝ), c v ≤ lam * ‖c ∘SL π‖) → v ∈ closure (⇑π '' Metric.closedBall 0 lam)
+'FiniteRankC0Subspaces.C0Splitting.finite_goldstine_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.weightedMap_mem_c0Sub : ∀ {Γ : Type u_1} {X : Type u_2} [inst : DecidableEq Γ]
+  [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (J : Finset Γ) (x : X),
+      (FiniteRankC0Subspaces.C0Splitting.weightedMap j J) x ∈ FiniteRankC0Subspaces.C0Splitting.c0Sub Γ
+'FiniteRankC0Subspaces.C0Splitting.weightedMap_mem_c0Sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.coordDual_norm_le : ∀ {Γ : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)) (γ : Γ),
+  ‖FiniteRankC0Subspaces.C0Splitting.coordDual j γ‖ ≤ 1
+'FiniteRankC0Subspaces.C0Splitting.coordDual_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.exists_finite_tail_bound : ∀ {Γ : Type u_1} {X : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (E : Submodule ℝ X) [FiniteDimensional ℝ ↥E] {η : ℝ}, 0 < η → ∃ J, ∀ e ∈ E, ‖e‖ ≤ 2 → ∀ γ ∉ J, |↑(j e) γ| ≤ η
+'FiniteRankC0Subspaces.C0Splitting.exists_finite_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.bidual_normer_tail_bound : ∀ {Γ : Type u_1} {X : Type u_2} [DecidableEq Γ]
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤))
+  (hj : ∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) (E : Submodule ℝ X) {δ : ℝ},
+  0 ≤ δ →
+    δ < 1 →
+      ∀ (J : Finset Γ),
+        (∀ e ∈ E, ‖e‖ ≤ 2 → ∀ γ ∉ J, |↑(j e) γ| ≤ (1 - δ) / 2) →
+          ∀ (z : StrongDual ℝ (StrongDual ℝ X)),
+            ∀ e ∈ E,
+              ‖z‖ ≤ 1 →
+                (∀ (φ : X →L[ℝ] ℝ), |z φ - φ e| ≤ δ * ‖φ‖) →
+                  ∀ (v : Γ → ℝ) (hv : Summable fun γ => |v γ|),
+                    (∀ γ ∈ J, v γ = 0) →
+                      |z
+                            (FiniteRankC0Subspaces.C0Splitting.l1Dual v hv ∘SL
+                              (FiniteRankC0Subspaces.C0Splitting.toC0Sub j hj).toContinuousLinearMap)| ≤
+                        (1 + δ) / 2 * ∑' (γ : Γ), |v γ|
+'FiniteRankC0Subspaces.C0Splitting.bidual_normer_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.head_expansion_of_bidual_normer : ∀ {Γ : Type u_1} {X : Type u_2} [DecidableEq Γ]
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (E : Submodule ℝ X) {δ : ℝ},
+      0 ≤ δ →
+        δ < 1 →
+          ∀ (J : Finset Γ),
+            (∀ e ∈ E, ‖e‖ ≤ 2 → ∀ γ ∉ J, |↑(j e) γ| ≤ (1 - δ) / 2) →
+              ∀ (R : X →L[ℝ] ℝ) (z : StrongDual ℝ (StrongDual ℝ X)),
+                ∀ e ∈ E,
+                  ‖z‖ ≤ 1 →
+                    z R = ‖R‖ →
+                      (∀ (φ : X →L[ℝ] ℝ), |z φ - φ e| ≤ δ * ‖φ‖) →
+                        ∃ u, R = ∑ γ ∈ J, u γ • FiniteRankC0Subspaces.C0Splitting.coordDual j γ
+'FiniteRankC0Subspaces.C0Splitting.head_expansion_of_bidual_normer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.attains_of_head_expansion_bidual_normer : ∀ {Γ : Type u_1} {X : Type u_2}
+  [DecidableEq Γ] [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (E : Submodule ℝ X) {δ : ℝ},
+      0 ≤ δ →
+        δ < 1 →
+          ∀ (J : Finset Γ),
+            (∀ e ∈ E, ‖e‖ ≤ 2 → ∀ γ ∉ J, |↑(j e) γ| ≤ (1 - δ) / 2) →
+              ∀ (R : X →L[ℝ] ℝ) (u : Γ → ℝ),
+                R = ∑ γ ∈ J, u γ • FiniteRankC0Subspaces.C0Splitting.coordDual j γ →
+                  ∀ (z : StrongDual ℝ (StrongDual ℝ X)),
+                    ∀ e ∈ E, ‖z‖ ≤ 1 → z R = ‖R‖ → (∀ (φ : X →L[ℝ] ℝ), |z φ - φ e| ≤ δ * ‖φ‖) → ∃ x, ‖x‖ ≤ 1 ∧ R x = ‖R‖
+'FiniteRankC0Subspaces.C0Splitting.attains_of_head_expansion_bidual_normer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.C0Splitting.head_support_and_attains_of_bidual_normer : ∀ {Γ : Type u_1} {X : Type u_2}
+  [DecidableEq Γ] [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (E : Submodule ℝ X) {δ : ℝ},
+      0 ≤ δ →
+        δ < 1 →
+          ∀ (J : Finset Γ),
+            (∀ e ∈ E, ‖e‖ ≤ 2 → ∀ γ ∉ J, |↑(j e) γ| ≤ (1 - δ) / 2) →
+              ∀ (R : X →L[ℝ] ℝ) (z : StrongDual ℝ (StrongDual ℝ X)),
+                ∀ e ∈ E,
+                  ‖z‖ ≤ 1 →
+                    z R = ‖R‖ →
+                      (∀ (φ : X →L[ℝ] ℝ), |z φ - φ e| ≤ δ * ‖φ‖) →
+                        R ∈ Submodule.span ℝ (FiniteRankC0Subspaces.C0Splitting.coordDual j '' ↑J) ∧
+                          ∃ x, ‖x‖ ≤ 1 ∧ R x = ‖R‖
+'FiniteRankC0Subspaces.C0Splitting.head_support_and_attains_of_bidual_normer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.CommonHead.positive_piece : ∀ {ι : Type u_1} [Countable ι] (C : Set ℝ) (S : ι → Set ℝ),
+  MeasureTheory.volume C ≠ 0 → C ⊆ ⋃ i, S i → ∃ i, MeasureTheory.volume (S i) ≠ 0
+'FiniteRankC0Subspaces.CommonHead.positive_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.CommonHead.dilation : ∀ (h s : ℝ),
+  h ≠ 0 → |s - 3 * h / 16| ≤ |h| / 16 → ∃ c, 4 ≤ c ∧ c ≤ 8 ∧ h = c * s
+'FiniteRankC0Subspaces.CommonHead.dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.CommonHead.nearby : ∀ (S : Set ℝ),
+  MeasureTheory.volume S ≠ 0 → ∃ t ∈ S, ∀ᶠ (h : ℝ) in nhdsWithin 0 {0}ᶜ, ∃ s c, t + s ∈ S ∧ 4 ≤ c ∧ c ≤ 8 ∧ h = c * s
+'FiniteRankC0Subspaces.CommonHead.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.CommonHead.row_norm : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  (x p : V), ‖x‖ = ‖p‖ + ‖x - p‖ → ‖FiniteRankC0Subspaces.CommonHead.row x p‖ = ‖p‖ + 8 * ‖x - p‖
+'FiniteRankC0Subspaces.CommonHead.row_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.CommonHead.close : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  (x p : V), ‖FiniteRankC0Subspaces.CommonHead.row x p - x‖ = 7 * ‖x - p‖
+'FiniteRankC0Subspaces.CommonHead.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.CommonHead.outer : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  (x p g : V) (h m A : ℝ),
+  ‖x‖ = ‖p‖ + ‖x - p‖ →
+    ‖x + h • g‖ ≤ ‖x‖ + m * h + A * h ^ 2 / 2 →
+      ‖FiniteRankC0Subspaces.CommonHead.row x p + h • g‖ ≤
+        ‖FiniteRankC0Subspaces.CommonHead.row x p‖ + m * h + A * h ^ 2 / 2
+'FiniteRankC0Subspaces.CommonHead.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.CommonHead.inner_cap : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  (x p g : V) (s c m A : ℝ),
+  0 < A →
+    4 ≤ c →
+      c ≤ 8 →
+        ‖x‖ = ‖p‖ + ‖x - p‖ →
+          ‖x + s • g‖ = ‖p‖ + ‖x + s • g - p‖ →
+            ‖x + s • g‖ ≤ ‖x‖ + m * s + A * s ^ 2 / 2 →
+              ‖FiniteRankC0Subspaces.CommonHead.row x p + (c * s) • g‖ ≤
+                ‖FiniteRankC0Subspaces.CommonHead.row x p‖ + m * (c * s) + A / 4 * (c * s) ^ 2 / 2
+'FiniteRankC0Subspaces.CommonHead.inner_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.CommonHead.common_head : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] (S : Set ℝ),
+  MeasureTheory.volume S ≠ 0 →
+    ∀ (f p g : V),
+      (∀ t ∈ S, ‖f + t • g‖ = ‖p‖ + ‖f + t • g - p‖) →
+        ∃ t ∈ S,
+          ∀ (m A : ℝ),
+            0 < A →
+              (∀ (s : ℝ), t + s ∈ S → ‖f + (t + s) • g‖ ≤ ‖f + t • g‖ + m * s + A * s ^ 2 / 2) →
+                ∀ᶠ (h : ℝ) in nhdsWithin 0 {0}ᶜ,
+                  ‖FiniteRankC0Subspaces.CommonHead.row (f + t • g) p + h • g‖ ≤
+                    ‖FiniteRankC0Subspaces.CommonHead.row (f + t • g) p‖ + m * h + A / 4 * h ^ 2 / 2
+'FiniteRankC0Subspaces.CommonHead.common_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.CommonHead.restrict_parts : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] {U : Type u_2} [inst_2 : NormedAddCommGroup U] [inst_3 : NormedSpace ℝ U] (L : U →ₗ[ℝ] V),
+  (∀ (u : U), ‖L u‖ ≤ ‖u‖) →
+    ∀ (u a : U), ‖L u‖ = ‖u‖ → ‖u‖ = ‖a‖ + ‖u - a‖ → ‖L a‖ = ‖a‖ ∧ ‖L u - L a‖ = ‖u - a‖ ∧ ‖L u‖ = ‖L a‖ + ‖L u - L a‖
+'FiniteRankC0Subspaces.CommonHead.restrict_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.CommonHead.two_caps : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {ι : Type u_2} [Countable ι] (K : Set ℝ),
+  MeasureTheory.volume K ≠ 0 →
+    (∀ t ∈ K, |t| ≤ 1 / 4) →
+      ∀ (f g : V) (P : ι → V) (m : ℝ → ℝ) (ε A : ℝ),
+        0 < A →
+          (∀ t ∈ K, ∃ i, ‖f + t • g‖ = ‖P i‖ + ‖f + t • g - P i‖ ∧ ‖f + t • g - P i‖ ≤ ε) →
+            (∀ t ∈ K, ∀ (h : ℝ), |t + h| ≤ 1 → ‖f + (t + h) • g‖ ≤ ‖f + t • g‖ + m t * h + A * h ^ 2 / 2) →
+              ∃ t ∈ K,
+                ∃ R,
+                  ‖R - (f + t • g)‖ ≤ 7 * ε ∧
+                    (∀ (h : ℝ), |h| ≤ 1 / 2 → ‖R + h • g‖ ≤ ‖R‖ + m t * h + A * h ^ 2 / 2) ∧
+                      ∀ᶠ (h : ℝ) in nhdsWithin 0 {0}ᶜ, ‖R + h • g‖ ≤ ‖R‖ + m t * h + A / 4 * h ^ 2 / 2
+'FiniteRankC0Subspaces.CommonHead.two_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.CommonHead.local_budget : ∀ (A : ℝ), 0 < A → A / 4 < A / 3 ∧ (1 + 1 / (2 / 3)) * (A / 3) < A
+'FiniteRankC0Subspaces.CommonHead.local_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.kerPart_apply : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (η y : E) (θ : ℝ) (u : E),
+  (FiniteRankC0Subspaces.ContactMap.kerPart η y θ) u = u - (θ⁻¹ * inner ℝ η u) • y
+'FiniteRankC0Subspaces.ContactMap.kerPart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.contactMap_apply : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (η ζ z y : E) (ρ θ : ℝ) (u : E),
+  (FiniteRankC0Subspaces.ContactMap.contactMap η ζ z y ρ θ) u =
+    (θ⁻¹ * inner ℝ η u) • z + (u - (θ⁻¹ * inner ℝ η u) • y) - (ρ⁻¹ * inner ℝ ζ (u - (θ⁻¹ * inner ℝ η u) • y)) • z
+'FiniteRankC0Subspaces.ContactMap.contactMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.contactMap_sub : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (η ζ z y : E) (ρ θ : ℝ) (u : E),
+  (FiniteRankC0Subspaces.ContactMap.contactMap η ζ z y ρ θ) u - u =
+    (θ⁻¹ * inner ℝ η u) • (z - y) - (ρ⁻¹ * inner ℝ ζ (u - (θ⁻¹ * inner ℝ η u) • y)) • z
+'FiniteRankC0Subspaces.ContactMap.contactMap_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.contactMap_contact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {η ζ z y : E} {ρ θ : ℝ},
+  θ ≠ 0 → inner ℝ η y = θ → (FiniteRankC0Subspaces.ContactMap.contactMap η ζ z y ρ θ) y = z
+'FiniteRankC0Subspaces.ContactMap.contactMap_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.inner_contactMap : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {ν η ζ z y : E} {ρ θ : ℝ},
+  ρ ≠ 0 →
+    θ ≠ 0 →
+      ν = η + ζ →
+        inner ℝ ν z = ρ →
+          inner ℝ η y = θ →
+            ∀ (u : E), inner ℝ ν ((FiniteRankC0Subspaces.ContactMap.contactMap η ζ z y ρ θ) u) = ρ * (θ⁻¹ * inner ℝ η u)
+'FiniteRankC0Subspaces.ContactMap.inner_contactMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.curvature : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Λ : E →L[ℝ] F} {ν η ζ z y b : E} {α β ρ θ c : ℝ},
+  0 < α →
+    0 < ρ →
+      0 < θ →
+        ν = η + ζ →
+          inner ℝ ν z = ρ →
+            inner ℝ η y = θ →
+              ν ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ →
+                0 ≤ β →
+                  (∀ (a : E), ‖Λ (z + a)‖ ≤ ρ + inner ℝ ν a - β * ‖b‖ ^ 2 - inner ℝ η b + α / 2 * ‖a - b‖ ^ 2) →
+                    0 ≤ inner ℝ η (y + b) →
+                      3 / 4 * (α * ‖z - y‖) ^ 2 ≤ α * (ρ - θ) →
+                        ‖(ρ⁻¹ * inner ℝ ζ (b - (θ⁻¹ * inner ℝ η b) • y)) • z‖ ≤ c * ‖b‖ →
+                          3 * α * c ^ 2 ≤ β →
+                            ‖Λ ((FiniteRankC0Subspaces.ContactMap.contactMap η ζ z y ρ θ) (y + b))‖ ≤
+                              ρ - β / 2 * ‖b‖ ^ 2
+'FiniteRankC0Subspaces.ContactMap.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.norm_le_of_mem_dualBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Λ : E →L[ℝ] F} {ν : E}, ν ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ → ‖ν‖ ≤ ‖Λ‖
+'FiniteRankC0Subspaces.ContactMap.norm_le_of_mem_dualBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.exists_constants : ∀ {L R ε : ℝ},
+  0 ≤ L →
+    1 ≤ R →
+      0 < ε →
+        ∃ c₁ e C₀ α i β,
+          (0 < c₁ ∧ (1 + 2 * R) * (1 + 2 * (L + 1 + 2 * R) * R) * (2 * (R + 1)) = c₁) ∧
+            (0 < e ∧
+                e * (3 * c₁ ^ 2) ≤ 1 ∧ e * (16 * (R + 1) ^ 2 * (L + 1 + R + 2 * R ^ 2)) ≤ 1 ∧ e * (R + 1) ≤ 1 / 4) ∧
+              (L + 1 ≤ C₀ ∧ (R + 1) ^ 2 ≤ C₀ ∧ L * (L + 1) ≤ C₀ ∧ L * (L + 1) + (1 + 2 * R) * R ≤ C₀) ∧
+                (0 < α ∧
+                    0 < i ∧ i * α = 1 ∧ C₀ * i ≤ 1 / 8 ∧ (4 * (L + 1 + 2 * R) * (L + 1) + 2 * c₁ + 2 * C₀) * i ≤ ε) ∧
+                  0 < β ∧ β ≤ i ∧ β ≤ e ∧ β ≤ 1 ∧ α * β = e ∧ 2 * β < α
+'FiniteRankC0Subspaces.ContactMap.exists_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.margin : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {q g y z ν ζ : E} {α β e ρ θ L R : ℝ},
+  0 < α →
+    0 < e →
+      β ≤ e →
+        α * β = e →
+          1 ≤ R →
+            ‖q‖ ≤ β →
+              ‖y‖ ≤ R →
+                ‖z‖ ≤ R + 1 →
+                  g = α • (z - y) →
+                    ν = q + g →
+                      ζ = q - (2 * β) • y →
+                        inner ℝ ν z = ρ →
+                          3 / 4 ≤ ρ →
+                            ‖g‖ ≤ L + 1 →
+                              ρ - θ = inner ℝ ν (z - y) + inner ℝ ζ y →
+                                e * (16 * (R + 1) ^ 2 * (L + 1 + R + 2 * R ^ 2)) ≤ 1 →
+                                  e * (R + 1) ≤ 1 / 4 → 3 / 4 * (α * ‖z - y‖) ^ 2 ≤ α * (ρ - θ)
+'FiniteRankC0Subspaces.ContactMap.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.remainder : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {η ζ z y : E} {ρ θ β R P c₁ : ℝ},
+  0 ≤ β →
+    0 ≤ R →
+      0 ≤ P →
+        0 < ρ⁻¹ →
+          ρ⁻¹ ≤ 2 →
+            ‖y‖ ≤ R →
+              ‖z‖ ≤ R + 1 →
+                ‖ζ‖ ≤ β * (1 + 2 * R) →
+                  (∀ (u : E), |θ⁻¹ * inner ℝ η u| ≤ 2 * P * ‖u‖) →
+                    (1 + 2 * R) * (1 + 2 * P * R) * (2 * (R + 1)) = c₁ →
+                      ∀ (u : E), ‖(ρ⁻¹ * inner ℝ ζ (u - (θ⁻¹ * inner ℝ η u) • y)) • z‖ ≤ β * c₁ * ‖u‖
+'FiniteRankC0Subspaces.ContactMap.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.near_id : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {η ζ z y : E} {ρ θ β i L P C₀ c₁ : ℝ},
+  0 ≤ P →
+    0 ≤ c₁ →
+      0 < ρ →
+        ρ⁻¹ ≤ 2 →
+          β ≤ i →
+            ‖z - y‖ ≤ (L + 1) * i →
+              1 - C₀ * i ≤ ρ →
+                ρ ≤ 1 + C₀ * i →
+                  (∀ (u : E), |θ⁻¹ * inner ℝ η u| ≤ 2 * P * ‖u‖) →
+                    (∀ (u : E), ‖(ρ⁻¹ * inner ℝ ζ (u - (θ⁻¹ * inner ℝ η u) • y)) • z‖ ≤ β * c₁ * ‖u‖) →
+                      ∀ (u : E),
+                        ‖ρ⁻¹ • (FiniteRankC0Subspaces.ContactMap.contactMap η ζ z y ρ θ) u - u‖ ≤
+                          (4 * P * (L + 1) + 2 * c₁ + 2 * C₀) * i * ‖u‖
+'FiniteRankC0Subspaces.ContactMap.near_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.expansion_smul : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Λ : E →L[ℝ] F} {z ν : E} {S : E →L[ℝ] E} {ρ : ℝ},
+  0 < ρ →
+    (∀ (δ : ℝ),
+        0 < δ →
+          ∃ r, 0 < r ∧ ∀ (a : E), ‖a‖ ≤ r → |‖Λ (z + a)‖ - ρ - inner ℝ ν a - 1 / 2 * inner ℝ (S a) a| ≤ δ * ‖a‖ ^ 2) →
+      ∀ (δ : ℝ),
+        0 < δ →
+          ∃ r,
+            0 < r ∧
+              ∀ (a : E), ‖a‖ ≤ r → |‖Λ (ρ⁻¹ • z + a)‖ - 1 - inner ℝ ν a - 1 / 2 * inner ℝ ((ρ • S) a) a| ≤ δ * ‖a‖ ^ 2
+'FiniteRankC0Subspaces.ContactMap.expansion_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.exists_contact_map_avoid : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ E] [inst_5 : MeasurableSpace E] [inst_6 : BorelSpace E] (Λ : E →L[ℝ] F) {K : Set E},
+  IsCompact K →
+    Convex ℝ K →
+      (∀ u ∈ K, ‖Λ u‖ ≤ 1) →
+        ∀ {y₀ : E},
+          y₀ ∈ K →
+            ‖Λ y₀‖ = 1 →
+              ∀ {ε : ℝ},
+                0 < ε →
+                  ∀ {C : Set E},
+                    (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)) C = 0 →
+                      (∀ (t : ℝ), 0 < t → ∀ x ∈ C, t • x ∈ C) →
+                        ∃ G ω ν y κ S,
+                          ω ∉ C ∧
+                            (∀ (u : E), ‖G u - u‖ ≤ ε * ‖u‖) ∧
+                              0 < κ ∧
+                                y ∈ K ∧
+                                  G y = ω ∧
+                                    inner ℝ ν ω = 1 ∧
+                                      ‖Λ ω‖ = 1 ∧
+                                        ν ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ ∧
+                                          (∀ u ∈ K, 0 ≤ inner ℝ ν (G u) → ‖Λ (G u)‖ ≤ 1 - κ * ‖u - y‖ ^ 2) ∧
+                                            ∀ (δ : ℝ),
+                                              0 < δ →
+                                                ∃ r,
+                                                  0 < r ∧
+                                                    ∀ (a : E),
+                                                      ‖a‖ ≤ r →
+                                                        |‖Λ (ω + a)‖ - 1 - inner ℝ ν a - 1 / 2 * inner ℝ (S a) a| ≤
+                                                          δ * ‖a‖ ^ 2
+'FiniteRankC0Subspaces.ContactMap.exists_contact_map_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMap.exists_contact_map : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ E] [inst_5 : MeasurableSpace E] [BorelSpace E] (Λ : E →L[ℝ] F) {K : Set E},
+  IsCompact K →
+    Convex ℝ K →
+      (∀ u ∈ K, ‖Λ u‖ ≤ 1) →
+        ∀ {y₀ : E},
+          y₀ ∈ K →
+            ‖Λ y₀‖ = 1 →
+              ∀ {ε : ℝ},
+                0 < ε →
+                  ∃ G ω ν y κ S,
+                    (∀ (u : E), ‖G u - u‖ ≤ ε * ‖u‖) ∧
+                      0 < κ ∧
+                        y ∈ K ∧
+                          G y = ω ∧
+                            inner ℝ ν ω = 1 ∧
+                              ‖Λ ω‖ = 1 ∧
+                                ν ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ ∧
+                                  (∀ u ∈ K, 0 ≤ inner ℝ ν (G u) → ‖Λ (G u)‖ ≤ 1 - κ * ‖u - y‖ ^ 2) ∧
+                                    ∀ (δ : ℝ),
+                                      0 < δ →
+                                        ∃ r,
+                                          0 < r ∧
+                                            ∀ (a : E),
+                                              ‖a‖ ≤ r →
+                                                |‖Λ (ω + a)‖ - 1 - inner ℝ ν a - 1 / 2 * inner ℝ (S a) a| ≤ δ * ‖a‖ ^ 2
+'FiniteRankC0Subspaces.ContactMap.exists_contact_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.pairOp_apply_zero : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (f g : X →L[ℝ] ℝ) (x : X),
+  ((FiniteRankC0Subspaces.ContactMeasure.pairOp f g) x).ofLp 0 = f x
+'FiniteRankC0Subspaces.ContactMeasure.pairOp_apply_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.pairOp_apply_one : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (f g : X →L[ℝ] ℝ) (x : X),
+  ((FiniteRankC0Subspaces.ContactMeasure.pairOp f g) x).ofLp 1 = g x
+'FiniteRankC0Subspaces.ContactMeasure.pairOp_apply_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.pairOp_norm_sq : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (f g : X →L[ℝ] ℝ) (x : X),
+  ‖(FiniteRankC0Subspaces.ContactMeasure.pairOp f g) x‖ ^ 2 = f x ^ 2 + g x ^ 2
+'FiniteRankC0Subspaces.ContactMeasure.pairOp_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.pairOp_sub : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (f₁ g₁ f₂ g₂ : X →L[ℝ] ℝ),
+  FiniteRankC0Subspaces.ContactMeasure.pairOp f₁ g₁ - FiniteRankC0Subspaces.ContactMeasure.pairOp f₂ g₂ =
+    FiniteRankC0Subspaces.ContactMeasure.pairOp (f₁ - f₂) (g₁ - g₂)
+'FiniteRankC0Subspaces.ContactMeasure.pairOp_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.pairOp_norm_le_add : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (f g : X →L[ℝ] ℝ), ‖FiniteRankC0Subspaces.ContactMeasure.pairOp f g‖ ≤ ‖f‖ + ‖g‖
+'FiniteRankC0Subspaces.ContactMeasure.pairOp_norm_le_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.pairOp_norm_le_one : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (f g : X →L[ℝ] ℝ),
+  (∀ (t : ℝ), ‖f + t • g‖ ≤ √(1 + t ^ 2)) → ‖g‖ ≤ 1 → ‖FiniteRankC0Subspaces.ContactMeasure.pairOp f g‖ ≤ 1
+'FiniteRankC0Subspaces.ContactMeasure.pairOp_norm_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.pairOp_attainsNorm_of_unit : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (f g : X →L[ℝ] ℝ),
+  ‖FiniteRankC0Subspaces.ContactMeasure.pairOp f g‖ ≤ 1 →
+    ∀ {y : X},
+      ‖y‖ ≤ 1 → f y = 1 → g y = 0 → FiniteRankC0Subspaces.AttainsNorm (FiniteRankC0Subspaces.ContactMeasure.pairOp f g)
+'FiniteRankC0Subspaces.ContactMeasure.pairOp_attainsNorm_of_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.exists_normal_form : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (T : X →L[ℝ] EuclideanSpace ℝ (Fin 2)),
+  ‖T‖ = 1 →
+    ∃ θ f g,
+      ‖f‖ = 1 ∧
+        ‖g‖ ≤ 1 ∧
+          (∀ (t : ℝ), ‖f + t • g‖ ≤ √(1 + t ^ 2)) ∧
+            T =
+              (FiniteRankC0Subspaces.ContactMeasure.rot2D θ).toLinearIsometry.toContinuousLinearMap ∘SL
+                FiniteRankC0Subspaces.ContactMeasure.pairOp f g
+'FiniteRankC0Subspaces.ContactMeasure.exists_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.lipschitz_volume_ne_zero : ∀ {K : Set ℝ} {f : ℝ → ℝ} {A : NNReal} {η : ℝ},
+  0 < η → LipschitzOnWith A f K → Set.Icc (-η) η ⊆ f '' K → MeasureTheory.volume K ≠ 0
+'FiniteRankC0Subspaces.ContactMeasure.lipschitz_volume_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.line_norm_convexOn : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (f g : X →L[ℝ] ℝ), ConvexOn ℝ Set.univ fun t => ‖f + t • g‖
+'FiniteRankC0Subspaces.ContactMeasure.line_norm_convexOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.exists_contact_set : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (f g : X →L[ℝ] ℝ),
+  ‖f‖ = 1 →
+    (∀ (t : ℝ), ‖f + t • g‖ ≤ √(1 + t ^ 2)) →
+      ∀ {A η : ℝ},
+        1 < A →
+          0 < η →
+            2 * η / (A - 1) ≤ 1 / 4 →
+              ∃ K m,
+                MeasureTheory.volume K ≠ 0 ∧
+                  (∀ t ∈ K, |t| ≤ 2 * η / (A - 1)) ∧
+                    (∀ t ∈ K, |m t| ≤ A * (2 * η / (A - 1)) + η) ∧
+                      ∀ t ∈ K, ∀ (h : ℝ), |t + h| ≤ 1 → ‖f + (t + h) • g‖ ≤ ‖f + t • g‖ + m t * h + A * h ^ 2 / 2
+'FiniteRankC0Subspaces.ContactMeasure.exists_contact_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.countable_support_of_summable_abs : ∀ {Γ : Type u_1} {u : Γ → ℝ},
+  (Summable fun γ => |u γ|) → {γ | u γ ≠ 0}.Countable
+'FiniteRankC0Subspaces.ContactMeasure.countable_support_of_summable_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.exists_countable_common_support : ∀ {Γ : Type u_1} {X : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (f g : X →L[ℝ] ℝ),
+      ∃ J,
+        J.Countable ∧
+          ∀ t ∈ Set.Icc (-1) 1,
+            ∃ u,
+              (∀ γ ∉ J, u γ = 0) ∧
+                (Summable fun γ => |u γ|) ∧
+                  ∑' (γ : Γ), |u γ| = ‖f + t • g‖ ∧ ∀ (x : X), (f + t • g) x = ∑' (γ : Γ), u γ * ↑(j x) γ
+'FiniteRankC0Subspaces.ContactMeasure.exists_countable_common_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.ContactMeasure.exists_rat_toward_zero : ∀ (r : ℝ) {δ : ℝ},
+  0 < δ → ∃ q, |r| = |↑q| + |r - ↑q| ∧ |r - ↑q| ≤ δ
+'FiniteRankC0Subspaces.ContactMeasure.exists_rat_toward_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.ContactMeasure.exists_two_scale_line : ∀ {Γ : Type u_1} {X : Type u_2} [DecidableEq Γ]
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (f g : X →L[ℝ] ℝ),
+      ‖f‖ = 1 →
+        (∀ (t : ℝ), ‖f + t • g‖ ≤ √(1 + t ^ 2)) →
+          ∀ {A τ : ℝ},
+            1 < A →
+              0 < τ →
+                ∃ R m,
+                  ‖R - f‖ < τ ∧
+                    |‖R‖ - 1| < τ ∧
+                      |m| < τ ∧
+                        (∀ (h : ℝ), |h| ≤ 1 / 2 → ‖R + h • g‖ ≤ ‖R‖ + m * h + A * h ^ 2 / 2) ∧
+                          ∀ᶠ (h : ℝ) in nhdsWithin 0 {0}ᶜ, ‖R + h • g‖ ≤ ‖R‖ + m * h + A / 4 * h ^ 2 / 2
+'FiniteRankC0Subspaces.ContactMeasure.exists_two_scale_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.isClosed_c0Submodule : ∀ (Γ : Type u_1), IsClosed ↑(FiniteRankC0Subspaces.c0Submodule Γ)
+'FiniteRankC0Subspaces.isClosed_c0Submodule' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.gaussDimConst_pos : ∀ (d : ℕ),
+  0 < FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d
+'FiniteRankC0Subspaces.GaussianMoments.gaussDimConst_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.gaussDimConst_eq_rpow : ∀ (d : ℕ),
+  FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d = 2 ^ (1 + ↑d / 2)
+'FiniteRankC0Subspaces.GaussianMoments.gaussDimConst_eq_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.continuous_toLp : ∀ (d : ℕ), Continuous (WithLp.toLp 2)
+'FiniteRankC0Subspaces.GaussianMoments.continuous_toLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.measurable_gaussDens : ∀ (d : ℕ) (s : ℝ),
+  Measurable (FiniteRankC0Subspaces.GaussianMoments.gaussDens d s)
+'FiniteRankC0Subspaces.GaussianMoments.measurable_gaussDens' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.lintegral_fin_prod_eq_prod : ∀ {n : ℕ} {μ : Fin n → MeasureTheory.Measure ℝ}
+  [∀ (i : Fin n), MeasureTheory.SigmaFinite (μ i)] (f : Fin n → ℝ → ENNReal),
+  (∀ (i : Fin n), Measurable (f i)) →
+    ∫⁻ (x : Fin n → ℝ), ∏ i, f i (x i) ∂MeasureTheory.Measure.pi μ = ∏ i, ∫⁻ (x : ℝ), f i x ∂μ i
+'FiniteRankC0Subspaces.GaussianMoments.lintegral_fin_prod_eq_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.isProbabilityMeasure_gaussMeas : ∀ (d : ℕ) (s : ℝ),
+  MeasureTheory.IsProbabilityMeasure (FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s)
+'FiniteRankC0Subspaces.GaussianMoments.isProbabilityMeasure_gaussMeas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.gaussDens_nonneg : ∀ (d : ℕ) (s : ℝ) (z : EuclideanSpace ℝ (Fin d)),
+  0 ≤ FiniteRankC0Subspaces.GaussianMoments.gaussDens d s z
+'FiniteRankC0Subspaces.GaussianMoments.gaussDens_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.gaussDens_eq_exp : ∀ (d : ℕ) {s : ℝ},
+  0 < s →
+    ∀ (z : EuclideanSpace ℝ (Fin d)),
+      FiniteRankC0Subspaces.GaussianMoments.gaussDens d s z = (√(2 * Real.pi * s) ^ d)⁻¹ * Real.exp (-‖z‖ ^ 2 / (2 * s))
+'FiniteRankC0Subspaces.GaussianMoments.gaussDens_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.norm_mul_gaussDens_le : ∀ (d : ℕ) {s : ℝ},
+  0 < s →
+    ∀ (z : EuclideanSpace ℝ (Fin d)),
+      ‖z‖ * FiniteRankC0Subspaces.GaussianMoments.gaussDens d s z ≤
+        FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d * √s *
+          FiniteRankC0Subspaces.GaussianMoments.gaussDens d (2 * s) z
+'FiniteRankC0Subspaces.GaussianMoments.norm_mul_gaussDens_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.gaussMeas_eq_withDensity : ∀ (d : ℕ) {s : ℝ},
+  0 < s →
+    FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s =
+      MeasureTheory.volume.withDensity fun z => ENNReal.ofReal (FiniteRankC0Subspaces.GaussianMoments.gaussDens d s z)
+'FiniteRankC0Subspaces.GaussianMoments.gaussMeas_eq_withDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.integral_gaussMeas_eq_density : ∀ {d : ℕ} {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {s : ℝ},
+  0 < s →
+    ∀ (f : EuclideanSpace ℝ (Fin d) → E),
+      ∫ (z : EuclideanSpace ℝ (Fin d)), f z ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s =
+        ∫ (z : EuclideanSpace ℝ (Fin d)), FiniteRankC0Subspaces.GaussianMoments.gaussDens d s z • f z
+'FiniteRankC0Subspaces.GaussianMoments.integral_gaussMeas_eq_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.gaussMeas_map_neg : ∀ (d : ℕ) (s : ℝ),
+  MeasureTheory.Measure.map (fun z => -z) (FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s) =
+    FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s
+'FiniteRankC0Subspaces.GaussianMoments.gaussMeas_map_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.lintegral_fin_pi_prod : ∀ (d : ℕ) (ν : Fin d → MeasureTheory.Measure ℝ)
+  [∀ (i : Fin d), MeasureTheory.IsProbabilityMeasure (ν i)] (f : Fin d → ℝ → ENNReal),
+  (∀ (i : Fin d), Measurable (f i)) →
+    ∫⁻ (x : Fin d → ℝ), ∏ i, f i (x i) ∂MeasureTheory.Measure.pi ν = ∏ i, ∫⁻ (r : ℝ), f i r ∂ν i
+'FiniteRankC0Subspaces.GaussianMoments.lintegral_fin_pi_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.gaussMeas_add_map : ∀ (d : ℕ) {s t : ℝ},
+  0 ≤ s →
+    0 ≤ t →
+      MeasureTheory.Measure.map (fun p => p.1 + p.2)
+          ((FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s).prod
+            (FiniteRankC0Subspaces.GaussianMoments.gaussMeas d t)) =
+        FiniteRankC0Subspaces.GaussianMoments.gaussMeas d (s + t)
+'FiniteRankC0Subspaces.GaussianMoments.gaussMeas_add_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.integral_sq_gaussianReal : ∀ (v : NNReal),
+  ∫ (x : ℝ), x ^ 2 ∂ProbabilityTheory.gaussianReal 0 v = ↑v
+'FiniteRankC0Subspaces.GaussianMoments.integral_sq_gaussianReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.integral_pow_four_gaussianReal : ∀ {v : NNReal},
+  v ≠ 0 → ∫ (x : ℝ), x ^ 4 ∂ProbabilityTheory.gaussianReal 0 v = 3 * ↑v ^ 2
+'FiniteRankC0Subspaces.GaussianMoments.integral_pow_four_gaussianReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.integrable_norm_pow_gaussMeas : ∀ (d : ℕ) (s : ℝ) (k : ℕ),
+  MeasureTheory.Integrable (fun z => ‖z‖ ^ k) (FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s)
+'FiniteRankC0Subspaces.GaussianMoments.integrable_norm_pow_gaussMeas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.integral_coord_gaussMeas : ∀ (d : ℕ) (s : ℝ) (i : Fin d),
+  ∫ (z : EuclideanSpace ℝ (Fin d)), z.ofLp i ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s = 0
+'FiniteRankC0Subspaces.GaussianMoments.integral_coord_gaussMeas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.integral_inner_gaussMeas : ∀ {d : ℕ} (s : ℝ) (v : EuclideanSpace ℝ (Fin d)),
+  ∫ (z : EuclideanSpace ℝ (Fin d)), inner ℝ v z ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s = 0
+'FiniteRankC0Subspaces.GaussianMoments.integral_inner_gaussMeas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.integral_coord_mul_gaussMeas : ∀ (d : ℕ) {s : ℝ},
+  0 ≤ s →
+    ∀ (i j : Fin d),
+      ∫ (z : EuclideanSpace ℝ (Fin d)), z.ofLp i * z.ofLp j ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s =
+        if i = j then s else 0
+'FiniteRankC0Subspaces.GaussianMoments.integral_coord_mul_gaussMeas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.integral_inner_mul_gaussMeas : ∀ {d : ℕ} {s : ℝ},
+  0 ≤ s →
+    ∀ (v w : EuclideanSpace ℝ (Fin d)),
+      ∫ (z : EuclideanSpace ℝ (Fin d)), inner ℝ v z * inner ℝ w z ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s =
+        s * inner ℝ v w
+'FiniteRankC0Subspaces.GaussianMoments.integral_inner_mul_gaussMeas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.integral_norm_sq_gaussMeas : ∀ (d : ℕ) {s : ℝ},
+  0 ≤ s → ∫ (z : EuclideanSpace ℝ (Fin d)), ‖z‖ ^ 2 ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s = ↑d * s
+'FiniteRankC0Subspaces.GaussianMoments.integral_norm_sq_gaussMeas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.GaussianMoments.integral_norm_pow_four_gaussMeas : ∀ (d : ℕ) {s : ℝ},
+  0 < s →
+    ∫ (z : EuclideanSpace ℝ (Fin d)), ‖z‖ ^ 4 ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s =
+      ↑d * (↑d + 2) * s ^ 2
+'FiniteRankC0Subspaces.GaussianMoments.integral_norm_pow_four_gaussMeas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.integral_inner_mul_radial_zero : ∀ {d : ℕ} (s : ℝ) (v : EuclideanSpace ℝ (Fin d))
+  (φ : ℝ → ℝ),
+  Continuous φ →
+    ∫ (z : EuclideanSpace ℝ (Fin d)), inner ℝ v z * φ ‖z‖ ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s = 0
+'FiniteRankC0Subspaces.GaussianMoments.integral_inner_mul_radial_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.integrable_of_linear_growth : ∀ {d : ℕ} {E : Type u_1}
+  [inst : NormedAddCommGroup E] [NormedSpace ℝ E] (s : ℝ) {f : EuclideanSpace ℝ (Fin d) → E} {A B : ℝ},
+  Continuous f →
+    (∀ (y : EuclideanSpace ℝ (Fin d)), ‖f y‖ ≤ A + B * ‖y‖) →
+      ∀ (u : EuclideanSpace ℝ (Fin d)),
+        MeasureTheory.Integrable (fun z => f (u + z)) (FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s)
+'FiniteRankC0Subspaces.GaussianMoments.integrable_of_linear_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.integrable_inner_smul_of_linear_growth : ∀ {d : ℕ} {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (s : ℝ) {f : EuclideanSpace ℝ (Fin d) → E} {A B : ℝ},
+  Continuous f →
+    (∀ (y : EuclideanSpace ℝ (Fin d)), ‖f y‖ ≤ A + B * ‖y‖) →
+      ∀ (u v : EuclideanSpace ℝ (Fin d)),
+        MeasureTheory.Integrable (fun z => inner ℝ v z • f (u + z))
+          (FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s)
+'FiniteRankC0Subspaces.GaussianMoments.integrable_inner_smul_of_linear_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.norm_gaussConv_le : ∀ {d : ℕ} {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (s : ℝ) (f : EuclideanSpace ℝ (Fin d) → E) (u : EuclideanSpace ℝ (Fin d)),
+  ‖FiniteRankC0Subspaces.GaussianMoments.gaussConv s f u‖ ≤
+    FiniteRankC0Subspaces.GaussianMoments.gaussConv s (fun y => ‖f y‖) u
+'FiniteRankC0Subspaces.GaussianMoments.norm_gaussConv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.gaussConv_linear_growth : ∀ {d : ℕ} {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {s : ℝ},
+  0 ≤ s →
+    ∀ {f : EuclideanSpace ℝ (Fin d) → E} {A B : ℝ},
+      0 ≤ B →
+        Continuous f →
+          (∀ (y : EuclideanSpace ℝ (Fin d)), ‖f y‖ ≤ A + B * ‖y‖) →
+            ∀ (u : EuclideanSpace ℝ (Fin d)),
+              ‖FiniteRankC0Subspaces.GaussianMoments.gaussConv s f u‖ ≤ A + B * (‖u‖ + √(↑d * s))
+'FiniteRankC0Subspaces.GaussianMoments.gaussConv_linear_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.gaussConv_semigroup : ∀ {d : ℕ} {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {s t : ℝ},
+  0 ≤ s →
+    0 ≤ t →
+      ∀ {f : EuclideanSpace ℝ (Fin d) → E} {A B : ℝ},
+        Continuous f →
+          (∀ (y : EuclideanSpace ℝ (Fin d)), ‖f y‖ ≤ A + B * ‖y‖) →
+            ∀ (u : EuclideanSpace ℝ (Fin d)),
+              FiniteRankC0Subspaces.GaussianMoments.gaussConv s (FiniteRankC0Subspaces.GaussianMoments.gaussConv t f)
+                  u =
+                FiniteRankC0Subspaces.GaussianMoments.gaussConv (s + t) f u
+'FiniteRankC0Subspaces.GaussianMoments.gaussConv_semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.momentMap_two_mul_sub : ∀ {d : ℕ} {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {s : ℝ},
+  0 < s →
+    ∀ {p : EuclideanSpace ℝ (Fin d) → E} {A B : ℝ},
+      Continuous p →
+        (∀ (y : EuclideanSpace ℝ (Fin d)), ‖p y‖ ≤ A + B * ‖y‖) →
+          ∀ (u₀ v : EuclideanSpace ℝ (Fin d)),
+            FiniteRankC0Subspaces.GaussianMoments.momentMap (2 * s) p u₀ v -
+                FiniteRankC0Subspaces.GaussianMoments.momentMap s p u₀ v =
+              s⁻¹ •
+                ∫ (z : EuclideanSpace ℝ (Fin d)),
+                  inner ℝ v z •
+                    (FiniteRankC0Subspaces.GaussianMoments.gaussConv s p (u₀ + z) -
+                      p (u₀ + z)) ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s
+'FiniteRankC0Subspaces.GaussianMoments.momentMap_two_mul_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.integral_signed_density_le : ∀ {d : ℕ} {s : ℝ},
+  0 < s →
+    ∀ {v : EuclideanSpace ℝ (Fin d)},
+      ‖v‖ = 1 →
+        ∀ {σ : ℝ},
+          |σ| ≤ 1 →
+            ∀ {f h : EuclideanSpace ℝ (Fin d) → ℝ},
+              MeasureTheory.Integrable f (FiniteRankC0Subspaces.GaussianMoments.gaussMeas d (2 * s)) →
+                MeasureTheory.Integrable h (FiniteRankC0Subspaces.GaussianMoments.gaussMeas d (2 * s)) →
+                  MeasureTheory.Integrable (fun z => inner ℝ v z * f z)
+                      (FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s) →
+                    MeasureTheory.Integrable (fun z => inner ℝ v z * h z)
+                        (FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s) →
+                      (∀ (z : EuclideanSpace ℝ (Fin d)), f z ≤ h z) →
+                        ∫ (z : EuclideanSpace ℝ (Fin d)),
+                              f z ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d (2 * s) +
+                            σ * (FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d * √s)⁻¹ *
+                              ∫ (z : EuclideanSpace ℝ (Fin d)),
+                                inner ℝ v z * f z ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s ≤
+                          ∫ (z : EuclideanSpace ℝ (Fin d)),
+                              h z ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d (2 * s) +
+                            σ * (FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d * √s)⁻¹ *
+                              ∫ (z : EuclideanSpace ℝ (Fin d)),
+                                inner ℝ v z * h z ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s
+'FiniteRankC0Subspaces.GaussianMoments.integral_signed_density_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.integral_norm_mul_le_gaussMeas : ∀ {d : ℕ} {s : ℝ},
+  0 < s →
+    ∀ {g : EuclideanSpace ℝ (Fin d) → ℝ},
+      (∀ (z : EuclideanSpace ℝ (Fin d)), 0 ≤ g z) →
+        MeasureTheory.Integrable g (FiniteRankC0Subspaces.GaussianMoments.gaussMeas d (2 * s)) →
+          MeasureTheory.Integrable (fun z => ‖z‖ * g z) (FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s) →
+            ∫ (z : EuclideanSpace ℝ (Fin d)), ‖z‖ * g z ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s ≤
+              FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d * √s *
+                ∫ (z : EuclideanSpace ℝ (Fin d)), g z ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d (2 * s)
+'FiniteRankC0Subspaces.GaussianMoments.integral_norm_mul_le_gaussMeas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.gaussConv_lipschitzOn_closedBall : ∀ {d : ℕ} {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {τ R₀ A B : ℝ},
+  0 < τ →
+    0 ≤ R₀ →
+      0 ≤ A →
+        0 ≤ B →
+          ∃ L,
+            0 ≤ L ∧
+              ∀ (g : EuclideanSpace ℝ (Fin d) → E),
+                Continuous g →
+                  (∀ (y : EuclideanSpace ℝ (Fin d)), ‖g y‖ ≤ A + B * ‖y‖) →
+                    ∀ (u₁ u₂ : EuclideanSpace ℝ (Fin d)),
+                      ‖u₁‖ ≤ R₀ →
+                        ‖u₂‖ ≤ R₀ →
+                          ‖FiniteRankC0Subspaces.GaussianMoments.gaussConv τ g u₁ -
+                                FiniteRankC0Subspaces.GaussianMoments.gaussConv τ g u₂‖ ≤
+                            L * ‖u₁ - u₂‖
+'FiniteRankC0Subspaces.GaussianMoments.gaussConv_lipschitzOn_closedBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianMoments.gaussConv_tendsto_of_dominated : ∀ {d : ℕ} {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (s : ℝ) {f_seq : ℕ → EuclideanSpace ℝ (Fin d) → E}
+  {f : EuclideanSpace ℝ (Fin d) → E} {A B : ℝ},
+  (∀ (n : ℕ), Continuous (f_seq n)) →
+    (∀ (n : ℕ) (y : EuclideanSpace ℝ (Fin d)), ‖f_seq n y‖ ≤ A + B * ‖y‖) →
+      (∀ (y : EuclideanSpace ℝ (Fin d)), Filter.Tendsto (fun n => f_seq n y) Filter.atTop (nhds (f y))) →
+        ∀ (u : EuclideanSpace ℝ (Fin d)),
+          Filter.Tendsto (fun n => FiniteRankC0Subspaces.GaussianMoments.gaussConv s (f_seq n) u) Filter.atTop
+            (nhds (FiniteRankC0Subspaces.GaussianMoments.gaussConv s f u))
+'FiniteRankC0Subspaces.GaussianMoments.gaussConv_tendsto_of_dominated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.finiteDimensional_inf_left : ∀ {E : Type u_1} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] (A B : Submodule ℝ E) [FiniteDimensional ℝ ↥A], FiniteDimensional ℝ ↥(A ⊓ B)
+'FiniteRankC0Subspaces.GaussianPriceField.finiteDimensional_inf_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.exists_separating_points_le : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (k : ℕ) (V : Submodule ℝ (X →L[ℝ] ℝ)),
+  FiniteDimensional ℝ ↥V →
+    Module.finrank ℝ ↥V ≤ k → ∃ x, (∀ (i : Fin k), ‖x i‖ ≤ 1) ∧ ∀ p ∈ V, (∀ (i : Fin k), p (x i) = 0) → p = 0
+'FiniteRankC0Subspaces.GaussianPriceField.exists_separating_points_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.exists_separating_points : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (V : Submodule ℝ (X →L[ℝ] ℝ)) [FiniteDimensional ℝ ↥V],
+  ∃ m x, (∀ (i : Fin m), ‖x i‖ ≤ 1) ∧ ∀ p ∈ V, (∀ (i : Fin m), p (x i) = 0) → p = 0
+'FiniteRankC0Subspaces.GaussianPriceField.exists_separating_points' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.J_grad_apply : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (β : ℝ) {m : ℕ} (x : Fin m → X) (p q : X →L[ℝ] ℝ),
+  (FiniteRankC0Subspaces.GaussianPriceField.J_grad β x p) q = 2 * β * ∑ i, p (x i) * q (x i)
+'FiniteRankC0Subspaces.GaussianPriceField.J_grad_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.J_reg_nonneg : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {β : ℝ},
+  0 ≤ β → ∀ {m : ℕ} (x : Fin m → X) (p : X →L[ℝ] ℝ), 0 ≤ FiniteRankC0Subspaces.GaussianPriceField.J_reg β x p
+'FiniteRankC0Subspaces.GaussianPriceField.J_reg_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.J_reg_zero : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (β : ℝ) {m : ℕ} (x : Fin m → X), FiniteRankC0Subspaces.GaussianPriceField.J_reg β x 0 = 0
+'FiniteRankC0Subspaces.GaussianPriceField.J_reg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.J_reg_add : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (β : ℝ) {m : ℕ} (x : Fin m → X) (p q : X →L[ℝ] ℝ),
+  FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (p + q) =
+    FiniteRankC0Subspaces.GaussianPriceField.J_reg β x p + (FiniteRankC0Subspaces.GaussianPriceField.J_grad β x p) q +
+      FiniteRankC0Subspaces.GaussianPriceField.J_reg β x q
+'FiniteRankC0Subspaces.GaussianPriceField.J_reg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.J_reg_subgrad : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {β : ℝ},
+  0 ≤ β →
+    ∀ {m : ℕ} (x : Fin m → X) (p q : X →L[ℝ] ℝ),
+      FiniteRankC0Subspaces.GaussianPriceField.J_reg β x p + (FiniteRankC0Subspaces.GaussianPriceField.J_grad β x p) q ≤
+        FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (p + q)
+'FiniteRankC0Subspaces.GaussianPriceField.J_reg_subgrad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.J_grad_norm_le : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {β : ℝ},
+  0 ≤ β →
+    ∀ {m : ℕ} {x : Fin m → X},
+      (∀ (i : Fin m), ‖x i‖ ≤ 1) →
+        ∀ (p : X →L[ℝ] ℝ), ‖FiniteRankC0Subspaces.GaussianPriceField.J_grad β x p‖ ≤ 2 * β * ↑m * ‖p‖
+'FiniteRankC0Subspaces.GaussianPriceField.J_grad_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.J_grad_continuous : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (β : ℝ) {m : ℕ} {x : Fin m → X},
+  (∀ (i : Fin m), ‖x i‖ ≤ 1) → 0 ≤ β → Continuous (FiniteRankC0Subspaces.GaussianPriceField.J_grad β x)
+'FiniteRankC0Subspaces.GaussianPriceField.J_grad_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.J_reg_continuous : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (β : ℝ) {m : ℕ} (x : Fin m → X),
+  Continuous (FiniteRankC0Subspaces.GaussianPriceField.J_reg β x)
+'FiniteRankC0Subspaces.GaussianPriceField.J_reg_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.J_reg_weakDual_continuous : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (β : ℝ) {m : ℕ} (x : Fin m → X),
+  Continuous fun w => FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (WeakDual.toStrongDual w)
+'FiniteRankC0Subspaces.GaussianPriceField.J_reg_weakDual_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.J_reg_convex : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {β : ℝ},
+  0 ≤ β →
+    ∀ {m : ℕ} (x : Fin m → X) (p₁ p₂ : X →L[ℝ] ℝ) {a b : ℝ},
+      0 ≤ a →
+        0 ≤ b →
+          a + b = 1 →
+            FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (a • p₁ + b • p₂) ≤
+              a * FiniteRankC0Subspaces.GaussianPriceField.J_reg β x p₁ +
+                b * FiniteRankC0Subspaces.GaussianPriceField.J_reg β x p₂
+'FiniteRankC0Subspaces.GaussianPriceField.J_reg_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.J_reg_strict_midpoint : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {β : ℝ},
+  0 < β →
+    ∀ {m : ℕ} {x : Fin m → X} {V : Submodule ℝ (X →L[ℝ] ℝ)},
+      (∀ p ∈ V, (∀ (i : Fin m), p (x i) = 0) → p = 0) →
+        ∀ {p₁ p₂ : X →L[ℝ] ℝ},
+          p₁ ∈ V →
+            p₂ ∈ V →
+              p₁ ≠ p₂ →
+                FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (2⁻¹ • (p₁ + p₂)) <
+                  (FiniteRankC0Subspaces.GaussianPriceField.J_reg β x p₁ +
+                      FiniteRankC0Subspaces.GaussianPriceField.J_reg β x p₂) /
+                    2
+'FiniteRankC0Subspaces.GaussianPriceField.J_reg_strict_midpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.respObj_growth : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (L₀ : X →L[ℝ] ℝ) {β : ℝ},
+  0 ≤ β →
+    ∀ {m : ℕ} (x : Fin m → X) (p v : X →L[ℝ] ℝ),
+      FiniteRankC0Subspaces.GaussianPriceField.respObj L₀ β x p v ≤
+          FiniteRankC0Subspaces.GaussianPriceField.respObj L₀ β x 0 v →
+        ‖L₀ + p‖ + FiniteRankC0Subspaces.GaussianPriceField.J_reg β x p ≤ ‖L₀‖ + 1 / 2 * ‖p‖ ∧
+          ‖p‖ ≤ 4 * ‖L₀‖ ∧ ‖L₀ + p‖ + FiniteRankC0Subspaces.GaussianPriceField.J_reg β x p ≤ 3 * ‖L₀‖
+'FiniteRankC0Subspaces.GaussianPriceField.respObj_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.existsUnique_regResp : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {mV m : ℕ} (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ),
+  Function.Injective ⇑ι →
+    ∀ {β : ℝ},
+      0 < β →
+        ∀ {x : Fin m → X},
+          (∀ p ∈ (↑ι).range, (∀ (i : Fin m), p (x i) = 0) → p = 0) →
+            ∀ (L₀ : X →L[ℝ] ℝ) (v : Fin mV → ℝ),
+              ∃! p₀,
+                ∀ (q : Fin mV → ℝ),
+                  FiniteRankC0Subspaces.GaussianPriceField.respObj L₀ β x (ι p₀) (ι v) ≤
+                    FiniteRankC0Subspaces.GaussianPriceField.respObj L₀ β x (ι q) (ι v)
+'FiniteRankC0Subspaces.GaussianPriceField.existsUnique_regResp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.regResp_le : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {mV m : ℕ} (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ) (hι_inj : Function.Injective ⇑ι) {β : ℝ}
+  (hβ : 0 < β) {x : Fin m → X} (hsep : ∀ p ∈ (↑ι).range, (∀ (i : Fin m), p (x i) = 0) → p = 0) (L₀ : X →L[ℝ] ℝ)
+  (v q : Fin mV → ℝ),
+  FiniteRankC0Subspaces.GaussianPriceField.respObj L₀ β x
+      (ι (FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep L₀ v)) (ι v) ≤
+    FiniteRankC0Subspaces.GaussianPriceField.respObj L₀ β x (ι q) (ι v)
+'FiniteRankC0Subspaces.GaussianPriceField.regResp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.regResp_unique : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {mV m : ℕ} (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ) (hι_inj : Function.Injective ⇑ι) {β : ℝ}
+  (hβ : 0 < β) {x : Fin m → X} (hsep : ∀ p ∈ (↑ι).range, (∀ (i : Fin m), p (x i) = 0) → p = 0) (L₀ : X →L[ℝ] ℝ)
+  (v p₁ : Fin mV → ℝ),
+  (∀ (q : Fin mV → ℝ),
+      FiniteRankC0Subspaces.GaussianPriceField.respObj L₀ β x (ι p₁) (ι v) ≤
+        FiniteRankC0Subspaces.GaussianPriceField.respObj L₀ β x (ι q) (ι v)) →
+    p₁ = FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep L₀ v
+'FiniteRankC0Subspaces.GaussianPriceField.regResp_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.regResp_growth : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {mV m : ℕ} (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ) (hι_inj : Function.Injective ⇑ι) {β : ℝ}
+  (hβ : 0 < β) {x : Fin m → X} (hsep : ∀ p ∈ (↑ι).range, (∀ (i : Fin m), p (x i) = 0) → p = 0) (L₀ : X →L[ℝ] ℝ)
+  (v : Fin mV → ℝ),
+  ‖L₀ + ι (FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep L₀ v)‖ +
+        FiniteRankC0Subspaces.GaussianPriceField.J_reg β x
+          (ι (FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep L₀ v)) ≤
+      ‖L₀‖ + 1 / 2 * ‖ι (FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep L₀ v)‖ ∧
+    ‖ι (FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep L₀ v)‖ ≤ 4 * ‖L₀‖ ∧
+      ‖L₀ + ι (FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep L₀ v)‖ +
+          FiniteRankC0Subspaces.GaussianPriceField.J_reg β x
+            (ι (FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep L₀ v)) ≤
+        3 * ‖L₀‖
+'FiniteRankC0Subspaces.GaussianPriceField.regResp_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.regResp_continuous : ∀ {d : ℕ} {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {mV m : ℕ} (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ) (hι_inj : Function.Injective ⇑ι) {β : ℝ}
+  (hβ : 0 < β) {x : Fin m → X} (hsep : ∀ p ∈ (↑ι).range, (∀ (i : Fin m), p (x i) = 0) → p = 0) (R : X →L[ℝ] ℝ)
+  (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ),
+  Continuous fun uv => FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep (R + T uv.1) uv.2
+'FiniteRankC0Subspaces.GaussianPriceField.regResp_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.regResp_continuous_comp : ∀ {d mV m : ℕ} {α : Type u_1}
+  [inst : TopologicalSpace α] {X : Type u_2} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X]
+  (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ) (hι_inj : Function.Injective ⇑ι) {β : ℝ} (hβ : 0 < β) {x : Fin m → X}
+  (hsep : ∀ p ∈ (↑ι).range, (∀ (i : Fin m), p (x i) = 0) → p = 0) (R : X →L[ℝ] ℝ)
+  (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) {f : α → EuclideanSpace ℝ (Fin d)} {g : α → Fin mV → ℝ},
+  Continuous f →
+    Continuous g →
+      Continuous fun a => FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep (R + T (f a)) (g a)
+'FiniteRankC0Subspaces.GaussianPriceField.regResp_continuous_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.multidim_uniform_splitting : ∀ {Γ : Type u_1} {X : Type u_2} {d : ℕ}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (R : X →L[ℝ] ℝ) (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) {R₀ B ε : ℝ},
+      0 ≤ R₀ →
+        0 ≤ B →
+          0 < ε →
+            ∃ E,
+              FiniteDimensional ℝ ↥E ∧
+                ∀ (u : EuclideanSpace ℝ (Fin d)),
+                  ‖u‖ ≤ R₀ → ∀ (p : X →L[ℝ] ℝ), (∀ x ∈ E, p x = 0) → ‖p‖ ≤ B → ‖R + T u‖ + ‖p‖ - ε ≤ ‖R + T u + p‖
+'FiniteRankC0Subspaces.GaussianPriceField.multidim_uniform_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.splitting_price_bounds : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {L₀ p : X →L[ℝ] ℝ} {Jval e : ℝ},
+  0 ≤ Jval →
+    ‖L₀‖ + ‖p‖ - e ≤ ‖L₀ + p‖ → ‖L₀ + p‖ + Jval ≤ ‖L₀‖ + 1 / 2 * ‖p‖ → ‖p‖ ≤ 2 * e ∧ |‖L₀ + p‖ + Jval - ‖L₀‖| ≤ e
+'FiniteRankC0Subspaces.GaussianPriceField.splitting_price_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.regResp_global_annihilator_gap : ∀ {Γ : Type u_1} {X : Type u_2} {d mV m : ℕ}
+  [DecidableEq Γ] [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (E : Submodule ℝ X) [FiniteDimensional ℝ ↥E] (J_E : Finset Γ),
+      (∀ e ∈ E, ‖e‖ ≤ 2 → ∀ γ ∉ J_E, |↑(j e) γ| ≤ (1 - 3 / 4) / 2) →
+        ∀ (R : X →L[ℝ] ℝ) (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ)
+          (hι_inj : Function.Injective ⇑ι),
+          (∀ (q : Fin mV → ℝ), ∀ e ∈ E, (ι q) e = 0) →
+            (∀ (p : X →L[ℝ] ℝ),
+                (∀ e ∈ E, p e = 0) →
+                  p ∈ Submodule.span ℝ ({R} ∪ Set.range ⇑T ∪ FiniteRankC0Subspaces.C0Splitting.coordDual j '' ↑J_E) →
+                    p ∈ (↑ι).range) →
+              ∀ {β : ℝ} (hβ : 0 < β) {x : Fin m → X},
+                (∀ (i : Fin m), ‖x i‖ ≤ 1) →
+                  ∀ (hsep : ∀ p ∈ (↑ι).range, (∀ (i : Fin m), p (x i) = 0) → p = 0),
+                    2 * β * ↑m * (4 * (‖R‖ + ‖T‖)) ≤ 1 / 4 →
+                      ∀ {u : EuclideanSpace ℝ (Fin d)},
+                        ‖u‖ ≤ 1 →
+                          ∀ (v : Fin mV → ℝ) (w : X →L[ℝ] ℝ),
+                            (∀ e ∈ E, w e = 0) →
+                              ‖R + T u +
+                                    ι (FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep (R + T u) v)‖ ≤
+                                ‖R + T u +
+                                        ι
+                                          (FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep (R + T u)
+                                            v) +
+                                      w‖ +
+                                  3 / 4 * ‖w‖
+'FiniteRankC0Subspaces.GaussianPriceField.regResp_global_annihilator_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.GaussianPriceField.hat1D_nonneg : ∀ (N : ℕ) (k : Fin (2 * N * N + 1)) (t : ℝ),
+  0 ≤ FiniteRankC0Subspaces.GaussianPriceField.hat1D N k t
+'FiniteRankC0Subspaces.GaussianPriceField.hat1D_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianPriceField.hat1D_continuous : ∀ (N : ℕ) (k : Fin (2 * N * N + 1)),
+  Continuous (FiniteRankC0Subspaces.GaussianPriceField.hat1D N k)
+'FiniteRankC0Subspaces.GaussianPriceField.hat1D_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.hat1D_sum_eq_one : ∀ {N : ℕ},
+  0 < N → ∀ (t : ℝ), ∑ k, FiniteRankC0Subspaces.GaussianPriceField.hat1D N k t = 1
+'FiniteRankC0Subspaces.GaussianPriceField.hat1D_sum_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.hat1D_support : ∀ {N : ℕ},
+  0 < N →
+    ∀ (k : Fin (2 * N * N + 1)) (t : ℝ),
+      0 < FiniteRankC0Subspaces.GaussianPriceField.hat1D N k t →
+        |max (-↑N) (min (↑N) t) - FiniteRankC0Subspaces.GaussianPriceField.gridCoord N k| < 1 / ↑N
+'FiniteRankC0Subspaces.GaussianPriceField.hat1D_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianPriceField.hatProd_nonneg : ∀ (d N : ℕ) (g : Fin d → Fin (2 * N * N + 1))
+  (u : EuclideanSpace ℝ (Fin d)), 0 ≤ FiniteRankC0Subspaces.GaussianPriceField.hatProd d N g u
+'FiniteRankC0Subspaces.GaussianPriceField.hatProd_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianPriceField.hatProd_continuous : ∀ (d N : ℕ) (g : Fin d → Fin (2 * N * N + 1)),
+  Continuous (FiniteRankC0Subspaces.GaussianPriceField.hatProd d N g)
+'FiniteRankC0Subspaces.GaussianPriceField.hatProd_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.hatProd_sum_eq_one : ∀ {d N : ℕ},
+  0 < N → ∀ (u : EuclideanSpace ℝ (Fin d)), ∑ g, FiniteRankC0Subspaces.GaussianPriceField.hatProd d N g u = 1
+'FiniteRankC0Subspaces.GaussianPriceField.hatProd_sum_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.hatProd_support_norm_le : ∀ {d N : ℕ},
+  0 < N →
+    ∀ {g : Fin d → Fin (2 * N * N + 1)} {u : EuclideanSpace ℝ (Fin d)},
+      0 < FiniteRankC0Subspaces.GaussianPriceField.hatProd d N g u →
+        ‖FiniteRankC0Subspaces.GaussianPriceField.gridPt d N g‖ ≤ ‖u‖ + √↑d / ↑N
+'FiniteRankC0Subspaces.GaussianPriceField.hatProd_support_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.hatProd_support_dist_le : ∀ {d N : ℕ},
+  0 < N →
+    ∀ {g : Fin d → Fin (2 * N * N + 1)} {u : EuclideanSpace ℝ (Fin d)},
+      ‖u‖ ≤ ↑N →
+        0 < FiniteRankC0Subspaces.GaussianPriceField.hatProd d N g u →
+          ‖FiniteRankC0Subspaces.GaussianPriceField.gridPt d N g - u‖ ≤ √↑d / ↑N
+'FiniteRankC0Subspaces.GaussianPriceField.hatProd_support_dist_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.GaussianPriceField.gridInterp_continuous_u : ∀ (d N mV : ℕ)
+  (q : (Fin d → Fin (2 * N * N + 1)) → Fin mV → ℝ),
+  Continuous (FiniteRankC0Subspaces.GaussianPriceField.gridInterp d N mV q)
+'FiniteRankC0Subspaces.GaussianPriceField.gridInterp_continuous_u' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.GaussianPriceField.hatProd_le_one : ∀ (d N : ℕ) (g : Fin d → Fin (2 * N * N + 1))
+  (u : EuclideanSpace ℝ (Fin d)), FiniteRankC0Subspaces.GaussianPriceField.hatProd d N g u ≤ 1
+'FiniteRankC0Subspaces.GaussianPriceField.hatProd_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.GaussianPriceField.gaussConv_gridInterp_continuous : ∀ (d N mV : ℕ) (τ : ℝ)
+  (u₀ : EuclideanSpace ℝ (Fin d)),
+  Continuous fun q =>
+    FiniteRankC0Subspaces.GaussianMoments.gaussConv τ (FiniteRankC0Subspaces.GaussianPriceField.gridInterp d N mV q) u₀
+'FiniteRankC0Subspaces.GaussianPriceField.gaussConv_gridInterp_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.gridInterp_uniform_growth : ∀ {d N mV : ℕ},
+  0 < N →
+    ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (R : X →L[ℝ] ℝ)
+      (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ)
+      {q : (Fin d → Fin (2 * N * N + 1)) → Fin mV → ℝ},
+      (∀ (g : Fin d → Fin (2 * N * N + 1)),
+          ‖ι (q g)‖ ≤ 4 * ‖R + T (FiniteRankC0Subspaces.GaussianPriceField.gridPt d N g)‖) →
+        ∀ (u : EuclideanSpace ℝ (Fin d)),
+          ‖ι (FiniteRankC0Subspaces.GaussianPriceField.gridInterp d N mV q u)‖ ≤ 4 * (‖R‖ + ‖T‖ * √↑d) + 4 * ‖T‖ * ‖u‖
+'FiniteRankC0Subspaces.GaussianPriceField.gridInterp_uniform_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.exists_diagonal_subseq : ∀ {α : Type u_1} {E : Type u_2} [Countable α]
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] (f : ℕ → α → E) (M : α → ℝ),
+  (∀ (n : ℕ) (a : α), ‖f n a‖ ≤ M a) →
+    ∃ φ, StrictMono φ ∧ ∀ (a : α), ∃ y, Filter.Tendsto (fun k => f (φ k) a) Filter.atTop (nhds y)
+'FiniteRankC0Subspaces.GaussianPriceField.exists_diagonal_subseq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.exists_abstract_grid_fixed_point : ∀ {G : Type} [Fintype G] [DecidableEq G]
+  {mV : ℕ} {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ),
+  Function.Injective ⇑ι →
+    ∀ (bound : G → ℝ),
+      (∀ (g : G), 0 ≤ bound g) →
+        ∀ (Φ : (G → Fin mV → ℝ) → G → Fin mV → ℝ),
+          (∀ (g : G), Continuous fun q => Φ q g) →
+            (∀ (q : G → Fin mV → ℝ), (∀ (g : G), ‖ι (q g)‖ ≤ bound g) → ∀ (g : G), ‖ι (Φ q g)‖ ≤ bound g) →
+              ∃ q, (∀ (g : G), ‖ι (q g)‖ ≤ bound g) ∧ Φ q = q
+'FiniteRankC0Subspaces.GaussianPriceField.exists_abstract_grid_fixed_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.exists_equicont_subseq : ∀ {d mV : ℕ}
+  (v_seq : ℕ → EuclideanSpace ℝ (Fin d) → Fin mV → ℝ) (M : EuclideanSpace ℝ (Fin d) → ℝ),
+  (∀ (n : ℕ) (u : EuclideanSpace ℝ (Fin d)), ‖v_seq n u‖ ≤ M u) →
+    (∀ (R₀ : ℝ),
+        0 ≤ R₀ →
+          ∃ L,
+            0 ≤ L ∧
+              ∀ (n : ℕ) (u₁ u₂ : EuclideanSpace ℝ (Fin d)),
+                ‖u₁‖ ≤ R₀ → ‖u₂‖ ≤ R₀ → ‖v_seq n u₁ - v_seq n u₂‖ ≤ L * ‖u₁ - u₂‖) →
+      ∃ φ v,
+        StrictMono φ ∧
+          Continuous v ∧
+            ∀ (u : EuclideanSpace ℝ (Fin d)), Filter.Tendsto (fun k => v_seq (φ k) u) Filter.atTop (nhds (v u))
+'FiniteRankC0Subspaces.GaussianPriceField.exists_equicont_subseq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.exists_grid_fixed_point_one : ∀ {d mV m : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ)
+  (hι_inj : Function.Injective ⇑ι) {β : ℝ} (hβ : 0 < β) {x : Fin m → X}
+  (hsep : ∀ p ∈ (↑ι).range, (∀ (i : Fin m), p (x i) = 0) → p = 0) (R : X →L[ℝ] ℝ)
+  (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) (τ : ℝ) (N : ℕ),
+  ∃ q,
+    (∀ (g : Fin d → Fin (2 * N * N + 1)),
+        ‖ι (q g)‖ ≤ 4 * ‖R + T (FiniteRankC0Subspaces.GaussianPriceField.gridPt d N g)‖) ∧
+      ∀ (g : Fin d → Fin (2 * N * N + 1)),
+        q g =
+          FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep
+            (R + T (FiniteRankC0Subspaces.GaussianPriceField.gridPt d N g))
+            (FiniteRankC0Subspaces.GaussianMoments.gaussConv τ
+              (FiniteRankC0Subspaces.GaussianPriceField.gridInterp d N mV q)
+              (FiniteRankC0Subspaces.GaussianPriceField.gridPt d N g))
+'FiniteRankC0Subspaces.GaussianPriceField.exists_grid_fixed_point_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.gridInterp_tendsto_regResp : ∀ {d mV m : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ)
+  (hι_inj : Function.Injective ⇑ι) {β : ℝ} (hβ : 0 < β) {x : Fin m → X}
+  (hsep : ∀ p ∈ (↑ι).range, (∀ (i : Fin m), p (x i) = 0) → p = 0) (R : X →L[ℝ] ℝ)
+  (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) (τ : ℝ)
+  (q_seq : (n : ℕ) → (Fin d → Fin (2 * (n + 1) * (n + 1) + 1)) → Fin mV → ℝ),
+  (∀ (n : ℕ) (g : Fin d → Fin (2 * (n + 1) * (n + 1) + 1)),
+      q_seq n g =
+        FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep
+          (R + T (FiniteRankC0Subspaces.GaussianPriceField.gridPt d (n + 1) g))
+          (FiniteRankC0Subspaces.GaussianMoments.gaussConv τ
+            (FiniteRankC0Subspaces.GaussianPriceField.gridInterp d (n + 1) mV (q_seq n))
+            (FiniteRankC0Subspaces.GaussianPriceField.gridPt d (n + 1) g))) →
+    ∀ {φ : ℕ → ℕ},
+      StrictMono φ →
+        ∀ (v : EuclideanSpace ℝ (Fin d) → Fin mV → ℝ),
+          (∀ (R₀ : ℝ),
+              0 ≤ R₀ →
+                ∃ L,
+                  0 ≤ L ∧
+                    ∀ (n : ℕ) (u₁ u₂ : EuclideanSpace ℝ (Fin d)),
+                      ‖u₁‖ ≤ R₀ →
+                        ‖u₂‖ ≤ R₀ →
+                          ‖FiniteRankC0Subspaces.GaussianMoments.gaussConv τ
+                                  (FiniteRankC0Subspaces.GaussianPriceField.gridInterp d (n + 1) mV (q_seq n)) u₁ -
+                                FiniteRankC0Subspaces.GaussianMoments.gaussConv τ
+                                  (FiniteRankC0Subspaces.GaussianPriceField.gridInterp d (n + 1) mV (q_seq n)) u₂‖ ≤
+                            L * ‖u₁ - u₂‖) →
+            (∀ (u : EuclideanSpace ℝ (Fin d)),
+                Filter.Tendsto
+                  (fun k =>
+                    FiniteRankC0Subspaces.GaussianMoments.gaussConv τ
+                      (FiniteRankC0Subspaces.GaussianPriceField.gridInterp d (φ k + 1) mV (q_seq (φ k))) u)
+                  Filter.atTop (nhds (v u))) →
+              ∀ (u : EuclideanSpace ℝ (Fin d)),
+                Filter.Tendsto
+                  (fun k => FiniteRankC0Subspaces.GaussianPriceField.gridInterp d (φ k + 1) mV (q_seq (φ k)) u)
+                  Filter.atTop
+                  (nhds (FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep (R + T u) (v u)))
+'FiniteRankC0Subspaces.GaussianPriceField.gridInterp_tendsto_regResp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.exists_gaussian_price_field : ∀ {d mV m : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ)
+  (hι_inj : Function.Injective ⇑ι) {β : ℝ} (hβ : 0 < β) {x : Fin m → X}
+  (hsep : ∀ p ∈ (↑ι).range, (∀ (i : Fin m), p (x i) = 0) → p = 0) (R : X →L[ℝ] ℝ)
+  (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) {τ : ℝ},
+  0 < τ →
+    ∃ p,
+      Continuous p ∧
+        ∀ (u : EuclideanSpace ℝ (Fin d)),
+          p u =
+            FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep (R + T u)
+              (FiniteRankC0Subspaces.GaussianMoments.gaussConv τ p u)
+'FiniteRankC0Subspaces.GaussianPriceField.exists_gaussian_price_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.gaussian_price_field_one_step : ∀ {d mV m : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ)
+  (hι_inj : Function.Injective ⇑ι) {β : ℝ} (hβ : 0 < β) {x : Fin m → X}
+  (hsep : ∀ p ∈ (↑ι).range, (∀ (i : Fin m), p (x i) = 0) → p = 0) (R : X →L[ℝ] ℝ)
+  (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) {τ : ℝ},
+  0 < τ →
+    ∀ {p : EuclideanSpace ℝ (Fin d) → Fin mV → ℝ},
+      Continuous p →
+        (∀ (u : EuclideanSpace ℝ (Fin d)),
+            p u =
+              FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep (R + T u)
+                (FiniteRankC0Subspaces.GaussianMoments.gaussConv τ p u)) →
+          ∀ (u : EuclideanSpace ℝ (Fin d)),
+            have G := fun y => ‖R + T y + ι (p y)‖ + FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (ι (p y));
+            G u + 1 / 2 * ‖ι (FiniteRankC0Subspaces.GaussianMoments.gaussConv τ p u) - ι (p u)‖ ≤
+              FiniteRankC0Subspaces.GaussianMoments.gaussConv τ G u
+'FiniteRankC0Subspaces.GaussianPriceField.gaussian_price_field_one_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.gaussConv_zero_eq : ∀ {d : ℕ} {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] (f : EuclideanSpace ℝ (Fin d) → E) (u : EuclideanSpace ℝ (Fin d)),
+  FiniteRankC0Subspaces.GaussianMoments.gaussConv 0 f u = f u
+'FiniteRankC0Subspaces.GaussianPriceField.gaussConv_zero_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianPriceField.gaussian_price_field_semigroup_ineq : ∀ {d mV m : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ)
+  (hι_inj : Function.Injective ⇑ι) {β : ℝ} (hβ : 0 < β) {x : Fin m → X}
+  (hsep : ∀ p ∈ (↑ι).range, (∀ (i : Fin m), p (x i) = 0) → p = 0) (R : X →L[ℝ] ℝ)
+  (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) {τ : ℝ},
+  0 < τ →
+    ∀ {p : EuclideanSpace ℝ (Fin d) → Fin mV → ℝ},
+      Continuous p →
+        (∀ (u : EuclideanSpace ℝ (Fin d)),
+            p u =
+              FiniteRankC0Subspaces.GaussianPriceField.regResp ι hι_inj hβ hsep (R + T u)
+                (FiniteRankC0Subspaces.GaussianMoments.gaussConv τ p u)) →
+          have G := fun y => ‖R + T y + ι (p y)‖ + FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (ι (p y));
+          ∀ (k : ℕ) (u : EuclideanSpace ℝ (Fin d)),
+            1 / 2 * ‖ι (FiniteRankC0Subspaces.GaussianMoments.gaussConv (↑k * τ) p u) - ι (p u)‖ ≤
+              FiniteRankC0Subspaces.GaussianMoments.gaussConv (↑k * τ) G u - G u
+'FiniteRankC0Subspaces.GaussianPriceField.gaussian_price_field_semigroup_ineq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.integral_inner_mul_norm_pow_gaussMeas : ∀ {d : ℕ} (s : ℝ)
+  (v : EuclideanSpace ℝ (Fin d)) (k : ℕ),
+  ∫ (z : EuclideanSpace ℝ (Fin d)), inner ℝ v z * ‖z‖ ^ k ∂FiniteRankC0Subspaces.GaussianMoments.gaussMeas d s = 0
+'FiniteRankC0Subspaces.GaussianSlopeLimit.integral_inner_mul_norm_pow_gaussMeas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.quarticConst_nonneg : ∀ {d : ℕ} {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (R : X →L[ℝ] ℝ) (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ)
+  (m : EuclideanSpace ℝ (Fin d)) {l a₀ : ℝ},
+  0 ≤ l → 0 < a₀ → 0 ≤ FiniteRankC0Subspaces.GaussianSlopeLimit.quarticConst R T m l a₀
+'FiniteRankC0Subspaces.GaussianSlopeLimit.quarticConst_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.exists_pinned_envelope : ∀ {d : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (R : X →L[ℝ] ℝ)
+  (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) (m : EuclideanSpace ℝ (Fin d)) {l a₀ e : ℝ},
+  0 < l →
+    0 < a₀ →
+      8 * e < l * a₀ ^ 2 →
+        (∀ (u : EuclideanSpace ℝ (Fin d)), ‖u‖ ≤ 2 * a₀ → ‖R + T u‖ ≤ ‖R‖ + inner ℝ m u + l * ‖u‖ ^ 2 / 4) →
+          ∀ {G : EuclideanSpace ℝ (Fin d) → ℝ},
+            Continuous G →
+              (∀ (u : EuclideanSpace ℝ (Fin d)), 0 ≤ G u) →
+                (∀ (u : EuclideanSpace ℝ (Fin d)), G u ≤ 3 * ‖R + T u‖) →
+                  (∀ (u : EuclideanSpace ℝ (Fin d)), ‖u‖ ≤ 2 * a₀ → |G u - ‖R + T u‖| ≤ e) →
+                    ∃ ustar,
+                      l * ‖ustar‖ ^ 2 ≤ 8 * e ∧
+                        ‖ustar‖ < a₀ ∧
+                          ∀ (z : EuclideanSpace ℝ (Fin d)),
+                            G (ustar + z) ≤
+                              G ustar + inner ℝ (m + l • ustar) z + l * ‖z‖ ^ 2 / 2 +
+                                FiniteRankC0Subspaces.GaussianSlopeLimit.quarticConst R T m l a₀ * ‖z‖ ^ 4
+'FiniteRankC0Subspaces.GaussianSlopeLimit.exists_pinned_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.gaussConv_sub_le_of_envelope : ∀ {d : ℕ} {G : EuclideanSpace ℝ (Fin d) → ℝ}
+  {A B l K₀ s : ℝ},
+  0 < s →
+    Continuous G →
+      (∀ (y : EuclideanSpace ℝ (Fin d)), ‖G y‖ ≤ A + B * ‖y‖) →
+        ∀ {ustar mstar : EuclideanSpace ℝ (Fin d)},
+          (∀ (z : EuclideanSpace ℝ (Fin d)),
+              G (ustar + z) ≤ G ustar + inner ℝ mstar z + l * ‖z‖ ^ 2 / 2 + K₀ * ‖z‖ ^ 4) →
+            K₀ * ↑d * (↑d + 2) * s ≤ l * ↑d / 2 →
+              FiniteRankC0Subspaces.GaussianMoments.gaussConv s G ustar - G ustar ≤ l * ↑d * s
+'FiniteRankC0Subspaces.GaussianSlopeLimit.gaussConv_sub_le_of_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_apply : ∀ {d mV : ℕ} {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (s : ℝ) (p : EuclideanSpace ℝ (Fin d) → Fin mV → ℝ) {A B : ℝ} (hp_cont : Continuous p)
+  (hp_bd : ∀ (y : EuclideanSpace ℝ (Fin d)), ‖p y‖ ≤ A + B * ‖y‖) (ustar : EuclideanSpace ℝ (Fin d))
+  (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ) (v : EuclideanSpace ℝ (Fin d)),
+  (FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp s p hp_cont hp_bd ustar ι) v =
+    ι (FiniteRankC0Subspaces.GaussianMoments.momentMap s p ustar v)
+'FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_dyadic_step : ∀ {d mV : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {s l : ℝ},
+  0 < s →
+    0 ≤ l →
+      ∀ {p : EuclideanSpace ℝ (Fin d) → Fin mV → ℝ} {Ap Bp : ℝ} (hp_cont : Continuous p)
+        (hp_bd : ∀ (y : EuclideanSpace ℝ (Fin d)), ‖p y‖ ≤ Ap + Bp * ‖y‖) {G : EuclideanSpace ℝ (Fin d) → ℝ}
+        {AG BG : ℝ},
+        Continuous G →
+          (∀ (y : EuclideanSpace ℝ (Fin d)), ‖G y‖ ≤ AG + BG * ‖y‖) →
+            ∀ (ustar : EuclideanSpace ℝ (Fin d)) (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ),
+              (∀ (y : EuclideanSpace ℝ (Fin d)),
+                  1 / 2 * ‖ι (FiniteRankC0Subspaces.GaussianMoments.gaussConv s p y) - ι (p y)‖ ≤
+                    FiniteRankC0Subspaces.GaussianMoments.gaussConv s G y - G y) →
+                0 ≤ FiniteRankC0Subspaces.GaussianMoments.gaussConv (2 * s) G ustar - G ustar →
+                  FiniteRankC0Subspaces.GaussianMoments.gaussConv (3 * s) G ustar - G ustar ≤ l * ↑d * (3 * s) →
+                    ‖FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp (2 * s) p hp_cont hp_bd ustar ι -
+                          FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp s p hp_cont hp_bd ustar ι‖ ≤
+                      6 * FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d * ↑d * l * √s
+'FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_dyadic_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_dyadic_telescope : ∀ {d mV : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {τ l s₀ : ℝ},
+  0 < τ →
+    0 ≤ l →
+      ∀ {p : EuclideanSpace ℝ (Fin d) → Fin mV → ℝ} {Ap Bp : ℝ} (hp_cont : Continuous p)
+        (hp_bd : ∀ (y : EuclideanSpace ℝ (Fin d)), ‖p y‖ ≤ Ap + Bp * ‖y‖) {G : EuclideanSpace ℝ (Fin d) → ℝ}
+        {AG BG : ℝ},
+        Continuous G →
+          (∀ (y : EuclideanSpace ℝ (Fin d)), ‖G y‖ ≤ AG + BG * ‖y‖) →
+            ∀ (ustar : EuclideanSpace ℝ (Fin d)) (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ),
+              (∀ (k : ℕ) (y : EuclideanSpace ℝ (Fin d)),
+                  1 / 2 * ‖ι (FiniteRankC0Subspaces.GaussianMoments.gaussConv (↑k * τ) p y) - ι (p y)‖ ≤
+                    FiniteRankC0Subspaces.GaussianMoments.gaussConv (↑k * τ) G y - G y) →
+                (∀ (k : ℕ),
+                    ↑k * τ ≤ 3 * s₀ →
+                      0 ≤ FiniteRankC0Subspaces.GaussianMoments.gaussConv (↑k * τ) G ustar - G ustar ∧
+                        FiniteRankC0Subspaces.GaussianMoments.gaussConv (↑k * τ) G ustar - G ustar ≤
+                          l * ↑d * (↑k * τ)) →
+                  ∀ (j : ℕ),
+                    2 ^ j * τ ≤ s₀ →
+                      ‖FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp (2 ^ j * τ) p hp_cont hp_bd ustar ι -
+                            FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp τ p hp_cont hp_bd ustar ι‖ ≤
+                        18 * FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d * ↑d * l * √(2 ^ j * τ)
+'FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_dyadic_telescope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_small_of_splitting : ∀ {d : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (R : X →L[ℝ] ℝ)
+  (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) {s₁ a₀ ε : ℝ},
+  0 < s₁ →
+    0 ≤ a₀ →
+      0 < ε →
+        ∃ R_cut e_cut,
+          1 ≤ R_cut ∧
+            0 < e_cut ∧
+              ∀ {mV : ℕ} (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ) (p : EuclideanSpace ℝ (Fin d) → Fin mV → ℝ) {Ap Bp : ℝ}
+                (hp_cont : Continuous p) (hp_bd : ∀ (y : EuclideanSpace ℝ (Fin d)), ‖p y‖ ≤ Ap + Bp * ‖y‖)
+                (ustar : EuclideanSpace ℝ (Fin d)),
+                ‖ustar‖ ≤ a₀ →
+                  (∀ (y : EuclideanSpace ℝ (Fin d)), ‖ι (p y)‖ ≤ 4 * ‖R + T y‖) →
+                    (∀ (y : EuclideanSpace ℝ (Fin d)), ‖y‖ ≤ a₀ + R_cut → ‖ι (p y)‖ ≤ 2 * e_cut) →
+                      ‖FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp s₁ p hp_cont hp_bd ustar ι‖ ≤ ε
+'FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp_small_of_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.signed_density_unweighted_bound : ∀ {d mV m : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (R : X →L[ℝ] ℝ)
+  (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) (mvec : EuclideanSpace ℝ (Fin d)) (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ)
+  {β : ℝ},
+  0 < β →
+    ∀ (x : Fin m → X) {τ s l K₀ : ℝ},
+      0 < s →
+        ∀ {p : EuclideanSpace ℝ (Fin d) → Fin mV → ℝ} {Ap Bp : ℝ} (hp_cont : Continuous p)
+          (hp_bd : ∀ (y : EuclideanSpace ℝ (Fin d)), ‖p y‖ ≤ Ap + Bp * ‖y‖) (ustar : EuclideanSpace ℝ (Fin d)),
+          ‖FiniteRankC0Subspaces.GaussianPriceField.J_grad β x (ι (p ustar))‖ ≤ 1 / 4 →
+            (∀ (z : EuclideanSpace ℝ (Fin d)),
+                ‖R + T (ustar + z) + ι (p (ustar + z))‖ +
+                    FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (ι (p (ustar + z))) ≤
+                  ‖R + T ustar + ι (p ustar)‖ + FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (ι (p ustar)) +
+                        inner ℝ (mvec + l • ustar) z +
+                      l * ‖z‖ ^ 2 / 2 +
+                    K₀ * ‖z‖ ^ 4) →
+              K₀ * ↑d * (↑d + 2) * (2 * s) ≤ l * ↑d / 2 →
+                1 / 2 * ‖ι (FiniteRankC0Subspaces.GaussianMoments.gaussConv (2 * s) p ustar) - ι (p ustar)‖ ≤
+                    FiniteRankC0Subspaces.GaussianMoments.gaussConv (2 * s)
+                        (fun y => ‖R + T y + ι (p y)‖ + FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (ι (p y)))
+                        ustar -
+                      (‖R + T ustar + ι (p ustar)‖ + FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (ι (p ustar))) →
+                  FiniteRankC0Subspaces.GaussianMoments.gaussConv (2 * s)
+                          (fun y => ‖R + T y + ι (p y)‖ + FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (ι (p y)))
+                          ustar -
+                        (‖R + T ustar + ι (p ustar)‖ +
+                          FiniteRankC0Subspaces.GaussianPriceField.J_reg β x (ι (p ustar))) ≤
+                      l * ↑d * (2 * s) →
+                    ‖FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp s p hp_cont hp_bd ustar ι -
+                            FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp τ p hp_cont hp_bd ustar ι‖ ≤
+                        18 * FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d * ↑d * l * √s →
+                      ∀ {x₀ : X},
+                        ‖x₀‖ ≤ 1 →
+                          ∀ {v : EuclideanSpace ℝ (Fin d)},
+                            ‖v‖ = 1 →
+                              have U := R + T ustar + ι (p ustar);
+                              have ξ := FiniteRankC0Subspaces.GaussianPriceField.J_grad β x (ι (p ustar));
+                              have Hτ := FiniteRankC0Subspaces.GaussianSlopeLimit.momentOp τ p hp_cont hp_bd ustar ι;
+                              √s / FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d *
+                                  |(T v + Hτ v) x₀ - (inner ℝ v (mvec + l • ustar) - ξ (Hτ v))| ≤
+                                ‖U‖ - U x₀ + 46 * l * ↑d * s
+'FiniteRankC0Subspaces.GaussianSlopeLimit.signed_density_unweighted_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.exists_dyadic_bracket : ∀ {x : ℝ} {n₀ : ℕ},
+  0 < x → x ≤ (1 / 2) ^ n₀ → ∃ k, n₀ ≤ k ∧ x ≤ (1 / 2) ^ k ∧ (1 / 2) ^ k ≤ 2 * x
+'FiniteRankC0Subspaces.GaussianSlopeLimit.exists_dyadic_bracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.coordSumOp_apply : ∀ {d mV : ℕ} {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ) (H : Fin d → Fin mV → ℝ) (v : EuclideanSpace ℝ (Fin d)),
+  (FiniteRankC0Subspaces.GaussianSlopeLimit.coordSumOp ι H) v = ∑ i, v.ofLp i • ι (H i)
+'FiniteRankC0Subspaces.GaussianSlopeLimit.coordSumOp_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.tendsto_dual_apply_of_tendsto : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {ξ : ℕ → StrongDual ℝ E} {ξ₀ : StrongDual ℝ E} {w : ℕ → E} {w₀ : E},
+  Filter.Tendsto ξ Filter.atTop (nhds ξ₀) →
+    Filter.Tendsto w Filter.atTop (nhds w₀) → Filter.Tendsto (fun n => (ξ n) (w n)) Filter.atTop (nhds (ξ₀ w₀))
+'FiniteRankC0Subspaces.GaussianSlopeLimit.tendsto_dual_apply_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.quad_and_slope_of_dyadic_bounds : ∀ {d : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (U : X →L[ℝ] ℝ)
+  (Q : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) (k_lim : EuclideanSpace ℝ (Fin d)) (y : X) (n₀ : ℕ) {l A : ℝ},
+  0 < l →
+    0 < A →
+      512 * ↑d * FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d ^ 2 * l = A →
+        ‖y‖ ≤ 1 →
+          U y = ‖U‖ →
+            (∀ (k_idx : ℕ),
+                n₀ ≤ k_idx →
+                  ∀ (x₀ : X),
+                    ‖x₀‖ ≤ 1 →
+                      ∀ (v : EuclideanSpace ℝ (Fin d)),
+                        ‖v‖ = 1 →
+                          √((1 / 2) ^ k_idx) / FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d *
+                              |(Q v) x₀ - inner ℝ v k_lim| ≤
+                            ‖U‖ - U x₀ + 46 * l * ↑d * (1 / 2) ^ k_idx) →
+              (∀ (v : EuclideanSpace ℝ (Fin d)), (Q v) y = inner ℝ v k_lim) ∧
+                ∀ (h : EuclideanSpace ℝ (Fin d)),
+                  ‖h‖ ≤ √((1 / 2) ^ n₀) / FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d →
+                    ‖U + Q h‖ ≤ ‖U‖ + inner ℝ k_lim h + A * ‖h‖ ^ 2 / 2
+'FiniteRankC0Subspaces.GaussianSlopeLimit.quad_and_slope_of_dyadic_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.exists_finite_dim_annihilator_chart : ∀ {Γ : Type u_1} {X : Type u_2} {d : ℕ}
+  [DecidableEq Γ] [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (R : X →L[ℝ] ℝ) (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) {R_split B_split e_target : ℝ},
+      0 ≤ R_split →
+        0 ≤ B_split →
+          0 < e_target →
+            ∃ E J_E mV ι m_sep x_sep β c_coerc,
+              FiniteDimensional ℝ ↥E ∧
+                (∀ (u : EuclideanSpace ℝ (Fin d)),
+                    ‖u‖ ≤ R_split →
+                      ∀ (p : X →L[ℝ] ℝ),
+                        (∀ e ∈ E, p e = 0) → ‖p‖ ≤ B_split → ‖R + T u‖ + ‖p‖ - e_target ≤ ‖R + T u + p‖) ∧
+                  (∀ e ∈ E, ‖e‖ ≤ 2 → ∀ γ ∉ J_E, |↑(j e) γ| ≤ (1 - 3 / 4) / 2) ∧
+                    Function.Injective ⇑ι ∧
+                      (∀ (q : Fin mV → ℝ), ∀ e ∈ E, (ι q) e = 0) ∧
+                        (∀ (p : X →L[ℝ] ℝ),
+                            (∀ e ∈ E, p e = 0) →
+                              p ∈
+                                  Submodule.span ℝ
+                                    ({R} ∪ Set.range ⇑T ∪ FiniteRankC0Subspaces.C0Splitting.coordDual j '' ↑J_E) →
+                                p ∈ (↑ι).range) ∧
+                          (∀ (i : Fin m_sep), ‖x_sep i‖ ≤ 1) ∧
+                            (∀ p ∈ (↑ι).range, (∀ (i : Fin m_sep), p (x_sep i) = 0) → p = 0) ∧
+                              0 < β ∧
+                                2 * β * ↑m_sep * (4 * (‖R‖ + ‖T‖)) ≤ 1 / 4 ∧
+                                  0 < c_coerc ∧ ∀ (c : Fin mV → ℝ), c_coerc * ‖c‖ ≤ ‖ι c‖
+'FiniteRankC0Subspaces.GaussianSlopeLimit.exists_finite_dim_annihilator_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.unweighted_limit_errors : ∀ {d mV : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (R : X →L[ℝ] ℝ)
+  (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) (mvec : EuclideanSpace ℝ (Fin d)) (ι : (Fin mV → ℝ) →L[ℝ] X →L[ℝ] ℝ)
+  (u_lim : EuclideanSpace ℝ (Fin d)) (p_lim : Fin mV → ℝ) (H_lim : Fin d → Fin mV → ℝ)
+  (ξ_lim : StrongDual ℝ (X →L[ℝ] ℝ)) {l ε e_target : ℝ},
+  0 < l →
+    0 < ε →
+      e_target ≤ ε / 8 →
+        ‖u_lim‖ ≤ ε / (4 * (‖T‖ + l + 1)) →
+          ‖ι p_lim‖ ≤ 2 * e_target →
+            ‖FiniteRankC0Subspaces.GaussianSlopeLimit.coordSumOp ι H_lim‖ ≤ ε / 2 →
+              ‖ξ_lim‖ ≤ 1 / 4 →
+                have U := R + T u_lim + ι p_lim;
+                have Q := T + FiniteRankC0Subspaces.GaussianSlopeLimit.coordSumOp ι H_lim;
+                have k_lim := mvec + l • u_lim - WithLp.toLp 2 fun i => ξ_lim (ι (H_lim i));
+                ‖U - R‖ < ε ∧ |‖U‖ - ‖R‖| < ε ∧ ‖Q - T‖ < ε ∧ ‖k_lim - mvec‖ < ε
+'FiniteRankC0Subspaces.GaussianSlopeLimit.unweighted_limit_errors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GaussianSlopeLimit.exists_unweighted_attaining_limit : ∀ {Γ : Type u_1} {X : Type u_2} {d : ℕ}
+  [DecidableEq Γ] [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    0 < d →
+      ∀ (R : X →L[ℝ] ℝ) (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) (mvec : EuclideanSpace ℝ (Fin d)) {a₀ l A : ℝ},
+        0 < a₀ →
+          a₀ ≤ 1 / 2 →
+            0 < l →
+              0 < A →
+                512 * ↑d * FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d ^ 2 * l = A →
+                  (∀ (u : EuclideanSpace ℝ (Fin d)),
+                      ‖u‖ ≤ 2 * a₀ → ‖R + T u‖ ≤ ‖R‖ + inner ℝ mvec u + l * ‖u‖ ^ 2 / 4) →
+                    ∃ s₀,
+                      0 < s₀ ∧
+                        s₀ ≤ 1 ∧
+                          ∀ (ε : ℝ),
+                            0 < ε →
+                              ∃ U D₀ Q k y,
+                                ‖U - R‖ < ε ∧
+                                  |D₀ - ‖R‖| < ε ∧
+                                    ‖Q - T‖ < ε ∧
+                                      ‖k - mvec‖ < ε ∧
+                                        D₀ = ‖U‖ ∧
+                                          ‖y‖ ≤ 1 ∧
+                                            U y = D₀ ∧
+                                              (∀ (v : EuclideanSpace ℝ (Fin d)), (Q v) y = inner ℝ v k) ∧
+                                                ∀ (h : EuclideanSpace ℝ (Fin d)),
+                                                  ‖h‖ ≤ √s₀ / FiniteRankC0Subspaces.GaussianMoments.gaussDimConst d →
+                                                    ‖U + Q h‖ ≤ D₀ + inner ℝ k h + A * ‖h‖ ^ 2 / 2
+'FiniteRankC0Subspaces.GaussianSlopeLimit.exists_unweighted_attaining_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GoodPoint.exists_max : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ E] (Λ : E →L[ℝ] F) {K : Set E},
+  IsCompact K →
+    K.Nonempty →
+      ∀ {α β : ℝ},
+        0 < α →
+          ∀ (q : E),
+            ∃ z,
+              ∃ y ∈ K,
+                ∀ (z' y' : E),
+                  y' ∈ K →
+                    FiniteRankC0Subspaces.GoodPoint.obj Λ α β q z' y' ≤ FiniteRankC0Subspaces.GoodPoint.obj Λ α β q z y
+'FiniteRankC0Subspaces.GoodPoint.exists_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GoodPoint.comparison : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Λ : E →L[ℝ] F} {K : Set E} {α β : ℝ} {q z y : E},
+  (∀ (z' y' : E),
+      y' ∈ K → FiniteRankC0Subspaces.GoodPoint.obj Λ α β q z' y' ≤ FiniteRankC0Subspaces.GoodPoint.obj Λ α β q z y) →
+    ∀ (a b : E),
+      y + b ∈ K →
+        ‖Λ (z + a)‖ ≤
+          ‖Λ z‖ + inner ℝ (q + α • (z - y)) a - β * ‖b‖ ^ 2 - inner ℝ (α • (z - y) + (2 * β) • y) b +
+            α / 2 * ‖a - b‖ ^ 2
+'FiniteRankC0Subspaces.GoodPoint.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GoodPoint.eq_proj : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Λ : E →L[ℝ] F} {K : Set E} {α β : ℝ},
+  2 * β < α →
+    ∀ {q z y : E},
+      y ∈ K →
+        (∀ (z' y' : E),
+            y' ∈ K →
+              FiniteRankC0Subspaces.GoodPoint.obj Λ α β q z' y' ≤ FiniteRankC0Subspaces.GoodPoint.obj Λ α β q z y) →
+          ∀ {pK : E → E},
+            (∀ (x : E), pK x ∈ K) →
+              (∀ (x c : E), c ∈ K → inner ℝ (x - pK x) (c - pK x) ≤ 0) → y = pK ((α / (α - 2 * β)) • z)
+'FiniteRankC0Subspaces.GoodPoint.eq_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GoodPoint.image_null : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]
+  {H : E → E} {C : NNReal},
+  LipschitzWith C H →
+    ∀ {s : Set E},
+      (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)) s = 0 →
+        (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)) (H '' s) = 0
+'FiniteRankC0Subspaces.GoodPoint.image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GoodPoint.norm_sub_le_of_isContact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Λ : E →L[ℝ] F} {α : ℝ},
+  0 < α →
+    ∀ {z₁ z₂ ν₁ ν₂ : E},
+      FiniteRankC0Subspaces.GoodPoint.IsContact Λ α z₁ ν₁ →
+        FiniteRankC0Subspaces.GoodPoint.IsContact Λ α z₂ ν₂ → ‖ν₂ - ν₁‖ ≤ 2 * α * ‖z₂ - z₁‖
+'FiniteRankC0Subspaces.GoodPoint.norm_sub_le_of_isContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GoodPoint.contactShift_eq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Λ : E →L[ℝ] F} {α : ℝ},
+  0 < α →
+    ∀ {z ν : E},
+      FiniteRankC0Subspaces.GoodPoint.IsContact Λ α z ν → FiniteRankC0Subspaces.GoodPoint.contactShift Λ α z = z + ν
+'FiniteRankC0Subspaces.GoodPoint.contactShift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GoodPoint.lipschitzOnWith_contactShift : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Λ : E →L[ℝ] F} {α : ℝ},
+  0 < α →
+    LipschitzOnWith (1 + 2 * α).toNNReal (FiniteRankC0Subspaces.GoodPoint.contactShift Λ α)
+      {z | ∃ ν, FiniteRankC0Subspaces.GoodPoint.IsContact Λ α z ν}
+'FiniteRankC0Subspaces.GoodPoint.lipschitzOnWith_contactShift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.GoodPoint.contactShift_image_null : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : MeasurableSpace E] [inst_5 : BorelSpace E] {Λ : E →L[ℝ] F} {α : ℝ},
+  0 < α →
+    ∀ {C : Set E},
+      (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)) C = 0 →
+        (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E))
+            (FiniteRankC0Subspaces.GoodPoint.contactShift Λ α ''
+              ({z | ∃ ν, FiniteRankC0Subspaces.GoodPoint.IsContact Λ α z ν} ∩ C)) =
+          0
+'FiniteRankC0Subspaces.GoodPoint.contactShift_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GoodPoint.exists_contact_avoid : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ E] [inst_5 : MeasurableSpace E] [inst_6 : BorelSpace E] (Λ : E →L[ℝ] F) {K : Set E},
+  IsCompact K →
+    Convex ℝ K →
+      K.Nonempty →
+        ∀ {α β τ : ℝ},
+          0 ≤ β →
+            2 * β < α →
+              0 < τ →
+                ∀ {C : Set E},
+                  (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ E)) C = 0 →
+                    ∃ q z y S,
+                      z ∉ C ∧
+                        ‖q‖ < τ ∧
+                          y ∈ K ∧
+                            (∀ (z' y' : E),
+                                y' ∈ K →
+                                  FiniteRankC0Subspaces.GoodPoint.obj Λ α β q z' y' ≤
+                                    FiniteRankC0Subspaces.GoodPoint.obj Λ α β q z y) ∧
+                              q + α • (z - y) ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ ∧
+                                inner ℝ (q + α • (z - y)) z = ‖Λ z‖ ∧
+                                  ∀ (δ : ℝ),
+                                    0 < δ →
+                                      ∃ r,
+                                        0 < r ∧
+                                          ∀ (a : E),
+                                            ‖a‖ ≤ r →
+                                              |‖Λ (z + a)‖ - ‖Λ z‖ - inner ℝ (q + α • (z - y)) a -
+                                                    1 / 2 * inner ℝ (S a) a| ≤
+                                                δ * ‖a‖ ^ 2
+'FiniteRankC0Subspaces.GoodPoint.exists_contact_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.GoodPoint.exists_contact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ E] [inst_5 : MeasurableSpace E] [BorelSpace E] (Λ : E →L[ℝ] F) {K : Set E},
+  IsCompact K →
+    Convex ℝ K →
+      K.Nonempty →
+        ∀ {α β τ : ℝ},
+          0 ≤ β →
+            2 * β < α →
+              0 < τ →
+                ∃ q z y S,
+                  ‖q‖ < τ ∧
+                    y ∈ K ∧
+                      (∀ (z' y' : E),
+                          y' ∈ K →
+                            FiniteRankC0Subspaces.GoodPoint.obj Λ α β q z' y' ≤
+                              FiniteRankC0Subspaces.GoodPoint.obj Λ α β q z y) ∧
+                        q + α • (z - y) ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ ∧
+                          inner ℝ (q + α • (z - y)) z = ‖Λ z‖ ∧
+                            ∀ (δ : ℝ),
+                              0 < δ →
+                                ∃ r,
+                                  0 < r ∧
+                                    ∀ (a : E),
+                                      ‖a‖ ≤ r →
+                                        |‖Λ (z + a)‖ - ‖Λ z‖ - inner ℝ (q + α • (z - y)) a - 1 / 2 * inner ℝ (S a) a| ≤
+                                          δ * ‖a‖ ^ 2
+'FiniteRankC0Subspaces.GoodPoint.exists_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.HighDimContact.hausdorff_ne_zero_of_lipschitz_surj : ∀ {d : ℕ}
+  {K : Set (EuclideanSpace ℝ (Fin d))} {v : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} {L : NNReal} {η : ℝ},
+  0 < η →
+    LipschitzOnWith L v K →
+      Metric.closedBall 0 η ⊆ v '' K →
+        (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ (EuclideanSpace ℝ (Fin d)))) K ≠ 0
+'FiniteRankC0Subspaces.HighDimContact.hausdorff_ne_zero_of_lipschitz_surj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.HighDimContact.affine_norm_convexOn : ∀ {d : ℕ} {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (f : X →L[ℝ] ℝ) (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ),
+  ConvexOn ℝ Set.univ fun t => ‖f + T t‖
+'FiniteRankC0Subspaces.HighDimContact.affine_norm_convexOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.HighDimContact.exists_highdim_contact_set : ∀ {d : ℕ} {X : Type u_1}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (f : X →L[ℝ] ℝ)
+  (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ),
+  ‖f‖ = 1 →
+    ∀ {r A η : ℝ},
+      0 < r →
+        (∀ (t : EuclideanSpace ℝ (Fin d)), ‖t‖ ≤ r → ‖f + T t‖ ≤ √(1 + ‖t‖ ^ 2)) →
+          1 < A →
+            0 < η →
+              2 * η / (A - 1) < r / 8 →
+                ∃ K m,
+                  (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ (EuclideanSpace ℝ (Fin d)))) K ≠ 0 ∧
+                    (∀ t ∈ K, ‖t‖ ≤ 2 * η / (A - 1)) ∧
+                      (∀ t ∈ K, ‖m t‖ ≤ A * (2 * η / (A - 1)) + η) ∧
+                        ∀ t ∈ K,
+                          ∀ (u : EuclideanSpace ℝ (Fin d)),
+                            ‖u‖ ≤ r →
+                              0 ≤ ‖f + T u‖ - ‖f + T t‖ - inner ℝ (m t) (u - t) ∧
+                                ‖f + T u‖ - ‖f + T t‖ - inner ℝ (m t) (u - t) ≤ A * ‖u - t‖ ^ 2 / 2
+'FiniteRankC0Subspaces.HighDimContact.exists_highdim_contact_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.HighDimContact.exists_highdim_common_support : ∀ {d : ℕ} {Γ : Type u_1} {X : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (f : X →L[ℝ] ℝ) (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ) {r : ℝ},
+      ∃ J,
+        J.Countable ∧
+          ∀ (t : EuclideanSpace ℝ (Fin d)),
+            ‖t‖ ≤ r →
+              ∃ u,
+                (∀ γ ∉ J, u γ = 0) ∧
+                  (Summable fun γ => |u γ|) ∧
+                    ∑' (γ : Γ), |u γ| = ‖f + T t‖ ∧ ∀ (x : X), (f + T t) x = ∑' (γ : Γ), u γ * ↑(j x) γ
+'FiniteRankC0Subspaces.HighDimContact.exists_highdim_common_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.HighDimContact.mem_convexHull_of_ball_samples : ∀ {d : ℕ},
+  0 < d →
+    ∀ (u : EuclideanSpace ℝ (Fin d)),
+      u ≠ 0 →
+        ∀ (pts : Fin d × Bool → EuclideanSpace ℝ (Fin d)),
+          (∀ (i : Fin d) (σ : Bool),
+              ‖pts (i, σ) - (u + ((if σ = true then 1 else -1) * ‖u‖ / 2) • EuclideanSpace.single i 1)‖ ≤
+                ‖u‖ / (4 * √↑d)) →
+            ∃ w, (∀ (p : Fin d × Bool), 0 ≤ w p) ∧ ∑ p, w p = 1 ∧ ∑ p, w p • pts p = u
+'FiniteRankC0Subspaces.HighDimContact.mem_convexHull_of_ball_samples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.HighDimContact.exists_density_convex_cover : ∀ {d : ℕ},
+  0 < d →
+    ∀ (S : Set (EuclideanSpace ℝ (Fin d))),
+      (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ (EuclideanSpace ℝ (Fin d)))) S ≠ 0 →
+        ∃ t ∈ S,
+          ∃ δ₀,
+            0 < δ₀ ∧
+              ∀ (u : EuclideanSpace ℝ (Fin d)),
+                0 < ‖u‖ →
+                  ‖u‖ ≤ δ₀ →
+                    ∃ w pts,
+                      (∀ (p : Fin d × Bool), 0 ≤ w p) ∧
+                        ∑ p, w p = 1 ∧ (∀ (p : Fin d × Bool), t + pts p ∈ S ∧ ‖pts p‖ ≤ 2 * ‖u‖) ∧ ∑ p, w p • pts p = u
+'FiniteRankC0Subspaces.HighDimContact.exists_density_convex_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.HighDimContact.exists_two_scale_subspace : ∀ {d : ℕ},
+  0 < d →
+    ∀ {Γ : Type u_1} {X : Type u_2} [DecidableEq Γ] [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+      (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+      (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+        ∀ (f : X →L[ℝ] ℝ) (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ),
+          ‖f‖ = 1 →
+            ∀ {r A l_curv τ : ℝ},
+              0 < r →
+                (∀ (t : EuclideanSpace ℝ (Fin d)), ‖t‖ ≤ r → ‖f + T t‖ ≤ √(1 + ‖t‖ ^ 2)) →
+                  1 < A →
+                    0 < l_curv →
+                      0 < τ →
+                        ∃ R m a₀,
+                          0 < a₀ ∧
+                            a₀ < min (1 / 8) (r / 8) ∧
+                              ‖R - f‖ < τ ∧
+                                |‖R‖ - 1| < τ ∧
+                                  ‖m‖ < τ ∧
+                                    (∀ (h : EuclideanSpace ℝ (Fin d)),
+                                        ‖h‖ ≤ r / 2 → ‖R + T h‖ ≤ ‖R‖ + inner ℝ m h + A * ‖h‖ ^ 2 / 2) ∧
+                                      ∀ (h : EuclideanSpace ℝ (Fin d)),
+                                        ‖h‖ ≤ 2 * a₀ → ‖R + T h‖ ≤ ‖R‖ + inner ℝ m h + l_curv * ‖h‖ ^ 2 / 4
+'FiniteRankC0Subspaces.HighDimContact.exists_two_scale_subspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.KLMW313FiniteRank.exists_unweighted_quadratic_attaining : ∀ {Γ : Type u_1} {X : Type u_2} {d : ℕ}
+  [DecidableEq Γ] [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    0 < d →
+      ∀ (f : X →L[ℝ] ℝ) (T : EuclideanSpace ℝ (Fin d) →L[ℝ] X →L[ℝ] ℝ),
+        ‖f‖ = 1 →
+          ∀ {r A B τ : ℝ},
+            0 < r →
+              (∀ (t : EuclideanSpace ℝ (Fin d)), ‖t‖ ≤ r → ‖f + T t‖ ≤ √(1 + ‖t‖ ^ 2)) →
+                1 < A →
+                  A < B →
+                    0 < τ →
+                      ∃ U D₀ Q k y,
+                        ‖U - f‖ < τ ∧
+                          |D₀ - 1| < τ ∧
+                            ‖Q - T‖ < τ ∧
+                              ‖k‖ < τ ∧
+                                D₀ = ‖U‖ ∧
+                                  ‖y‖ ≤ 1 ∧
+                                    U y = D₀ ∧
+                                      (∀ (v : EuclideanSpace ℝ (Fin d)), (Q v) y = inner ℝ v k) ∧
+                                        ∀ (h : EuclideanSpace ℝ (Fin d)),
+                                          ‖h‖ ≤ r / 2 → ‖U + Q h‖ ≤ D₀ + inner ℝ k h + B * ‖h‖ ^ 2 / 2
+'FiniteRankC0Subspaces.KLMW313FiniteRank.exists_unweighted_quadratic_attaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.KLMW313FiniteRank.mem_closure_rows_of_approx : ∀ {X : Type u_1} {d : ℕ}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {S : Set (FiniteRankC0Subspaces.LocalDual.Rows X d)}
+  {a : FiniteRankC0Subspaces.LocalDual.Rows X d},
+  (∀ (ε : ℝ), 0 < ε → ∃ b ∈ S, ‖a.1 - b.1‖ < ε ∧ ‖a.2 - b.2‖ < ε) → a ∈ closure S
+'FiniteRankC0Subspaces.KLMW313FiniteRank.mem_closure_rows_of_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.KLMW313FiniteRank.shrink_mem_closure_attaining : ∀ {Γ : Type u_1} {X : Type u_2} {d : ℕ}
+  [DecidableEq Γ] [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    0 < d →
+      ∀ {r b : ℝ},
+        0 < r →
+          b ∈ Set.Ioo 0 1 →
+            ∀ {a : FiniteRankC0Subspaces.LocalDual.Rows X d},
+              FiniteRankC0Subspaces.LocalDual.Cap r a →
+                ∃ s,
+                  0 < s ∧
+                    FiniteRankC0Subspaces.LocalDual.shrink a b ∈ closure (FiniteRankC0Subspaces.LocalDual.Attaining s)
+'FiniteRankC0Subspaces.KLMW313FiniteRank.shrink_mem_closure_attaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_rows_closure : ∀ {Γ : Type u_1} {X : Type u_2} {d : ℕ}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [CompleteSpace X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ {r : ℝ},
+      0 < r →
+        ∀ {a : FiniteRankC0Subspaces.LocalDual.Rows X d},
+          FiniteRankC0Subspaces.LocalDual.Cap r a → a ∈ closure (FiniteRankC0Subspaces.LocalDual.Attaining r)
+'FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_rows_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_sameRange_lp : ∀ {Γ : Type u_1} {X : Type u_2}
+  {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [CompleteSpace X]
+  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace ℝ Y] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (T : X →L[ℝ] Y),
+      FiniteRankC0Subspaces.IsFiniteRank T →
+        T ∈
+          closure
+            {S | (↑S).range ≤ (↑T).range ∧ FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}
+'FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_sameRange_lp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_lp : ∀ {Γ : Type u_1} {X : Type u_2} {Y : Type u_3}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [CompleteSpace X] [inst_3 : NormedAddCommGroup Y]
+  [inst_4 : NormedSpace ℝ Y] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (T : X →L[ℝ] Y),
+      FiniteRankC0Subspaces.IsFiniteRank T →
+        T ∈ closure {S | FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}
+'FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_lp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_submodule_lp : ∀ {Γ : Type u_1} {Y : Type u_2}
+  (X : Submodule ℝ ↥(lp (fun x => ℝ) ⊤)) [CompleteSpace ↥X] [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y],
+  (∀ (x : ↥X), Filter.Tendsto (fun γ => ↑↑x γ) Filter.cofinite (nhds 0)) →
+    ∀ (T : ↥X →L[ℝ] Y),
+      FiniteRankC0Subspaces.IsFiniteRank T →
+        T ∈
+          closure
+            {S | (↑S).range ≤ (↑T).range ∧ FiniteRankC0Subspaces.IsFiniteRank S ∧ FiniteRankC0Subspaces.AttainsNorm S}
+'FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_submodule_lp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_euclidean_c0 : FiniteRankC0Subspaces.KLMW313FiniteRank.KLMW313EuclideanC0
+'FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_euclidean_c0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_c0 : FiniteRankC0Subspaces.KLMW313FiniteRank.KLMW313FiniteRankC0
+'FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_c0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_zeroAtInfty : FiniteRankC0Subspaces.KLMW313FiniteRank.KLMW313FiniteRankZeroAtInfty
+'FiniteRankC0Subspaces.KLMW313FiniteRank.klmw313_finiteRank_zeroAtInfty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.KLMW313Plane.exists_tangent_of_price_curve : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (R g : X →L[ℝ] ℝ) (p : ℝ → X →L[ℝ] ℝ) {δ l r u₀ D₀ m₀ e η_w a_w : ℝ},
+  0 < δ →
+    0 < l →
+      0 < r →
+        Set.Icc (-(2 * r)) (2 * r) ⊆ Set.Ioo (-1) 1 →
+          |u₀| < r →
+            D₀ = ‖R + u₀ • g + p u₀‖ →
+              (∀ u ∈ Set.Ioo (-1) 1, ‖p u‖ ≤ e) →
+                (∀ (a : StrongDual ℝ (StrongDual ℝ X)),
+                    ‖a‖ ≤ 1 → ConvexOn ℝ (Set.Ioo (-1) 1) fun u => ‖R + u • g + p u‖ + δ * a (p u)) →
+                  (∀ (h : ℝ), |h| ≤ r → ‖R + (u₀ + h) • g + p (u₀ + h)‖ ≤ D₀ + m₀ * h + l * h ^ 2 / 2) →
+                    0 < a_w →
+                      a_w ≤ r →
+                        e ≤ η_w * a_w / 4 →
+                          a_w ≤ η_w * δ / l →
+                            ∃ w, ‖w‖ ≤ η_w ∧ ∀ (h : ℝ), |h| ≤ r → δ * ‖p (u₀ + h) - p u₀ - h • w‖ ≤ l * h ^ 2 / 2
+'FiniteRankC0Subspaces.KLMW313Plane.exists_tangent_of_price_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.KLMW313Plane.exists_local_quadratic_attaining : ∀ {Γ : Type u_1} {X : Type u_2} [DecidableEq Γ]
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (f g : X →L[ℝ] ℝ),
+      ‖f‖ = 1 →
+        (∀ (t : ℝ), ‖f + t • g‖ ≤ √(1 + t ^ 2)) →
+          ∀ {A B τ : ℝ},
+            1 < A →
+              A < B →
+                0 < τ →
+                  ∃ U Q D₀ m₀ y,
+                    ‖U - f‖ < τ ∧
+                      ‖Q - g‖ < τ ∧
+                        D₀ = ‖U‖ ∧
+                          |D₀ - 1| < τ ∧
+                            |m₀| < τ ∧
+                              ‖y‖ ≤ 1 ∧
+                                U y = D₀ ∧ Q y = m₀ ∧ ∀ (h : ℝ), |h| ≤ 1 / 2 → ‖U + h • Q‖ ≤ D₀ + m₀ * h + B * h ^ 2 / 2
+'FiniteRankC0Subspaces.KLMW313Plane.exists_local_quadratic_attaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.KLMW313Plane.approx_pairOp_scaled : ∀ {Γ : Type u_1} {X : Type u_2} [DecidableEq Γ]
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (f g : X →L[ℝ] ℝ),
+      ‖f‖ = 1 →
+        ‖g‖ ≤ 1 →
+          (∀ (t : ℝ), ‖f + t • g‖ ≤ √(1 + t ^ 2)) →
+            ∀ {b ε : ℝ},
+              0 < b →
+                b < 1 →
+                  0 < ε →
+                    ∃ U₁ U₂,
+                      FiniteRankC0Subspaces.AttainsNorm (FiniteRankC0Subspaces.ContactMeasure.pairOp U₁ U₂) ∧
+                        ‖FiniteRankC0Subspaces.ContactMeasure.pairOp U₁ U₂ -
+                              FiniteRankC0Subspaces.ContactMeasure.pairOp f (b • g)‖ <
+                          ε
+'FiniteRankC0Subspaces.KLMW313Plane.approx_pairOp_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_lp : ∀ {Γ : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (j : X →ₗᵢ[ℝ] ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : X), Filter.Tendsto (fun γ => ↑(j x) γ) Filter.cofinite (nhds 0)) →
+    ∀ (T : X →L[ℝ] EuclideanSpace ℝ (Fin 2)), T ∈ closure {S | FiniteRankC0Subspaces.AttainsNorm S}
+'FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_submodule_lp : ∀ {Γ : Type u_1}
+  (X : Submodule ℝ ↥(lp (fun x => ℝ) ⊤)),
+  (∀ (x : ↥X), Filter.Tendsto (fun γ => ↑↑x γ) Filter.cofinite (nhds 0)) →
+    ∀ (T : ↥X →L[ℝ] EuclideanSpace ℝ (Fin 2)), T ∈ closure {S | FiniteRankC0Subspaces.AttainsNorm S}
+'FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_submodule_lp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_zeroAtInfty : FiniteRankC0Subspaces.KLMW313Plane.KLMW313PlaneZeroAtInfty
+'FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_zeroAtInfty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_c0 : FiniteRankC0Subspaces.KLMW313Plane.KLMW313PlaneC0
+'FiniteRankC0Subspaces.KLMW313Plane.klmw313_plane_c0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.LocalDual.extend_radius : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} {a : FiniteRankC0Subspaces.LocalDual.Rows X n} {r s b : ℝ},
+  FiniteRankC0Subspaces.LocalDual.Cap r a →
+    0 < s →
+      b ∈ Set.Ioo 0 1 →
+        FiniteRankC0Subspaces.LocalDual.shrink a b ∈ closure (FiniteRankC0Subspaces.LocalDual.Attaining s) →
+          FiniteRankC0Subspaces.LocalDual.shrink a b ∈ closure (FiniteRankC0Subspaces.LocalDual.Attaining r)
+'FiniteRankC0Subspaces.LocalDual.extend_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.LocalDual.recover_pair : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} {a : FiniteRankC0Subspaces.LocalDual.Rows X n} {r : ℝ},
+  FiniteRankC0Subspaces.LocalDual.Cap r a →
+    (∀ b ∈ Set.Ioo 0 1,
+        ∃ s > 0, FiniteRankC0Subspaces.LocalDual.shrink a b ∈ closure (FiniteRankC0Subspaces.LocalDual.Attaining s)) →
+      a ∈ closure (FiniteRankC0Subspaces.LocalDual.Attaining r)
+'FiniteRankC0Subspaces.LocalDual.recover_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.LocalDual.cap_threshold : ∀ {c v r h : ℝ},
+  0 ≤ c →
+    0 < r →
+      0 ≤ h →
+        h ≤ v →
+          h ^ 2 * (1 + r ^ 2) ≤ r ^ 2 → (∀ (u : ℝ), 0 ≤ u → u ≤ r → (c + u * v) ^ 2 ≤ 1 + u ^ 2) → c ^ 2 + h ^ 2 ≤ 1
+'FiniteRankC0Subspaces.LocalDual.cap_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.LocalGaussian.radial_norm : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] (x p : V) (a : ℝ),
+  1 ≤ a → ‖x‖ = ‖p‖ + ‖x - p‖ → ‖FiniteRankC0Subspaces.LocalGaussian.radial x p a‖ = ‖p‖ + a * ‖x - p‖
+'FiniteRankC0Subspaces.LocalGaussian.radial_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.LocalGaussian.preserve : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] (x p v : V) (a : ℝ),
+  1 ≤ a →
+    ‖x‖ = ‖p‖ + ‖x - p‖ →
+      ‖FiniteRankC0Subspaces.LocalGaussian.radial x p a + v‖ - ‖FiniteRankC0Subspaces.LocalGaussian.radial x p a‖ ≤
+        ‖x + v‖ - ‖x‖
+'FiniteRankC0Subspaces.LocalGaussian.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.LocalGaussian.sample : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  (x p v : V) (a : ℝ),
+  1 ≤ a →
+    ‖x‖ = ‖p‖ + ‖x - p‖ →
+      ‖x + v‖ = ‖p‖ + ‖x + v - p‖ →
+        ‖FiniteRankC0Subspaces.LocalGaussian.radial x p a + a • v‖ -
+            ‖FiniteRankC0Subspaces.LocalGaussian.radial x p a‖ ≤
+          a * (‖x + v‖ - ‖x‖)
+'FiniteRankC0Subspaces.LocalGaussian.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.LocalGaussian.growth : ∀ (L p W : ℝ), p - L ≤ W → W ≤ L + p / 2 → p ≤ 4 * L ∧ W ≤ 3 * L
+'FiniteRankC0Subspaces.LocalGaussian.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.LocalGaussian.small_price : ∀ (e L p W : ℝ), L + p - e ≤ W → W ≤ L + p / 2 → p ≤ 2 * e ∧ W ≤ L + e
+'FiniteRankC0Subspaces.LocalGaussian.small_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.LocalGaussian.pin : ∀ (L G G₀ m l e r : ℝ),
+  L - e ≤ G₀ → G ≤ L + m + l * r ^ 2 / 4 + e → G₀ ≤ G - m - l * r ^ 2 / 2 → l * r ^ 2 ≤ 8 * e
+'FiniteRankC0Subspaces.LocalGaussian.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.LocalGaussian.moment : ∀ (K d l s : ℝ),
+  0 ≤ s → K * d * (d + 2) * s ≤ l * d / 2 → l * d * s / 2 + K * d * (d + 2) * s ^ 2 ≤ l * d * s
+'FiniteRankC0Subspaces.LocalGaussian.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.LocalGaussian.telescoping : ∀ (w a b : ℝ), w ≤ 2 * a → a ≤ 3 * b → w ≤ 6 * b
+'FiniteRankC0Subspaces.LocalGaussian.telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.LocalGaussian.dyadic : ∀ (x y : ℝ), 0 ≤ y → y ^ 2 = 2 * x ^ 2 → 4 * x ≤ 3 * y
+'FiniteRankC0Subspaces.LocalGaussian.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.LocalGaussian.sum_step : ∀ (x y b : ℝ),
+  0 ≤ b → 4 * x ≤ 3 * y → 18 * b * x + 6 * b * x ≤ 18 * b * y
+'FiniteRankC0Subspaces.LocalGaussian.sum_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.LocalGaussian.signed_error : ∀ (cost mean drift w : ℝ),
+  cost ≤ 2 * w + 2 * (mean + drift) → mean ≤ 4 * w → drift ≤ 18 * w → cost ≤ 46 * w
+'FiniteRankC0Subspaces.LocalGaussian.signed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.LocalGaussian.select_scale : ∀ (z gap w h c s : ℝ),
+  0 < c →
+    0 ≤ z →
+      0 ≤ w →
+        c * h ≤ s → s ^ 2 ≤ 2 * c ^ 2 * h ^ 2 → s / c * z ≤ gap + 46 * w * s ^ 2 → h * z ≤ gap + 92 * w * c ^ 2 * h ^ 2
+'FiniteRankC0Subspaces.LocalGaussian.select_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.LocalGaussian.budget : ∀ (A d C l : ℝ),
+  0 < A → 512 * d * C ^ 2 * l = A → 92 * d * l * C ^ 2 < A / 2
+'FiniteRankC0Subspaces.LocalGaussian.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankC0Subspaces.LocalGaussian.centered : ∀ (v b k M B h D norm : ℝ),
+  0 < D →
+    0 < M →
+      D = 1 - b * v * k →
+        h = b * v * M / D → norm ≤ M + k * h + B * h ^ 2 / 2 → D / M * norm ≤ 1 + B * b ^ 2 * M / D * v ^ 2 / 2
+'FiniteRankC0Subspaces.LocalGaussian.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.exists_diagonal : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (B : E →L[ℝ] E),
+  (∀ (u : E), u ≠ 0 → 0 < inner ℝ (B u) u) →
+    ∃ n p z,
+      (∀ (u : E), ∑ i, (p i) u ^ 2 = inner ℝ (B u) u) ∧
+        (∀ (u : E), ∑ i, (p i) u • z i = u) ∧ ∀ (w : Fin n → ℝ) (j : Fin n), (p j) (∑ i, w i • z i) = w j
+'FiniteRankC0Subspaces.RangeReduction.exists_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.cone_expansion : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Λ : E →L[ℝ] F} {ω ν : E} {S : E →L[ℝ] E},
+  (∀ (δ : ℝ),
+      0 < δ →
+        ∃ r, 0 < r ∧ ∀ (a : E), ‖a‖ ≤ r → |‖Λ (ω + a)‖ - 1 - inner ℝ ν a - 1 / 2 * inner ℝ (S a) a| ≤ δ * ‖a‖ ^ 2) →
+    ∀ {δ : ℝ},
+      0 < δ →
+        ∃ r,
+          0 < r ∧
+            ∀ (c : ℝ) (v : E),
+              1 / 2 ≤ c →
+                ‖v‖ ≤ r → inner ℝ ν v = 0 → |‖Λ (c • ω + v)‖ - c - inner ℝ (S v) v / (2 * c)| ≤ 2 * δ * ‖v‖ ^ 2
+'FiniteRankC0Subspaces.RangeReduction.cone_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.form_nonneg : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Λ : E →L[ℝ] F} {ω ν : E} {S : E →L[ℝ] E},
+  inner ℝ ν ω = 1 →
+    ν ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ →
+      (∀ (δ : ℝ),
+          0 < δ →
+            ∃ r, 0 < r ∧ ∀ (a : E), ‖a‖ ≤ r → |‖Λ (ω + a)‖ - 1 - inner ℝ ν a - 1 / 2 * inner ℝ (S a) a| ≤ δ * ‖a‖ ^ 2) →
+        ∀ {v : E}, inner ℝ ν v = 0 → 0 ≤ inner ℝ (S v) v
+'FiniteRankC0Subspaces.RangeReduction.form_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.eq_mkRows : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (a : FiniteRankC0Subspaces.LocalDual.Rows X n),
+  a = FiniteRankC0Subspaces.RowNorm.mkRows a.1 fun i => a.2 (EuclideanSpace.single i 1)
+'FiniteRankC0Subspaces.RangeReduction.eq_mkRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.rowNormSq_neg : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (g : Fin n → X →L[ℝ] ℝ) (x : X),
+  FiniteRankC0Subspaces.RowNorm.rowNormSq g (-x) = FiniteRankC0Subspaces.RowNorm.rowNormSq g x
+'FiniteRankC0Subspaces.RangeReduction.rowNormSq_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.rowNorm_neg : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (g : Fin n → X →L[ℝ] ℝ) (x : X),
+  FiniteRankC0Subspaces.RowNorm.rowNorm g (-x) = FiniteRankC0Subspaces.RowNorm.rowNorm g x
+'FiniteRankC0Subspaces.RangeReduction.rowNorm_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.abs_le_rowNorm : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (g : Fin n → X →L[ℝ] ℝ) (x : X) (i : Fin n),
+  |(g i) x| ≤ FiniteRankC0Subspaces.RowNorm.rowNorm g x
+'FiniteRankC0Subspaces.RangeReduction.abs_le_rowNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.rowNorm_le_of_unit : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (g : Fin n → X →L[ℝ] ℝ) {x : X},
+  ‖x‖ ≤ 1 → FiniteRankC0Subspaces.RowNorm.rowNorm g x ≤ ∑ i, ‖g i‖
+'FiniteRankC0Subspaces.RangeReduction.rowNorm_le_of_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.cap_of_bounds : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} {f : X →L[ℝ] ℝ} {g : Fin n → X →L[ℝ] ℝ} {r μ M : ℝ},
+  ‖f‖ = 1 →
+    (∀ (x : X), ‖x‖ ≤ 1 → FiniteRankC0Subspaces.RowNorm.rowNorm g x ≤ M) →
+      0 ≤ r →
+        r * M ≤ μ →
+          (∀ (x : X), ‖x‖ ≤ 1 → f x ^ 2 + FiniteRankC0Subspaces.RowNorm.rowNormSq g x ≤ 1 ∨ |f x| ≤ 1 - μ) →
+            FiniteRankC0Subspaces.LocalDual.Cap r (FiniteRankC0Subspaces.RowNorm.mkRows f g)
+'FiniteRankC0Subspaces.RangeReduction.cap_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.rows_eq_zero_of_attaining : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} {f : X →L[ℝ] ℝ} {g : Fin n → X →L[ℝ] ℝ} {r : ℝ},
+  0 < r →
+    FiniteRankC0Subspaces.LocalDual.Cap r (FiniteRankC0Subspaces.RowNorm.mkRows f g) →
+      ∀ {x : X}, ‖x‖ ≤ 1 → f x = 1 → ∀ (i : Fin n), (g i) x = 0
+'FiniteRankC0Subspaces.RangeReduction.rows_eq_zero_of_attaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.assemble_apply : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {X : Type u_2} [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] {n : ℕ}
+  (ω : E) (z : Fin n → E) (a : FiniteRankC0Subspaces.LocalDual.Rows X n) (x : X),
+  (FiniteRankC0Subspaces.RangeReduction.assemble ω z a) x = a.1 x • ω + ∑ i, (a.2 (EuclideanSpace.single i 1)) x • z i
+'FiniteRankC0Subspaces.RangeReduction.assemble_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.continuous_assemble : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {X : Type u_2} [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] {n : ℕ}
+  (ω : E) (z : Fin n → E), Continuous (FiniteRankC0Subspaces.RangeReduction.assemble ω z)
+'FiniteRankC0Subspaces.RangeReduction.continuous_assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.mkRows_snd_single : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (f : X →L[ℝ] ℝ) (g : Fin n → X →L[ℝ] ℝ) (i : Fin n),
+  (FiniteRankC0Subspaces.RowNorm.mkRows f g).2 (EuclideanSpace.single i 1) = g i
+'FiniteRankC0Subspaces.RangeReduction.mkRows_snd_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.return_scalar : ∀ {c A V L s δ k : ℝ},
+  1 / 2 ≤ c →
+    c ≤ 1 →
+      0 ≤ A →
+        0 ≤ V →
+          A ≤ s * V →
+            0 < δ →
+              16 * δ = k → (s + 2 * δ) ^ 2 * V ≤ k / 2 → L ≤ c + A / (2 * c) + 2 * δ * V → c ^ 2 + A + k * V ≤ 1 → L ≤ 1
+'FiniteRankC0Subspaces.RangeReduction.return_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.mem_closure_of_contact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {X : Type u_3} [inst_4 : NormedAddCommGroup X] [inst_5 : NormedSpace ℝ X] [FiniteDimensional ℝ E] (T₁ : X →L[ℝ] E)
+  (Λ : E →L[ℝ] F) {ω ν : E} {κ : ℝ} {S : E →L[ℝ] E},
+  inner ℝ ν ω = 1 →
+    ‖Λ ω‖ = 1 →
+      ν ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ →
+        0 < κ →
+          (∀ (x : X), ‖x‖ ≤ 1 → ‖Λ (T₁ x)‖ ≤ 1 - κ * ‖T₁ x - inner ℝ ν (T₁ x) • ω‖ ^ 2) →
+            ω ∈ closure (⇑T₁ '' Metric.closedBall 0 1) →
+              (∀ (δ : ℝ),
+                  0 < δ →
+                    ∃ r,
+                      0 < r ∧
+                        ∀ (a : E), ‖a‖ ≤ r → |‖Λ (ω + a)‖ - 1 - inner ℝ ν a - 1 / 2 * inner ℝ (S a) a| ≤ δ * ‖a‖ ^ 2) →
+                (∀ (n : ℕ) (φ : E →L[ℝ] ℝ) (p : Fin n → E →L[ℝ] ℝ) (r : ℝ),
+                    0 < r →
+                      FiniteRankC0Subspaces.LocalDual.Cap r
+                          (FiniteRankC0Subspaces.RowNorm.mkRows (φ ∘SL T₁) fun i => p i ∘SL T₁) →
+                        (FiniteRankC0Subspaces.RowNorm.mkRows (φ ∘SL T₁) fun i => p i ∘SL T₁) ∈
+                          closure (FiniteRankC0Subspaces.LocalDual.Attaining r)) →
+                  Λ ∘SL T₁ ∈ closure {R | FiniteRankC0Subspaces.IsFiniteRank R ∧ FiniteRankC0Subspaces.AttainsNorm R}
+'FiniteRankC0Subspaces.RangeReduction.mem_closure_of_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.zero_mem_target : ∀ {F : Type u_1} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] {X : Type u_2} [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X],
+  0 ∈ {R | FiniteRankC0Subspaces.IsFiniteRank R ∧ FiniteRankC0Subspaces.AttainsNorm R}
+'FiniteRankC0Subspaces.RangeReduction.zero_mem_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.smul_mem_target : ∀ {F : Type u_1} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] {X : Type u_2} [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] {R : X →L[ℝ] F},
+  FiniteRankC0Subspaces.IsFiniteRank R ∧ FiniteRankC0Subspaces.AttainsNorm R →
+    ∀ (c : ℝ), FiniteRankC0Subspaces.IsFiniteRank (c • R) ∧ FiniteRankC0Subspaces.AttainsNorm (c • R)
+'FiniteRankC0Subspaces.RangeReduction.smul_mem_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.smul_mem_closure : ∀ {F : Type u_1} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] {X : Type u_2} [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] {R : X →L[ℝ] F},
+  R ∈ closure {R | FiniteRankC0Subspaces.IsFiniteRank R ∧ FiniteRankC0Subspaces.AttainsNorm R} →
+    ∀ (c : ℝ), c • R ∈ closure {R | FiniteRankC0Subspaces.IsFiniteRank R ∧ FiniteRankC0Subspaces.AttainsNorm R}
+'FiniteRankC0Subspaces.RangeReduction.smul_mem_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.mem_closure_of_norm_eq_one : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {X : Type u_3} [inst_4 : NormedAddCommGroup X] [inst_5 : NormedSpace ℝ X] [FiniteDimensional ℝ E] (T₀ : X →L[ℝ] E)
+  (Λ : E →L[ℝ] F),
+  ‖Λ ∘SL T₀‖ = 1 →
+    (∀ (n : ℕ) (φ : E →L[ℝ] ℝ) (p : Fin n → E →L[ℝ] ℝ) (r : ℝ),
+        0 < r →
+          FiniteRankC0Subspaces.LocalDual.Cap r (FiniteRankC0Subspaces.RowNorm.mkRows (φ ∘SL T₀) fun i => p i ∘SL T₀) →
+            (FiniteRankC0Subspaces.RowNorm.mkRows (φ ∘SL T₀) fun i => p i ∘SL T₀) ∈
+              closure (FiniteRankC0Subspaces.LocalDual.Attaining r)) →
+      Λ ∘SL T₀ ∈ closure {R | FiniteRankC0Subspaces.IsFiniteRank R ∧ FiniteRankC0Subspaces.AttainsNorm R}
+'FiniteRankC0Subspaces.RangeReduction.mem_closure_of_norm_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.mem_closure_comp : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {X : Type u_3} [inst_4 : NormedAddCommGroup X] [inst_5 : NormedSpace ℝ X] [FiniteDimensional ℝ E] (T₀ : X →L[ℝ] E)
+  (Λ : E →L[ℝ] F),
+  (∀ (n : ℕ) (φ : E →L[ℝ] ℝ) (p : Fin n → E →L[ℝ] ℝ) (r : ℝ),
+      0 < r →
+        FiniteRankC0Subspaces.LocalDual.Cap r (FiniteRankC0Subspaces.RowNorm.mkRows (φ ∘SL T₀) fun i => p i ∘SL T₀) →
+          (FiniteRankC0Subspaces.RowNorm.mkRows (φ ∘SL T₀) fun i => p i ∘SL T₀) ∈
+            closure (FiniteRankC0Subspaces.LocalDual.Attaining r)) →
+    Λ ∘SL T₀ ∈ closure {R | FiniteRankC0Subspaces.IsFiniteRank R ∧ FiniteRankC0Subspaces.AttainsNorm R}
+'FiniteRankC0Subspaces.RangeReduction.mem_closure_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RangeReduction.mem_closure_attainsNorm_of_dense_rows : ∀ {F : Type u_1}
+  [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F] {X : Type u_2} [inst_2 : NormedAddCommGroup X]
+  [inst_3 : NormedSpace ℝ X] (W : Submodule ℝ (X →L[ℝ] ℝ)),
+  (∀ (f : X →L[ℝ] ℝ) (ε : ℝ), 0 < ε → ∃ g ∈ W, ‖f - g‖ < ε) →
+    (∀ (n : ℕ) (f : X →L[ℝ] ℝ) (g : Fin n → X →L[ℝ] ℝ) (r : ℝ),
+        0 < r →
+          f ∈ W →
+            (∀ (i : Fin n), g i ∈ W) →
+              FiniteRankC0Subspaces.LocalDual.Cap r (FiniteRankC0Subspaces.RowNorm.mkRows f g) →
+                FiniteRankC0Subspaces.RowNorm.mkRows f g ∈ closure (FiniteRankC0Subspaces.LocalDual.Attaining r)) →
+      ∀ (T : X →L[ℝ] F),
+        FiniteRankC0Subspaces.IsFiniteRank T →
+          T ∈ closure {R | FiniteRankC0Subspaces.IsFiniteRank R ∧ FiniteRankC0Subspaces.AttainsNorm R}
+'FiniteRankC0Subspaces.RangeReduction.mem_closure_attainsNorm_of_dense_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.mkRows_fst : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  {n : ℕ} (f : X →L[ℝ] ℝ) (g : Fin n → X →L[ℝ] ℝ), (FiniteRankC0Subspaces.RowNorm.mkRows f g).1 = f
+'FiniteRankC0Subspaces.RowNorm.mkRows_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.mkRows_snd_apply : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (f : X →L[ℝ] ℝ) (g : Fin n → X →L[ℝ] ℝ)
+  (t : FiniteRankC0Subspaces.LocalDual.Coeff n) (x : X),
+  ((FiniteRankC0Subspaces.RowNorm.mkRows f g).2 t) x = ∑ i, t.ofLp i * (g i) x
+'FiniteRankC0Subspaces.RowNorm.mkRows_snd_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.rowNormSq_nonneg : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (g : Fin n → X →L[ℝ] ℝ) (x : X), 0 ≤ FiniteRankC0Subspaces.RowNorm.rowNormSq g x
+'FiniteRankC0Subspaces.RowNorm.rowNormSq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.rowNorm_nonneg : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (g : Fin n → X →L[ℝ] ℝ) (x : X), 0 ≤ FiniteRankC0Subspaces.RowNorm.rowNorm g x
+'FiniteRankC0Subspaces.RowNorm.rowNorm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.rowNorm_sq : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  {n : ℕ} (g : Fin n → X →L[ℝ] ℝ) (x : X),
+  FiniteRankC0Subspaces.RowNorm.rowNorm g x ^ 2 = FiniteRankC0Subspaces.RowNorm.rowNormSq g x
+'FiniteRankC0Subspaces.RowNorm.rowNorm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.rowNorm_sq_eq_sum : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (g : Fin n → X →L[ℝ] ℝ) (x : X),
+  FiniteRankC0Subspaces.RowNorm.rowNorm g x ^ 2 = ∑ i, (g i) x ^ 2
+'FiniteRankC0Subspaces.RowNorm.rowNorm_sq_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.rowNorm_le_sum_abs : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (g : Fin n → X →L[ℝ] ℝ) (x : X),
+  FiniteRankC0Subspaces.RowNorm.rowNorm g x ≤ ∑ i, |(g i) x|
+'FiniteRankC0Subspaces.RowNorm.rowNorm_le_sum_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.abs_sum_mul_le_norm_mul_rowNorm : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (t : FiniteRankC0Subspaces.LocalDual.Coeff n) (g : Fin n → X →L[ℝ] ℝ) (x : X),
+  |∑ i, t.ofLp i * (g i) x| ≤ ‖t‖ * FiniteRankC0Subspaces.RowNorm.rowNorm g x
+'FiniteRankC0Subspaces.RowNorm.abs_sum_mul_le_norm_mul_rowNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.opNorm_mkRows_snd_le : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (g : Fin n → X →L[ℝ] ℝ) {M : ℝ},
+  0 ≤ M →
+    (∀ (x : X), ‖x‖ ≤ 1 → FiniteRankC0Subspaces.RowNorm.rowNorm g x ≤ M) →
+      ‖(FiniteRankC0Subspaces.RowNorm.mkRows 0 g).2‖ ≤ M
+'FiniteRankC0Subspaces.RowNorm.opNorm_mkRows_snd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.rowNorm_le_opNorm_mkRows_snd : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (f : X →L[ℝ] ℝ) (g : Fin n → X →L[ℝ] ℝ) {x : X},
+  ‖x‖ ≤ 1 → FiniteRankC0Subspaces.RowNorm.rowNorm g x ≤ ‖(FiniteRankC0Subspaces.RowNorm.mkRows f g).2‖
+'FiniteRankC0Subspaces.RowNorm.rowNorm_le_opNorm_mkRows_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.cap_slab_bound : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} {f : X →L[ℝ] ℝ} {g : Fin n → X →L[ℝ] ℝ} {r : ℝ},
+  0 < r →
+    FiniteRankC0Subspaces.LocalDual.Cap r (FiniteRankC0Subspaces.RowNorm.mkRows f g) →
+      ∀ {x : X},
+        ‖x‖ ≤ 1 →
+          have d := r / √(1 + r ^ 2);
+          (FiniteRankC0Subspaces.RowNorm.rowNorm g x ≤ d → f x ^ 2 + FiniteRankC0Subspaces.RowNorm.rowNormSq g x ≤ 1) ∧
+            (d ≤ FiniteRankC0Subspaces.RowNorm.rowNorm g x → |f x| ≤ √(1 - d ^ 2))
+'FiniteRankC0Subspaces.RowNorm.cap_slab_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.norm_rowVec : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  {n : ℕ} (g : Fin n → X →L[ℝ] ℝ) (x : X),
+  ‖FiniteRankC0Subspaces.RowNorm.rowVec g x‖ = FiniteRankC0Subspaces.RowNorm.rowNorm g x
+'FiniteRankC0Subspaces.RowNorm.norm_rowVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.rowNorm_sub_le : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (u v : Fin n → X →L[ℝ] ℝ) (x : X),
+  FiniteRankC0Subspaces.RowNorm.rowNorm u x - FiniteRankC0Subspaces.RowNorm.rowNorm v x ≤
+    FiniteRankC0Subspaces.RowNorm.rowNorm (fun i => u i - v i) x
+'FiniteRankC0Subspaces.RowNorm.rowNorm_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.rowNorm_add_le : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (u v : Fin n → X →L[ℝ] ℝ) (x : X),
+  FiniteRankC0Subspaces.RowNorm.rowNorm (fun i => u i + v i) x ≤
+    FiniteRankC0Subspaces.RowNorm.rowNorm u x + FiniteRankC0Subspaces.RowNorm.rowNorm v x
+'FiniteRankC0Subspaces.RowNorm.rowNorm_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.rowNorm_smul : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  {n : ℕ} (c : ℝ) (g : Fin n → X →L[ℝ] ℝ) (x : X),
+  FiniteRankC0Subspaces.RowNorm.rowNorm (fun i => c • g i) x = |c| * FiniteRankC0Subspaces.RowNorm.rowNorm g x
+'FiniteRankC0Subspaces.RowNorm.rowNorm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.RowNorm.rowNorm_le_sqrt_card_mul : ∀ {X : Type u_1} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {n : ℕ} (u : Fin n → X →L[ℝ] ℝ) {M : ℝ},
+  0 ≤ M → (∀ (i : Fin n), ‖u i‖ ≤ M) → ∀ {x : X}, ‖x‖ ≤ 1 → FiniteRankC0Subspaces.RowNorm.rowNorm u x ≤ √↑n * M
+'FiniteRankC0Subspaces.RowNorm.rowNorm_le_sqrt_card_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.SecondOrder.exists_proj : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [CompleteSpace E] {C : Set E},
+  C.Nonempty →
+    IsClosed C →
+      Convex ℝ C →
+        ∃ p,
+          (∀ (x : E), p x ∈ C) ∧
+            (∀ (x c : E), c ∈ C → inner ℝ (x - p x) (c - p x) ≤ 0) ∧
+              (∀ (x v : E), v ∈ C → (∀ c ∈ C, inner ℝ (x - v) (c - v) ≤ 0) → p x = v) ∧ LipschitzWith 1 p
+'FiniteRankC0Subspaces.SecondOrder.exists_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.SecondOrder.zero_mem_dualBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  (Λ : E →L[ℝ] F), 0 ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ
+'FiniteRankC0Subspaces.SecondOrder.zero_mem_dualBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.SecondOrder.isClosed_dualBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  (Λ : E →L[ℝ] F), IsClosed (FiniteRankC0Subspaces.SecondOrder.dualBall Λ)
+'FiniteRankC0Subspaces.SecondOrder.isClosed_dualBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.SecondOrder.convex_dualBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  (Λ : E →L[ℝ] F), Convex ℝ (FiniteRankC0Subspaces.SecondOrder.dualBall Λ)
+'FiniteRankC0Subspaces.SecondOrder.convex_dualBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.SecondOrder.exists_norming : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [CompleteSpace E] (Λ : E →L[ℝ] F) (z : E), ∃ ν ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ, inner ℝ ν z = ‖Λ z‖
+'FiniteRankC0Subspaces.SecondOrder.exists_norming' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.SecondOrder.proj_add_eq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Λ : E →L[ℝ] F} {p : E → E},
+  (∀ (x v : E),
+      v ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ →
+        (∀ c ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ, inner ℝ (x - v) (c - v) ≤ 0) → p x = v) →
+    ∀ {z ν : E}, ν ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ → inner ℝ ν z = ‖Λ z‖ → p (z + ν) = ν
+'FiniteRankC0Subspaces.SecondOrder.proj_add_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.SecondOrder.norming_of_proj : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [CompleteSpace E] {Λ : E →L[ℝ] F} {p : E → E},
+  (∀ (x : E), p x ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ) →
+    (∀ (x c : E), c ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ → inner ℝ (x - p x) (c - p x) ≤ 0) →
+      ∀ (x : E), inner ℝ (p x) (x - p x) = ‖Λ (x - p x)‖
+'FiniteRankC0Subspaces.SecondOrder.norming_of_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.SecondOrder.subgradient_lipschitz : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Λ : E →L[ℝ] F} {z ν : E} {C : ℝ},
+  0 < C →
+    (∀ (a : E), ‖Λ (z + a)‖ ≤ ‖Λ z‖ + inner ℝ ν a + C * ‖a‖ ^ 2) →
+      ν ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ →
+        inner ℝ ν z = ‖Λ z‖ →
+          ∀ {a ν' : E},
+            ν' ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ →
+              inner ℝ ν' (z + a) = ‖Λ (z + a)‖ → ‖ν' - ν‖ ≤ 4 * C * ‖a‖
+'FiniteRankC0Subspaces.SecondOrder.subgradient_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.SecondOrder.increment_le : ∀ {g : ℝ → ℝ} {c B : ℝ},
+  (∀ (s t : ℝ), 0 ≤ s → s ≤ t → t ≤ 1 → |g t - g s| ≤ (t - s) * c + (t - s) ^ 2 * B) → |g 1 - g 0| ≤ c
+'FiniteRankC0Subspaces.SecondOrder.increment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteRankC0Subspaces.SecondOrder.second_order : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ E] {Λ : E →L[ℝ] F} {p : E → E},
+  (∀ (x : E), p x ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ) →
+    (∀ (x c : E), c ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ → inner ℝ (x - p x) (c - p x) ≤ 0) →
+      (∀ (x v : E),
+          v ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ →
+            (∀ c ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ, inner ℝ (x - v) (c - v) ≤ 0) → p x = v) →
+        ∀ {z ν : E} {C : ℝ},
+          0 < C →
+            (∀ (a : E), ‖Λ (z + a)‖ ≤ ‖Λ z‖ + inner ℝ ν a + C * ‖a‖ ^ 2) →
+              ν ∈ FiniteRankC0Subspaces.SecondOrder.dualBall Λ →
+                inner ℝ ν z = ‖Λ z‖ →
+                  DifferentiableAt ℝ p (z + ν) →
+                    ∃ S,
+                      ∀ (δ : ℝ),
+                        0 < δ →
+                          ∃ r,
+                            0 < r ∧
+                              ∀ (a : E),
+                                ‖a‖ ≤ r → |‖Λ (z + a)‖ - ‖Λ z‖ - inner ℝ ν a - 1 / 2 * inner ℝ (S a) a| ≤ δ * ‖a‖ ^ 2
+'FiniteRankC0Subspaces.SecondOrder.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]

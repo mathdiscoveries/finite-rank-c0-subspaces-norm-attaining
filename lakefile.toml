@@ -1,0 +1,21 @@
+name = "finite_rank_c0_subspaces"
+version = "0.1.0"
+defaultTargets = ["FiniteRankC0Subspaces", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "FiniteRankC0Subspaces"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
