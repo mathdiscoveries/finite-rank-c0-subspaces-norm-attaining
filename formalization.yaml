@@ -35,7 +35,7 @@ sources:
     authors:
       - "Tyler B. Hughes"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/finite-rank-c0-subspaces-norm-attaining"
+    location: "https://doi.org/10.5281/zenodo.25480662"
     relationship: other
     author_endorsement: participated
     note: >-
@@ -45,6 +45,8 @@ sources:
       Martín, and Werner (arXiv:1905.08272) for all finite-rank operators on all
       closed real linear subspaces of c₀(Γ). AI systems generated and checked
       this work. No human mathematician has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/finite-rank-c0-subspaces-norm-attaining.
+    id: "https://doi.org/10.5281/zenodo.25480662"
   - title: "Norm attaining operators of finite rank"
     authors:
       - "Vladimir Kadets"
