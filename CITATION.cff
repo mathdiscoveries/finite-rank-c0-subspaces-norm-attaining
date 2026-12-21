@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-6221-9014"
 license: Apache-2.0
 url: "https://mathdiscoveries.org/results/finite-rank-c0-subspaces-norm-attaining"
+repository-code: "https://github.com/mathdiscoveries/finite-rank-c0-subspaces-norm-attaining"
 keywords:
   - lean4
   - mathlib
