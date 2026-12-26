@@ -1,0 +1,776 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "dyadic_ratio_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "signed_error_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "min_budget_div_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_ratio_strict_half",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_18",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_22",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_26",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_27",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_28",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_29",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_30",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_31",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_32",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_33",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_34",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_35",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_37",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_38",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_39",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_41",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_42",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_43",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_44",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_45",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_46",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_47",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_48",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_49",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_50",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_51",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_52",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_53",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_54",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_55",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_56",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_57",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_58",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_59",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_60",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_61",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_62",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_63",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_64",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_65",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_66",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_67",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_68",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_69",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_70",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_71",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_72",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_73",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_74",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_75",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_76",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_77",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_78",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_79",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_80",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_81",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_82",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_83",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_84",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_85",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_86",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_87",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_88",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_89",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_90",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_91",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_92",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_93",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_94",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_95",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_96",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_97",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_98",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_99",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "budget_dim_100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plane_budget_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bidual_tail_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dyadic_partial_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dyadic_partial_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dyadic_partial_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dyadic_partial_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dyadic_partial_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dyadic_partial_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dyadic_partial_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dyadic_partial_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dyadic_partial_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dyadic_partial_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dyadic_partial_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dyadic_partial_12",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "budget_divisor",
+      "note": "input_param: denominator factor 512 = 2^9 in l = A / (512 d C_d^2)",
+      "raw": "512"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "budget_dims_checked": {
+      "auxiliary": false,
+      "key": "budget_dims_checked",
+      "note": "Dimensions d = 1..100 checked in exact Fraction arithmetic",
+      "ratio": null,
+      "raw": "100",
+      "tex": "100",
+      "word": "one hundred"
+    },
+    "budget_divisor": {
+      "auxiliary": false,
+      "key": "budget_divisor",
+      "note": "input_param: denominator factor 512 = 2^9 in l = A / (512 d C_d^2)",
+      "ratio": null,
+      "raw": "512",
+      "tex": "512",
+      "word": "five hundred twelve"
+    },
+    "budget_ratio_den": {
+      "auxiliary": false,
+      "key": "budget_ratio_den",
+      "note": "Denominator of exact budget ratio 92/512 = 23/128",
+      "ratio": null,
+      "raw": "128",
+      "tex": "128",
+      "word": "one hundred twenty-eight"
+    },
+    "budget_ratio_num": {
+      "auxiliary": false,
+      "key": "budget_ratio_num",
+      "note": "Numerator of exact budget ratio 92/512 = 23/128",
+      "ratio": null,
+      "raw": "23",
+      "tex": "23",
+      "word": "twenty-three"
+    },
+    "budget_slack_num": {
+      "auxiliary": false,
+      "key": "budget_slack_num",
+      "note": "Numerator of exact curvature margin 1/2 - 23/128 = 41/128",
+      "ratio": null,
+      "raw": "41",
+      "tex": "41",
+      "word": "forty-one"
+    },
+    "dyadic_check_count": {
+      "auxiliary": false,
+      "key": "dyadic_check_count",
+      "note": "Exact partial truncations N = 1..12 checked for dyadic functional",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "dyadic_n10_den": {
+      "auxiliary": false,
+      "key": "dyadic_n10_den",
+      "note": "Exact denominator of phi(u^(10)) = 1023/1024",
+      "ratio": null,
+      "raw": "1024",
+      "tex": "1024",
+      "word": "one thousand twenty-four"
+    },
+    "dyadic_n10_num": {
+      "auxiliary": false,
+      "key": "dyadic_n10_num",
+      "note": "Exact numerator of phi(u^(10)) = 1023/1024",
+      "ratio": null,
+      "raw": "1023",
+      "tex": "1023",
+      "word": "one thousand twenty-three"
+    },
+    "dyadic_n12_den": {
+      "auxiliary": false,
+      "key": "dyadic_n12_den",
+      "note": "Exact denominator of phi(u^(12)) = 4095/4096",
+      "ratio": null,
+      "raw": "4096",
+      "tex": "4096",
+      "word": "four thousand ninety-six"
+    },
+    "dyadic_n12_num": {
+      "auxiliary": false,
+      "key": "dyadic_n12_num",
+      "note": "Exact numerator of phi(u^(12)) = 4095/4096",
+      "ratio": null,
+      "raw": "4095",
+      "tex": "4095",
+      "word": "four thousand ninety-five"
+    },
+    "min_budget_divisor": {
+      "auxiliary": false,
+      "key": "min_budget_divisor",
+      "note": "Sharp threshold divisor 2 * 92 = 184 where 92/184 = 1/2",
+      "ratio": null,
+      "raw": "184",
+      "tex": "184",
+      "word": "one hundred eighty-four"
+    },
+    "plane_budget_den": {
+      "auxiliary": false,
+      "key": "plane_budget_den",
+      "note": "Denominator of 1D plane budget (1 + 3/2)*(1/3) = 5/6",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "plane_budget_num": {
+      "auxiliary": false,
+      "key": "plane_budget_num",
+      "note": "Numerator of 1D plane budget (1 + 3/2)*(1/3) = 5/6",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "plane_quarter_den": {
+      "auxiliary": false,
+      "key": "plane_quarter_den",
+      "note": "Denominator of 1D quarter-cap budget (1 + 3/2)*(1/4) = 5/8",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "plane_quarter_num": {
+      "auxiliary": false,
+      "key": "plane_quarter_num",
+      "note": "Numerator of 1D quarter-cap budget (1 + 3/2)*(1/4) = 5/8",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "select_scale_factor": {
+      "auxiliary": false,
+      "key": "select_scale_factor",
+      "note": "Derived dyadic scale-selection factor 2 * 46 = 92",
+      "ratio": null,
+      "raw": "92",
+      "tex": "92",
+      "word": "ninety-two"
+    },
+    "signed_error_factor": {
+      "auxiliary": false,
+      "key": "signed_error_factor",
+      "note": "Derived signed-density factor 2 + 2*(4 + 18) = 46",
+      "ratio": null,
+      "raw": "46",
+      "tex": "46",
+      "word": "forty-six"
+    },
+    "tail_lambda_den": {
+      "auxiliary": false,
+      "key": "tail_lambda_den",
+      "note": "Denominator of bidual tail contraction (1 + 3/4)/2 = 7/8",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "tail_lambda_num": {
+      "auxiliary": false,
+      "key": "tail_lambda_num",
+      "note": "Numerator of bidual tail contraction (1 + 3/4)/2 = 7/8",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    }
+  }
+}
